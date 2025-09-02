@@ -23,26 +23,23 @@ export function Logo({ className, showText = true }: LogoProps) {
               <stop offset="0%" stopColor="#FDE047" />
               <stop offset="100%" stopColor="#F59E0B" />
             </linearGradient>
-            <linearGradient id="blue-gradient" x1="50%" y1="0%" x2="50%" y2="100%">
-              <stop offset="0%" stopColor="#3B82F6" />
-              <stop offset="100%" stopColor="#1E40AF" />
-            </linearGradient>
           </defs>
 
           {/* Crown */}
           <path d="M5 25L25 55L65 20L105 55L125 25L95 45L65 5L35 45L5 25Z" fill="url(#gold-gradient)" stroke="#ca8a04" strokeWidth="3" strokeLinejoin="round"/>
-          <circle cx="25" cy="20" r="8" fill="url(#blue-gradient)" />
-          <circle cx="65" cy="15" r="8" fill="url(#blue-gradient)" />
-          <circle cx="105" cy="20" r="8" fill="url(#blue-gradient)" />
+          <circle cx="25" cy="20" r="8" fill="hsl(var(--primary))" />
+          <circle cx="65" cy="15" r="8" fill="hsl(var(--primary))" />
+          <circle cx="105" cy="20" r="8" fill="hsl(var(--primary))" />
 
           {/* KT */}
-          <path d="M35 60 L35 110 L55 110 L55 90 L75 110 L95 110 L65 85 L95 60 L75 60 L55 80 L55 60 Z" className="fill-current text-primary-foreground group-hover:text-accent transition-colors" />
+           <path d="M40 60 L40 110 L60 110 L60 90 L80 110 L100 110 L70 85 L100 60 L80 60 L60 80 L60 60 Z" className="fill-current text-primary-foreground group-hover:text-accent transition-colors" />
+
         </svg>
       </div>
 
       {showText && <div className="flex flex-col -space-y-1">
-        <span className="text-xl uppercase tracking-wide">KING TRADERS</span>
-        <span className="text-xs font-normal text-amber-400 uppercase tracking-widest">EST. 2023</span>
+        <span className="text-xl uppercase tracking-wide text-white">KING TRADER</span>
+        <span className="text-lg font-bold text-primary uppercase tracking-wider">KIDS ZONE</span>
       </div>}
     </div>
   );
