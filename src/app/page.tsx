@@ -49,7 +49,10 @@ export default function LoginPage() {
             </Button>
             <div className="text-center text-sm text-primary uppercase">
               New customer?{' '}
-              <Link href="/register" className="font-semibold text-primary underline-offset-4 hover:underline">
+              <Link
+                href="/register"
+                className="font-semibold text-accent underline-offset-4 hover:underline"
+              >
                 Register here
               </Link>
             </div>
