@@ -35,7 +35,7 @@ import {
 import { orderStore } from '@/lib/mock-data';
 import type { Order } from '@/lib/types';
 import Image from 'next/image';
-import { Truck, Package, Package2, CreditCard } from 'lucide-react';
+import { Truck, Package, Package2, CreditCard, TicketPercent } from 'lucide-react';
 
 export default function AdminOrdersPage() {
   const [orders, setOrders] = useState<Order[]>(orderStore.orders);
@@ -110,6 +110,9 @@ export default function AdminOrdersPage() {
                             <h4 className="font-semibold mb-1 uppercase">ORDER SUMMARY</h4>
                             <p className="flex items-center gap-2"><Package className="w-4 h-4"/>{order.totalPacks} PACKS</p>
                             <p className="flex items-center gap-2"><Package2 className="w-4 h-4"/>{order.totalPieces} PIECES</p>
+                             {!!order.discount && (
+                                <p className="flex items-center gap-2 text-destructive"><TicketPercent className="w-4 h-4"/>DISCOUNT: ₹{order.discount.toLocaleString()}</p>
+                            )}
                         </div>
                         <div className="space-y-2">
                             <h4 className="font-semibold mb-1 uppercase">PAYMENT DETAILS</h4>

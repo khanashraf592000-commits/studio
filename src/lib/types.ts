@@ -61,4 +61,6 @@ export type Order = {
     status: 'Pending' | 'Shipped' | 'Delivered' | 'Cancelled';
     paymentMethod: 'UPI' | 'Bank Transfer';
     paymentDetails: string;
+    discount?: number;
+    couponCode?: string;
 }

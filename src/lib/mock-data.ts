@@ -1,3 +1,4 @@
+
 import type { Customer, Product, Staff, ContactDetails, Order } from './types';
 import { addDays, format } from 'date-fns';
 
@@ -155,6 +156,7 @@ export const mockOrders: Order[] = [
         status: 'Shipped',
         paymentMethod: 'UPI',
         paymentDetails: 'upi-12345678',
+        discount: 0
     },
     {
         id: 'ORD002',
@@ -171,6 +173,7 @@ export const mockOrders: Order[] = [
         status: 'Delivered',
         paymentMethod: 'Bank Transfer',
         paymentDetails: 'bank-98765432',
+        discount: 0
     }
 ];
 

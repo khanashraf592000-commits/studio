@@ -13,7 +13,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { CheckCircle, Package, Package2, ShoppingCart, CreditCard } from 'lucide-react';
+import { CheckCircle, Package, Package2, ShoppingCart, CreditCard, TicketPercent } from 'lucide-react';
 import Link from 'next/link';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
@@ -22,7 +22,6 @@ import { useState } from 'react';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
-import type { Order } from '@/lib/types';
 
 export default function CheckoutPage() {
   const { cart, clearCart } = useCart();
@@ -32,10 +31,31 @@ export default function CheckoutPage() {
   
   const [paymentMethod, setPaymentMethod] = useState<'UPI' | 'Bank Transfer' | undefined>();
   const [paymentDetails, setPaymentDetails] = useState('');
+  const [couponCode, setCouponCode] = useState('');
+  const [discount, setDiscount] = useState(0);
 
-  const totalAmount = cart.reduce((acc, item) => acc + item.product.price * item.quantity, 0);
+  const subtotal = cart.reduce((acc, item) => acc + item.product.price * item.quantity, 0);
   const totalPacks = cart.reduce((acc, item) => acc + item.quantity, 0);
   const totalPieces = cart.reduce((acc, item) => acc + (item.quantity * item.product.piecesPerPack), 0);
+  const totalAmount = subtotal - discount;
+
+  const handleApplyCoupon = () => {
+    if (couponCode.toUpperCase() === 'DISCOUNT10') {
+      const discountAmount = subtotal * 0.10;
+      setDiscount(discountAmount);
+      toast({
+        title: "COUPON APPLIED",
+        description: `You've received a 10% discount!`,
+      });
+    } else {
+      setDiscount(0);
+      toast({
+        title: "INVALID COUPON",
+        description: "The coupon code you entered is not valid.",
+        variant: "destructive",
+      });
+    }
+  };
   
   // Using the first mock customer for this example
   const currentCustomer = mockCustomers[0];
@@ -61,11 +81,13 @@ export default function CheckoutPage() {
     orderStore.addOrder({
         customer: currentCustomer,
         items: cart,
-        totalAmount,
+        totalAmount: totalAmount,
         totalPacks,
         totalPieces,
         paymentMethod: paymentMethod,
         paymentDetails: paymentDetails,
+        discount: discount,
+        couponCode: discount > 0 ? couponCode : undefined,
     });
     
     toast({
@@ -144,6 +166,17 @@ export default function CheckoutPage() {
                         <span className="font-semibold text-foreground">{totalPieces}</span>
                     </div>
                     <Separator />
+                    <div className="flex justify-between">
+                        <span className="text-sm uppercase">SUBTOTAL:</span>
+                        <span>₹{subtotal.toLocaleString()}</span>
+                    </div>
+                    {discount > 0 && (
+                        <div className="flex justify-between text-destructive">
+                           <span className="text-sm uppercase flex items-center gap-2"><TicketPercent className="w-4 h-4" /> DISCOUNT ({couponCode.toUpperCase()}):</span>
+                           <span>- ₹{discount.toLocaleString()}</span>
+                        </div>
+                    )}
+                    <Separator />
                     <div className="flex justify-between font-bold">
                         <span className="uppercase">GRAND TOTAL:</span>
                         <span>₹{totalAmount.toLocaleString()}</span>
@@ -155,7 +188,22 @@ export default function CheckoutPage() {
         </div>
         
         {hasItems && (
-            <div className="md:col-span-1">
+            <div className="md:col-span-1 space-y-8">
+                <Card>
+                    <CardHeader>
+                        <CardTitle className="uppercase flex items-center gap-2"><TicketPercent className="w-6 h-6"/> APPLY COUPON</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <div className="flex items-center space-x-2">
+                            <Input 
+                                placeholder="Enter Coupon Code" 
+                                value={couponCode}
+                                onChange={(e) => setCouponCode(e.target.value)}
+                            />
+                            <Button onClick={handleApplyCoupon} className="uppercase">Apply</Button>
+                        </div>
+                    </CardContent>
+                </Card>
                 <Card>
                     <CardHeader>
                         <CardTitle className="uppercase flex items-center gap-2"><CreditCard className="w-6 h-6"/> PAYMENT</CardTitle>
