@@ -52,6 +52,7 @@ export default function ProductsPage() {
               <TableHead className="uppercase">Type</TableHead>
               <TableHead className="hidden md:table-cell uppercase">Fabric</TableHead>
               <TableHead className="uppercase">Price</TableHead>
+              <TableHead className="uppercase">Pcs/Pack</TableHead>
               <TableHead className="hidden md:table-cell uppercase">Stock</TableHead>
               <TableHead>
                 <span className="sr-only uppercase">Actions</span>
@@ -75,6 +76,7 @@ export default function ProductsPage() {
                 <TableCell>{product.type}</TableCell>
                 <TableCell className="hidden md:table-cell">{product.fabric}</TableCell>
                 <TableCell>₹{product.price.toLocaleString()}</TableCell>
+                <TableCell>{product.piecesPerPack}</TableCell>
                 <TableCell className="hidden md:table-cell">{product.stock}</TableCell>
                 <TableCell>
                   <ProductActions product={product} />

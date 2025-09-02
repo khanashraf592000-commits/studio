@@ -88,6 +88,10 @@ export function ProductActions({ product }: { product: Product }) {
             <Label htmlFor="stock" className="text-right uppercase">Stock</Label>
             <Input id="stock" type="number" defaultValue={product.stock} className="col-span-3" />
           </div>
+           <div className="grid grid-cols-4 items-center gap-4">
+            <Label htmlFor="pieces" className="text-right uppercase">Pcs/Pack</Label>
+            <Input id="pieces" type="number" defaultValue={product.piecesPerPack} className="col-span-3" />
+          </div>
         </div>
         <DialogFooter>
             <DialogClose asChild>

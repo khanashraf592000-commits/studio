@@ -8,6 +8,7 @@ export type Product = {
   imageUrl: string;
   stock: number;
   category: string;
+  piecesPerPack: number;
 };
 
 export type Customer = {

@@ -40,6 +40,7 @@ export default function StockManagementPage() {
     const [styleNo, setStyleNo] = useState('');
     const [price, setPrice] = useState('');
     const [stock, setStock] = useState('');
+    const [piecesPerPack, setPiecesPerPack] = useState('');
     const [selectedFabric, setSelectedFabric] = useState('');
     const [selectedSize, setSelectedSize] = useState('');
     const [selectedType, setSelectedType] = useState('');
@@ -65,6 +66,7 @@ export default function StockManagementPage() {
         setStyleNo('');
         setPrice('');
         setStock('');
+        setPiecesPerPack('');
         setSelectedFabric('');
         setSelectedSize('');
         setSelectedType('');
@@ -74,12 +76,13 @@ export default function StockManagementPage() {
     }
 
     const handleAddProduct = () => {
-        if(styleNo && price && stock && selectedFabric && selectedSize && selectedType) {
+        if(styleNo && price && stock && selectedFabric && selectedSize && selectedType && piecesPerPack) {
             const newProduct: Product = {
                 id: (products.length + 1).toString(),
                 styleNumber: styleNo,
                 price: Number(price),
                 stock: Number(stock),
+                piecesPerPack: Number(piecesPerPack),
                 fabric: selectedFabric,
                 size: selectedSize as any,
                 type: selectedType,
@@ -157,7 +160,7 @@ export default function StockManagementPage() {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 <div className="space-y-2">
                     <Label htmlFor="style-no" className="uppercase">Style No.</Label>
                     <Input id="style-no" placeholder="e.g. KT-009" value={styleNo} onChange={e => setStyleNo(e.target.value)} />
@@ -169,6 +172,10 @@ export default function StockManagementPage() {
                  <div className="space-y-2">
                     <Label htmlFor="stock-qty" className="uppercase">Available Stock</Label>
                     <Input id="stock-qty" type="number" placeholder="e.g. 50" value={stock} onChange={e => setStock(e.target.value)} />
+                </div>
+                <div className="space-y-2">
+                    <Label htmlFor="pieces-per-pack" className="uppercase">Total Pcs in Pack</Label>
+                    <Input id="pieces-per-pack" type="number" placeholder="e.g. 4" value={piecesPerPack} onChange={e => setPiecesPerPack(e.target.value)} />
                 </div>
                 <div className="space-y-2">
                     <Label htmlFor="fabric" className="uppercase">Fabric</Label>
@@ -197,7 +204,7 @@ export default function StockManagementPage() {
                         </SelectContent>
                     </Select>
                 </div>
-                 <div className="space-y-2 col-span-1 md:col-span-2 lg:col-span-3">
+                 <div className="space-y-2 col-span-1 md:col-span-2 lg:col-span-4">
                     <Label className="uppercase">Product Image</Label>
                     <div className="flex items-center gap-4">
                         <Label htmlFor="image" className={cn(
@@ -238,6 +245,7 @@ export default function StockManagementPage() {
               </TableHead>
               <TableHead className="uppercase">Style No.</TableHead>
               <TableHead className="uppercase">Type</TableHead>
+              <TableHead className="uppercase">Pcs/Pack</TableHead>
               <TableHead className="hidden md:table-cell uppercase">Fabric</TableHead>
               <TableHead className="uppercase">Price</TableHead>
               <TableHead className="uppercase">Stock</TableHead>
@@ -261,6 +269,7 @@ export default function StockManagementPage() {
                 </TableCell>
                 <TableCell className="font-medium">{product.styleNumber}</TableCell>
                 <TableCell>{product.type}</TableCell>
+                <TableCell>{product.piecesPerPack}</TableCell>
                 <TableCell className="hidden md:table-cell">{product.fabric}</TableCell>
                 <TableCell>₹{product.price.toLocaleString()}</TableCell>
                 <TableCell>{product.stock}</TableCell>

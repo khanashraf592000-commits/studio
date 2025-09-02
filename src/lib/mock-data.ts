@@ -18,7 +18,8 @@ export const mockProducts: Product[] = [
     price: 1299,
     imageUrl: 'https://picsum.photos/400/500',
     stock: 50,
-    category: 'Menswear'
+    category: 'Menswear',
+    piecesPerPack: 4,
   },
   {
     id: '2',
@@ -29,7 +30,8 @@ export const mockProducts: Product[] = [
     price: 8999,
     imageUrl: 'https://picsum.photos/400/501',
     stock: 20,
-    category: 'Wedding'
+    category: 'Wedding',
+    piecesPerPack: 1,
   },
   {
     id: '3',
@@ -40,7 +42,8 @@ export const mockProducts: Product[] = [
     price: 1499,
     imageUrl: 'https://picsum.photos/400/502',
     stock: 75,
-    category: 'Casuals'
+    category: 'Casuals',
+    piecesPerPack: 6,
   },
   {
     id: '4',
@@ -51,7 +54,8 @@ export const mockProducts: Product[] = [
     price: 4500,
     imageUrl: 'https://picsum.photos/400/503',
     stock: 30,
-    category: 'Formals'
+    category: 'Formals',
+    piecesPerPack: 2,
   },
   {
     id: '5',
@@ -62,7 +66,8 @@ export const mockProducts: Product[] = [
     price: 1999,
     imageUrl: 'https://picsum.photos/400/504',
     stock: 100,
-    category: 'Casuals'
+    category: 'Casuals',
+    piecesPerPack: 5,
   },
     {
     id: '6',
@@ -73,7 +78,8 @@ export const mockProducts: Product[] = [
     price: 3200,
     imageUrl: 'https://picsum.photos/400/505',
     stock: 40,
-    category: 'Ethnic'
+    category: 'Ethnic',
+    piecesPerPack: 3,
   },
   {
     id: '7',
@@ -84,7 +90,8 @@ export const mockProducts: Product[] = [
     price: 2599,
     imageUrl: 'https://picsum.photos/400/506',
     stock: 80,
-    category: 'Casuals'
+    category: 'Casuals',
+    piecesPerPack: 4,
   },
     {
     id: '8',
@@ -95,7 +102,8 @@ export const mockProducts: Product[] = [
     price: 2100,
     imageUrl: 'https://picsum.photos/400/507',
     stock: 60,
-    category: 'Ethnic'
+    category: 'Ethnic',
+    piecesPerPack: 4,
   },
 ];
 

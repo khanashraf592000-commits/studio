@@ -66,6 +66,10 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
                 <p className="text-muted-foreground uppercase">IN STOCK</p>
                 <p className="font-medium">{product.stock} PIECES</p>
             </div>
+             <div>
+                <p className="text-muted-foreground uppercase">PIECES PER PACK</p>
+                <p className="font-medium">{product.piecesPerPack} PCS</p>
+            </div>
           </div>
           
            <Separator className="my-6" />
