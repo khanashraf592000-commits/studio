@@ -32,7 +32,6 @@ export function CustomerActions({ customer, onStatusChange, onUpdateCustomer }: 
   const [pin, setPin] = useState(customer.pin);
   const [shopName, setShopName] = useState(customer.shopName);
   const [shopAddress, setShopAddress] = useState(customer.shopAddress);
-  const [address, setAddress] = useState(customer.address);
 
   useEffect(() => {
     if (isOpen) {
@@ -41,7 +40,6 @@ export function CustomerActions({ customer, onStatusChange, onUpdateCustomer }: 
         setPin(customer.pin);
         setShopName(customer.shopName);
         setShopAddress(customer.shopAddress);
-        setAddress(customer.address);
     }
   }, [isOpen, customer]);
 
@@ -62,8 +60,7 @@ export function CustomerActions({ customer, onStatusChange, onUpdateCustomer }: 
         email,
         pin,
         shopName,
-        shopAddress,
-        address,
+        shopAddress: shopAddress,
     });
     setIsOpen(false);
   }
@@ -109,10 +106,6 @@ export function CustomerActions({ customer, onStatusChange, onUpdateCustomer }: 
              <div className="space-y-2">
               <Label htmlFor="pin" className="uppercase">PIN</Label>
               <Input id="pin" value={pin} onChange={(e) => setPin(e.target.value)} type="text" maxLength={6} />
-            </div>
-            <div className="space-y-2 md:col-span-2">
-              <Label htmlFor="address" className="uppercase">Personal Address</Label>
-              <Textarea id="address" value={address} onChange={(e) => setAddress(e.target.value)} />
             </div>
             <div className="space-y-2 md:col-span-2">
               <Label htmlFor="shop-address" className="uppercase">Shop Address</Label>

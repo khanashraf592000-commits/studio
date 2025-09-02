@@ -32,7 +32,6 @@ const registerSchema = z.object({
   phone: z.string().min(10, { message: 'Phone number must be at least 10 digits.' }),
   shopName: z.string().min(2, { message: 'Shop name must be at least 2 characters.' }),
   shopAddress: z.string().min(5, { message: 'Shop address must be at least 5 characters.' }),
-  personalAddress: z.string().min(5, { message: 'Personal address must be at least 5 characters.'}),
   pin: z.string().length(6, { message: 'PIN must be 6 digits.' }),
 });
 
@@ -46,7 +45,6 @@ export default function RegisterPage() {
       phone: '',
       shopName: '',
       shopAddress: '',
-      personalAddress: '',
       pin: '',
     },
   });
@@ -123,19 +121,6 @@ export default function RegisterPage() {
                             <FormLabel className="uppercase">Create 6-Digit PIN</FormLabel>
                             <FormControl>
                                 <Input type="password" placeholder="••••••" maxLength={6} {...field} />
-                            </FormControl>
-                            <FormMessage />
-                            </FormItem>
-                        )}
-                        />
-                    <FormField
-                        control={form.control}
-                        name="personalAddress"
-                        render={({ field }) => (
-                            <FormItem className="md:col-span-2">
-                            <FormLabel className="uppercase">Personal Address</FormLabel>
-                            <FormControl>
-                                <Textarea placeholder="Your residential address" {...field} />
                             </FormControl>
                             <FormMessage />
                             </FormItem>

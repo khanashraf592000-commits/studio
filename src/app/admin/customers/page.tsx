@@ -59,7 +59,6 @@ export default function CustomersPage() {
               <TableHead className="uppercase">Name</TableHead>
               <TableHead className="hidden md:table-cell uppercase">Email</TableHead>
               <TableHead className="uppercase">Status</TableHead>
-              <TableHead className="hidden lg:table-cell uppercase">Personal Address</TableHead>
               <TableHead className="hidden lg:table-cell uppercase">Shop Address</TableHead>
               <TableHead>
                 <span className="sr-only uppercase">Actions</span>
@@ -78,7 +77,6 @@ export default function CustomersPage() {
                     {customer.status}
                   </Badge>
                 </TableCell>
-                <TableCell className="hidden lg:table-cell">{customer.address}</TableCell>
                 <TableCell className="hidden lg:table-cell">{customer.shopAddress}</TableCell>
                 <TableCell>
                   <CustomerActions customer={customer} onStatusChange={handleStatusChange} onUpdateCustomer={handleUpdateCustomer} />
