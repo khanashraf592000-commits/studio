@@ -1,0 +1,85 @@
+'use client';
+
+import { Button } from '@/components/ui/button';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { useToast } from '@/hooks/use-toast';
+import { Mail, Phone, MapPin } from 'lucide-react';
+import { useState } from 'react';
+
+export default function ContactUsPage() {
+  const { toast } = useToast();
+  const [phone1, setPhone1] = useState('9876543210');
+  const [phone2, setPhone2] = useState('8765432109');
+  const [phone3, setPhone3] = useState('');
+  const [email1, setEmail1] = useState('contact@kingtraders.com');
+  const [email2, setEmail2] = useState('support@kingtraders.com');
+  const [address, setAddress] = useState('123, Commerce House, Textile Market, Surat, Gujarat - 395002');
+
+
+  const handleSaveChanges = () => {
+    toast({
+      title: 'Contact Details Updated',
+      description: 'Your contact information has been successfully saved.',
+    });
+  };
+
+  return (
+    <div className="grid gap-6">
+      <Card>
+        <CardHeader>
+          <CardTitle>Contact Information</CardTitle>
+          <CardDescription>
+            Update the contact details that will be displayed to your customers.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-8">
+          <div className="space-y-4">
+            <Label className="flex items-center gap-2 font-semibold">
+                <Phone className="w-5 h-5 text-primary" />
+                <span>Phone Numbers</span>
+            </Label>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pl-7">
+              <Input value={phone1} onChange={e => setPhone1(e.target.value)} placeholder="Phone Number 1" />
+              <Input value={phone2} onChange={e => setPhone2(e.target.value)} placeholder="Phone Number 2" />
+              <Input value={phone3} onChange={e => setPhone3(e.target.value)} placeholder="Phone Number 3 (Optional)" />
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            <Label className="flex items-center gap-2 font-semibold">
+                <Mail className="w-5 h-5 text-primary" />
+                <span>Email Addresses</span>
+            </Label>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pl-7">
+              <Input value={email1} onChange={e => setEmail1(e.target.value)} placeholder="Email ID 1" type="email" />
+              <Input value={email2} onChange={e => setEmail2(e.target.value)} placeholder="Email ID 2" type="email" />
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            <Label className="flex items-center gap-2 font-semibold">
+                <MapPin className="w-5 h-5 text-primary" />
+                <span>Business Address</span>
+            </Label>
+            <div className="pl-7">
+                <Textarea value={address} onChange={e => setAddress(e.target.value)} placeholder="Enter your full business address" />
+            </div>
+          </div>
+          
+          <div className="flex justify-end">
+            <Button onClick={handleSaveChanges}>Save Changes</Button>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}

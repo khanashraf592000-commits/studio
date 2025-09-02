@@ -3,6 +3,7 @@ import {
   LayoutGrid,
   LogOut,
   Package,
+  Phone,
   Settings,
   Users,
   Warehouse,
@@ -61,6 +62,14 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 <Link href="/admin/stock">
                   <Warehouse />
                   <span>Stock</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton asChild tooltip="Contact Us">
+                <Link href="/admin/contact">
+                  <Phone />
+                  <span>Contact Us</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
