@@ -29,14 +29,12 @@ export default function DashboardLayout({
     <div className="flex min-h-screen w-full flex-col">
       <header className="sticky top-0 flex h-16 items-center gap-4 border-b bg-background px-4 md:px-6 z-50">
         <nav className="hidden flex-col gap-6 text-lg font-medium md:flex md:flex-row md:items-center md:gap-5 md:text-sm lg:gap-6">
-          <Link href="/dashboard" className="flex items-center gap-2">
-            <Logo />
-          </Link>
           <Link
             href="/dashboard"
-            className="text-muted-foreground transition-colors hover:text-foreground"
+            className="flex items-center gap-2 text-lg font-semibold md:text-base"
           >
-            Dashboard
+            <Logo />
+            <span className="sr-only">KING TRADERS Hub</span>
           </Link>
           <Link
             href="/dashboard/products"
@@ -53,7 +51,9 @@ export default function DashboardLayout({
         </nav>
         <div className="flex w-full items-center gap-4 md:ml-auto md:gap-2 lg:gap-4">
           <div className="md:hidden">
-            <Logo />
+             <Link href="/dashboard">
+              <Logo />
+            </Link>
           </div>
           <div className="ml-auto flex-1 sm:flex-initial">
             {/* Future search bar could go here */}
