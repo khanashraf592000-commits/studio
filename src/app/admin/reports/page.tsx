@@ -197,7 +197,7 @@ export default function ReportsPage() {
             <CardTitle>Customer Growth</CardTitle>
             <CardDescription>
               A line chart showing new vs. total active customers.
-            </Description>
+            </CardDescription>
           </CardHeader>
           <CardContent>
             <ChartContainer
