@@ -11,11 +11,15 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
-import { KeyRound, UserCircle } from 'lucide-react';
+import { KeyRound, Upload } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { useState } from 'react';
+import { cn } from '@/lib/utils';
 
 export default function SettingsPage() {
     const { toast } = useToast();
+    const [adminImage, setAdminImage] = useState('https://picsum.photos/100');
 
     const handleReset = (pinType: string) => {
         toast({
@@ -32,6 +36,17 @@ export default function SettingsPage() {
         })
     }
 
+    const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        if (e.target.files && e.target.files[0]) {
+            const file = e.target.files[0];
+            setAdminImage(URL.createObjectURL(file));
+             toast({
+                title: 'Image Selected',
+                description: 'Click "Save Profile" to apply the changes.',
+            });
+        }
+    };
+
   return (
     <div className="grid gap-6">
        <Card>
@@ -42,8 +57,25 @@ export default function SettingsPage() {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-8">
-           <div className="flex items-start gap-4">
-                <UserCircle className="w-10 h-10 text-muted-foreground mt-2" />
+           <div className="flex flex-col md:flex-row items-start gap-6">
+                <div className="flex flex-col items-center gap-4 w-full md:w-48">
+                    <Avatar className="w-32 h-32 border-4 border-primary/20 shadow-md">
+                        <AvatarImage src={adminImage} alt="Admin" data-ai-hint="profile picture" />
+                        <AvatarFallback>A</AvatarFallback>
+                    </Avatar>
+                     <Label htmlFor="admin-photo-upload" className={cn(
+                        "flex items-center gap-2 cursor-pointer",
+                        "h-9 px-3 py-2",
+                        "border border-input bg-background",
+                        "hover:bg-accent hover:text-accent-foreground",
+                        "rounded-md text-sm font-medium",
+                        "w-full justify-center"
+                    )}>
+                        <Upload className="h-4 w-4" />
+                        <span>Change Photo</span>
+                    </Label>
+                    <Input id="admin-photo-upload" type="file" className="hidden" accept="image/*" onChange={handleImageChange} />
+                </div>
                 <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-2">
                         <Label htmlFor="admin-name">Admin Name</Label>
