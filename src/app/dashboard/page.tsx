@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -11,7 +12,7 @@ import {
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { mockCustomers, mockProducts, mockContactDetails } from '@/lib/mock-data';
-import { Mail, Phone, MapPin, ArrowRight } from 'lucide-react';
+import { Mail, Phone, MapPin, ArrowRight, MessageSquare } from 'lucide-react';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import Image from 'next/image';
 
@@ -96,9 +97,14 @@ export default function CustomerDashboardPage() {
                 </div>
                 <div>
                     <h3 className="font-semibold uppercase">Call Us</h3>
-                    <div className="text-muted-foreground">
+                    <div className="text-muted-foreground space-y-1">
                         {contactDetails.phones.filter(p => p).map((phone, index) => (
-                            <a key={index} href={`tel:${phone}`} className="block hover:underline">{phone}</a>
+                            <div key={index} className="flex flex-col">
+                                <a href={`tel:${phone}`} className="hover:underline">{phone}</a>
+                                <a href={`https://wa.me/91${phone}`} target="_blank" rel="noopener noreferrer" className="text-xs text-green-500 hover:underline flex items-center gap-1">
+                                    <MessageSquare className="w-3 h-3" /> WhatsApp
+                                </a>
+                            </div>
                         ))}
                     </div>
                 </div>

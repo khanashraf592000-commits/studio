@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Button } from '@/components/ui/button';
@@ -12,7 +13,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
-import { Mail, Phone, MapPin } from 'lucide-react';
+import { Mail, Phone, MapPin, MessageSquare } from 'lucide-react';
 import { useState } from 'react';
 import { mockContactDetails } from '@/lib/mock-data';
 
@@ -44,7 +45,7 @@ export default function ContactUsPage() {
           <div className="space-y-4">
             <Label className="flex items-center gap-2 font-semibold uppercase">
                 <Phone className="w-5 h-5 text-primary" />
-                <span>Phone Numbers</span>
+                <span>Phone & WhatsApp Numbers</span>
             </Label>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pl-7">
               <Input 
@@ -63,6 +64,10 @@ export default function ContactUsPage() {
                 placeholder="Phone Number 3 (Optional)" 
               />
             </div>
+             <p className="pl-7 text-xs text-muted-foreground flex items-center gap-2">
+                <MessageSquare className="w-3.5 h-3.5" />
+                <span>Customers will be able to contact these numbers on WhatsApp.</span>
+            </p>
           </div>
 
           <div className="space-y-4">

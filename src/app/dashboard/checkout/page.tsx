@@ -13,7 +13,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { CheckCircle, Package, Package2, ShoppingCart, CreditCard, TicketPercent, Phone, Mail, MapPin } from 'lucide-react';
+import { CheckCircle, Package, Package2, ShoppingCart, CreditCard, TicketPercent, Phone, Mail, MapPin, MessageSquare } from 'lucide-react';
 import Link from 'next/link';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
@@ -255,7 +255,12 @@ export default function CheckoutPage() {
                                 <h4 className="font-semibold uppercase">PHONE</h4>
                                 <div className="text-muted-foreground">
                                     {contactDetails.phones.filter(p => p).map((phone, index) => (
-                                        <a key={index} href={`tel:${phone}`} className="block hover:underline">{phone}</a>
+                                        <div key={index} className="flex flex-col">
+                                            <a href={`tel:${phone}`} className="hover:underline">{phone}</a>
+                                            <a href={`https://wa.me/91${phone}`} target="_blank" rel="noopener noreferrer" className="text-xs text-green-500 hover:underline flex items-center gap-1">
+                                               <MessageSquare className="w-3 h-3" /> WhatsApp
+                                            </a>
+                                        </div>
                                     ))}
                                 </div>
                             </div>
