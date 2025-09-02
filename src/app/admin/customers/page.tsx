@@ -9,6 +9,13 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { mockCustomers } from '@/lib/mock-data';
 import { CustomerActions } from './components/customer-actions';
+import {
+    Card,
+    CardContent,
+    CardDescription,
+    CardHeader,
+    CardTitle,
+  } from '@/components/ui/card';
 
 export default function CustomersPage() {
   return (
@@ -26,6 +33,7 @@ export default function CustomersPage() {
               <TableHead>Name</TableHead>
               <TableHead className="hidden md:table-cell">Email</TableHead>
               <TableHead>Status</TableHead>
+              <TableHead>PIN</TableHead>
               <TableHead className="hidden md:table-cell">Phone</TableHead>
               <TableHead>
                 <span className="sr-only">Actions</span>
@@ -44,6 +52,7 @@ export default function CustomersPage() {
                     {customer.status}
                   </Badge>
                 </TableCell>
+                <TableCell>{customer.pin}</TableCell>
                 <TableCell className="hidden md:table-cell">
                   {customer.phone}
                 </TableCell>
@@ -58,11 +67,3 @@ export default function CustomersPage() {
     </Card>
   );
 }
-
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
