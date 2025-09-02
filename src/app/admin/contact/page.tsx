@@ -35,14 +35,14 @@ export default function ContactUsPage() {
     <div className="grid gap-6">
       <Card>
         <CardHeader>
-          <CardTitle>Contact Information</CardTitle>
-          <CardDescription>
+          <CardTitle className="uppercase">Contact Information</CardTitle>
+          <CardDescription className="uppercase">
             Update the contact details that will be displayed to your customers.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-8">
           <div className="space-y-4">
-            <Label className="flex items-center gap-2 font-semibold">
+            <Label className="flex items-center gap-2 font-semibold uppercase">
                 <Phone className="w-5 h-5 text-primary" />
                 <span>Phone Numbers</span>
             </Label>
@@ -66,7 +66,7 @@ export default function ContactUsPage() {
           </div>
 
           <div className="space-y-4">
-            <Label className="flex items-center gap-2 font-semibold">
+            <Label className="flex items-center gap-2 font-semibold uppercase">
                 <Mail className="w-5 h-5 text-primary" />
                 <span>Email Addresses</span>
             </Label>
@@ -87,7 +87,7 @@ export default function ContactUsPage() {
           </div>
 
           <div className="space-y-4">
-            <Label className="flex items-center gap-2 font-semibold">
+            <Label className="flex items-center gap-2 font-semibold uppercase">
                 <MapPin className="w-5 h-5 text-primary" />
                 <span>Business Address</span>
             </Label>
@@ -101,7 +101,7 @@ export default function ContactUsPage() {
           </div>
           
           <div className="flex justify-end">
-            <Button onClick={handleSaveChanges}>Save Changes</Button>
+            <Button onClick={handleSaveChanges} className="uppercase">Save Changes</Button>
           </div>
         </CardContent>
       </Card>

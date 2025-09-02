@@ -119,23 +119,23 @@ export default function ReportsPage() {
       <Card>
         <CardHeader className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div>
-            <CardTitle>Analytics</CardTitle>
-            <CardDescription>
+            <CardTitle className="uppercase">Analytics</CardTitle>
+            <CardDescription className="uppercase">
               View key metrics over your selected date range.
             </CardDescription>
           </div>
           <div className="flex flex-wrap items-center justify-start md:justify-end gap-2">
-            <Button variant="outline" onClick={() => setDatePreset(1)}>Today</Button>
-            <Button variant="outline" onClick={() => setDatePreset(7)}>Last 7 Days</Button>
-            <Button variant="outline" onClick={() => setDatePreset(30)}>Last 30 Days</Button>
-            <Button variant="outline" onClick={() => setMonthPreset(3)}>Last 3 Months</Button>
+            <Button variant="outline" onClick={() => setDatePreset(1)} className="uppercase">Today</Button>
+            <Button variant="outline" onClick={() => setDatePreset(7)} className="uppercase">Last 7 Days</Button>
+            <Button variant="outline" onClick={() => setDatePreset(30)} className="uppercase">Last 30 Days</Button>
+            <Button variant="outline" onClick={() => setMonthPreset(3)} className="uppercase">Last 3 Months</Button>
             <Popover>
               <PopoverTrigger asChild>
                 <Button
                   id="date"
                   variant={"outline"}
                   className={cn(
-                    "w-full sm:w-[260px] justify-start text-left font-normal",
+                    "w-full sm:w-[260px] justify-start text-left font-normal uppercase",
                     !date && "text-muted-foreground"
                   )}
                 >
@@ -172,8 +172,8 @@ export default function ReportsPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card>
           <CardHeader>
-            <CardTitle>Sales Over Time</CardTitle>
-            <CardDescription>
+            <CardTitle className="uppercase">Sales Over Time</CardTitle>
+            <CardDescription className="uppercase">
               A bar chart showing total sales for the selected period.
             </CardDescription>
           </CardHeader>
@@ -194,8 +194,8 @@ export default function ReportsPage() {
         </Card>
         <Card>
           <CardHeader>
-            <CardTitle>Customer Growth</CardTitle>
-            <CardDescription>
+            <CardTitle className="uppercase">Customer Growth</CardTitle>
+            <CardDescription className="uppercase">
               A line chart showing new vs. total active customers.
             </CardDescription>
           </CardHeader>

@@ -39,7 +39,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               <SidebarMenuButton asChild tooltip="Dashboard">
                 <Link href="/admin/dashboard">
                   <LayoutGrid />
-                  <span>Dashboard</span>
+                  <span className="uppercase">Dashboard</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -47,7 +47,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               <SidebarMenuButton asChild tooltip="Customers">
                 <Link href="/admin/customers">
                   <Users />
-                  <span>Customers</span>
+                  <span className="uppercase">Customers</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -55,7 +55,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               <SidebarMenuButton asChild tooltip="Products">
                 <Link href="/admin/products">
                   <Package />
-                  <span>Products</span>
+                  <span className="uppercase">Products</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -63,7 +63,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               <SidebarMenuButton asChild tooltip="Stock Management">
                 <Link href="/admin/stock">
                   <Warehouse />
-                  <span>Stock</span>
+                  <span className="uppercase">Stock</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -71,7 +71,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               <SidebarMenuButton asChild tooltip="Staff">
                 <Link href="/admin/staff">
                   <Shield />
-                  <span>Staff</span>
+                  <span className="uppercase">Staff</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -79,7 +79,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               <SidebarMenuButton asChild tooltip="Reports">
                 <Link href="/admin/reports">
                   <BarChart />
-                  <span>Reports</span>
+                  <span className="uppercase">Reports</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -87,7 +87,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               <SidebarMenuButton asChild tooltip="Contact Us">
                 <Link href="/admin/contact">
                   <Phone />
-                  <span>Contact Us</span>
+                  <span className="uppercase">Contact Us</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -95,7 +95,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               <SidebarMenuButton asChild tooltip="Settings">
                 <Link href="/admin/settings">
                   <Settings />
-                  <span>Settings</span>
+                  <span className="uppercase">Settings</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -107,7 +107,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             <AvatarFallback>A</AvatarFallback>
           </Avatar>
           <div className="flex flex-col">
-            <span className="text-sm font-semibold text-sidebar-foreground">Admin User</span>
+            <span className="text-sm font-semibold text-sidebar-foreground uppercase">Admin User</span>
           </div>
           <Button asChild variant="ghost" size="icon" className="ml-auto text-sidebar-foreground hover:text-sidebar-accent-foreground">
              <Link href="/admin/login">
@@ -119,7 +119,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <SidebarInset>
         <header className="flex h-14 items-center gap-4 border-b bg-muted/40 px-6">
             <SidebarTrigger className="md:hidden"/>
-            <h1 className="text-lg font-semibold md:text-xl">Admin Dashboard</h1>
+            <h1 className="text-lg font-semibold md:text-xl uppercase">Admin Dashboard</h1>
         </header>
         <main className="flex-1 p-6">{children}</main>
       </SidebarInset>

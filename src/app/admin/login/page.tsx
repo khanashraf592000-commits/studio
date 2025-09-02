@@ -19,14 +19,14 @@ export default function AdminLoginPage() {
         <Card className="shadow-lg border-primary/20">
           <CardHeader className="items-center text-center">
             <Logo className="text-white" />
-            <CardTitle className="text-2xl font-headline pt-4 text-white">Admin Access</CardTitle>
-            <CardDescription className="text-gray-400">
+            <CardTitle className="text-2xl font-headline pt-4 text-white uppercase">Admin Access</CardTitle>
+            <CardDescription className="text-gray-400 uppercase">
               Enter your PIN to log in to the management dashboard.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="admin-pin-input" className="text-white">Admin PIN</Label>
+              <Label htmlFor="admin-pin-input" className="text-white uppercase">Admin PIN</Label>
               <Input
                 id="admin-pin-input"
                 type="password"
@@ -37,10 +37,10 @@ export default function AdminLoginPage() {
             </div>
           </CardContent>
           <CardFooter className="flex flex-col gap-4">
-            <Button className="w-full" asChild>
+            <Button className="w-full uppercase" asChild>
               <Link href="/admin/dashboard">Login as Admin</Link>
             </Button>
-            <div className="text-center text-sm text-gray-500">
+            <div className="text-center text-sm text-gray-500 uppercase">
               <Link
                 href="/"
                 className="font-semibold text-accent underline-offset-4 hover:underline"

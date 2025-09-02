@@ -20,7 +20,7 @@ export function Logo({ className, showText = true }: LogoProps) {
         <path d="M11 11H29V15.5H22V28.5H18V15.5H11V11Z" fill="hsl(var(--primary-foreground))"/>
       </svg>
 
-      {showText && <span className="text-primary">KING TRADERS Hub</span>}
+      {showText && <span className="text-primary uppercase">KING TRADERS Hub</span>}
     </div>
   );
 }

@@ -149,13 +149,13 @@ export default function StaffManagementPage() {
           <CardHeader>
             <div className="flex items-center justify-between">
                 <div>
-                    <CardTitle>Staff Management</CardTitle>
-                    <CardDescription>
+                    <CardTitle className="uppercase">Staff Management</CardTitle>
+                    <CardDescription className="uppercase">
                         Add, edit, or remove staff members and manage their permissions.
                     </CardDescription>
                 </div>
                  <DialogTrigger asChild>
-                    <Button size="sm" className="gap-1">
+                    <Button size="sm" className="gap-1 uppercase">
                         <PlusCircle className="h-3.5 w-3.5" />
                         <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
                             Add Staff
@@ -168,13 +168,13 @@ export default function StaffManagementPage() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="hidden w-[64px] sm:table-cell">Photo</TableHead>
-                  <TableHead>Name</TableHead>
-                  <TableHead>Role</TableHead>
-                  <TableHead className="hidden md:table-cell">Email</TableHead>
-                  <TableHead className="hidden md:table-cell">Phone</TableHead>
+                  <TableHead className="hidden w-[64px] sm:table-cell uppercase">Photo</TableHead>
+                  <TableHead className="uppercase">Name</TableHead>
+                  <TableHead className="uppercase">Role</TableHead>
+                  <TableHead className="hidden md:table-cell uppercase">Email</TableHead>
+                  <TableHead className="hidden md:table-cell uppercase">Phone</TableHead>
                   <TableHead>
-                    <span className="sr-only">Actions</span>
+                    <span className="sr-only uppercase">Actions</span>
                   </TableHead>
                 </TableRow>
               </TableHeader>
@@ -189,7 +189,7 @@ export default function StaffManagementPage() {
                     </TableCell>
                     <TableCell className="font-medium">{staff.name}</TableCell>
                      <TableCell>
-                        <Badge variant={staff.role === 'admin' ? 'default' : 'secondary'} className="gap-1">
+                        <Badge variant={staff.role === 'admin' ? 'default' : 'secondary'} className="gap-1 uppercase">
                            {staff.role === 'admin' ? <Shield className="w-3.5 h-3.5" /> : <User className="w-3.5 h-3.5" />}
                            <span>{staff.role.charAt(0).toUpperCase() + staff.role.slice(1)}</span>
                         </Badge>
@@ -217,32 +217,32 @@ export default function StaffManagementPage() {
         
         <DialogContent className="sm:max-w-3xl">
             <DialogHeader>
-                <DialogTitle>Add New Staff Member</DialogTitle>
+                <DialogTitle className="uppercase">Add New Staff Member</DialogTitle>
             </DialogHeader>
              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 py-4">
                 <div className="md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                        <Label htmlFor="name">Full Name</Label>
+                        <Label htmlFor="name" className="uppercase">Full Name</Label>
                         <Input id="name" value={name} onChange={e => setName(e.target.value)} placeholder="e.g. John Doe" />
                     </div>
                     <div className="space-y-2">
-                        <Label htmlFor="email">Email</Label>
+                        <Label htmlFor="email" className="uppercase">Email</Label>
                         <Input id="email" type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="e.g. john.d@example.com" />
                     </div>
                     <div className="space-y-2">
-                        <Label htmlFor="phone">Phone</Label>
+                        <Label htmlFor="phone" className="uppercase">Phone</Label>
                         <Input id="phone" type="tel" value={phone} onChange={e => setPhone(e.target.value)} placeholder="e.g. 9876543210" />
                     </div>
                     <div className="space-y-2">
-                        <Label htmlFor="pin">6-Digit PIN</Label>
+                        <Label htmlFor="pin" className="uppercase">6-Digit PIN</Label>
                         <Input id="pin" type="password" value={pin} onChange={e => setPin(e.target.value)} placeholder="e.g. 123456" maxLength={6} />
                     </div>
                      <div className="space-y-2 md:col-span-2">
-                        <Label htmlFor="address">Address</Label>
+                        <Label htmlFor="address" className="uppercase">Address</Label>
                         <Textarea id="address" value={address} onChange={e => setAddress(e.target.value)} placeholder="Enter staff member's address"/>
                     </div>
                     <div className="space-y-2">
-                        <Label htmlFor="role">Role</Label>
+                        <Label htmlFor="role" className="uppercase">Role</Label>
                         <Select value={role} onValueChange={(v) => setRole(v as 'admin' | 'staff')}>
                             <SelectTrigger id="role"><SelectValue placeholder="Select role" /></SelectTrigger>
                             <SelectContent>
@@ -254,7 +254,7 @@ export default function StaffManagementPage() {
                 </div>
 
                 <div className="flex flex-col items-center gap-4">
-                    <Label>Profile Photo</Label>
+                    <Label className="uppercase">Profile Photo</Label>
                     <Avatar className="w-32 h-32 border-4 border-primary/20 shadow-md">
                         <AvatarImage src={photoFile ? URL.createObjectURL(photoFile) : ''} alt="Staff member photo" data-ai-hint="person face" />
                         <AvatarFallback><User className="w-16 h-16 text-muted-foreground"/></AvatarFallback>
@@ -265,7 +265,7 @@ export default function StaffManagementPage() {
                         "border border-input bg-background",
                         "hover:bg-accent hover:text-accent-foreground",
                         "rounded-md text-sm font-medium",
-                        "w-full justify-center max-w-48"
+                        "w-full justify-center uppercase"
                     )}>
                         <Upload className="h-4 w-4" />
                         <span>Choose Photo</span>
@@ -274,7 +274,7 @@ export default function StaffManagementPage() {
                 </div>
                 
                 <div className="space-y-4 md:col-span-3">
-                    <Label>Permissions</Label>
+                    <Label className="uppercase">Permissions</Label>
                      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 rounded-md border p-4">
                        {allPermissions.map(p => (
                          <div key={p.id} className="flex items-center space-x-2">
@@ -284,7 +284,7 @@ export default function StaffManagementPage() {
                                 onCheckedChange={(checked) => handlePermissionChange(p.id, checked)}
                                 disabled={role === 'admin'}
                             />
-                            <Label htmlFor={`perm-${p.id}`} className="font-normal">{p.label}</Label>
+                            <Label htmlFor={`perm-${p.id}`} className="font-normal uppercase">{p.label}</Label>
                         </div>
                        ))}
                     </div>
@@ -292,9 +292,9 @@ export default function StaffManagementPage() {
              </div>
              <DialogFooter>
                 <DialogClose asChild>
-                    <Button type="button" variant="secondary" onClick={clearAddForm}>Cancel</Button>
+                    <Button type="button" variant="secondary" onClick={clearAddForm} className="uppercase">Cancel</Button>
                 </DialogClose>
-                <Button onClick={handleAddStaff}>Add Member</Button>
+                <Button onClick={handleAddStaff} className="uppercase">Add Member</Button>
             </DialogFooter>
         </DialogContent>
       </Dialog>

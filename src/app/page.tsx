@@ -22,12 +22,12 @@ export default function LoginPage() {
         <Card className="shadow-lg">
           <CardHeader className="items-center text-center">
             <Logo />
-            <CardTitle className="text-2xl font-headline pt-4">Customer Login</CardTitle>
-            <CardDescription>Enter your PIN to access your account</CardDescription>
+            <CardTitle className="text-2xl font-headline pt-4 uppercase">Customer Login</CardTitle>
+            <CardDescription className="uppercase">Enter your PIN to access your account</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="pin">PIN</Label>
+              <Label htmlFor="pin" className="uppercase">PIN</Label>
               <Input
                 id="pin"
                 type="password"
@@ -38,20 +38,20 @@ export default function LoginPage() {
             </div>
             <div className="flex items-center space-x-2">
               <Checkbox id="remember-me" />
-              <Label htmlFor="remember-me" className="font-normal">Remember me</Label>
+              <Label htmlFor="remember-me" className="font-normal uppercase">Remember me</Label>
             </div>
           </CardContent>
           <CardFooter className="flex flex-col gap-4">
-            <Button className="w-full" asChild>
+            <Button className="w-full uppercase" asChild>
               <Link href="/dashboard">Login</Link>
             </Button>
-            <div className="text-center text-sm text-muted-foreground">
+            <div className="text-center text-sm text-muted-foreground uppercase">
               New customer?{' '}
               <Link href="/register" className="font-semibold text-primary underline-offset-4 hover:underline">
                 Register here
               </Link>
             </div>
-             <div className="text-center text-sm text-muted-foreground">
+             <div className="text-center text-sm text-muted-foreground uppercase">
               <Link href="/admin/login" className="font-semibold text-primary underline-offset-4 hover:underline">
                 Switch to Admin Login
               </Link>

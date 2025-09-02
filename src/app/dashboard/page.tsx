@@ -23,18 +23,18 @@ export default function CustomerDashboardPage() {
   return (
     <div className="container mx-auto py-8">
       <header className="mb-8">
-        <h1 className="text-4xl font-bold font-headline tracking-tight">
+        <h1 className="text-4xl font-bold font-headline tracking-tight uppercase">
           Welcome, {customer.name.split(' ')[0]}!
         </h1>
-        <p className="text-muted-foreground mt-2">
+        <p className="text-muted-foreground mt-2 uppercase">
           Here's a quick overview of our latest products and how to reach us.
         </p>
       </header>
       
       <Card className="mb-8 shadow-lg">
         <CardHeader>
-            <CardTitle>Latest Arrivals</CardTitle>
-            <CardDescription>Check out the newest additions to our collection.</CardDescription>
+            <CardTitle className="uppercase">Latest Arrivals</CardTitle>
+            <CardDescription className="uppercase">Check out the newest additions to our collection.</CardDescription>
         </CardHeader>
         <CardContent>
             <Carousel
@@ -60,8 +60,8 @@ export default function CustomerDashboardPage() {
                                     />
                                 </div>
                                 <div className="p-4">
-                                     <h3 className="font-semibold text-lg">{product.type}</h3>
-                                     <p className="text-sm text-muted-foreground">Style: {product.styleNumber}</p>
+                                     <h3 className="font-semibold text-lg uppercase">{product.type}</h3>
+                                     <p className="text-sm text-muted-foreground uppercase">Style: {product.styleNumber}</p>
                                      <p className="text-lg font-bold mt-2">₹{product.price.toLocaleString()}</p>
                                 </div>
                             </CardContent>
@@ -75,7 +75,7 @@ export default function CustomerDashboardPage() {
             </Carousel>
         </CardContent>
         <CardFooter className="justify-end">
-            <Button asChild>
+            <Button asChild className="uppercase">
                 <Link href="/dashboard/products">
                     <span>View All Products</span>
                     <ArrowRight className="ml-2 h-4 w-4" />
@@ -86,8 +86,8 @@ export default function CustomerDashboardPage() {
 
       <Card>
          <CardHeader>
-            <CardTitle>Contact Information</CardTitle>
-            <CardDescription>Get in touch with us for any inquiries.</CardDescription>
+            <CardTitle className="uppercase">Contact Information</CardTitle>
+            <CardDescription className="uppercase">Get in touch with us for any inquiries.</CardDescription>
         </CardHeader>
         <CardContent className="grid md:grid-cols-3 gap-6">
             <div className="flex items-start gap-4">
@@ -95,7 +95,7 @@ export default function CustomerDashboardPage() {
                     <Phone className="w-6 h-6" />
                 </div>
                 <div>
-                    <h3 className="font-semibold">Call Us</h3>
+                    <h3 className="font-semibold uppercase">Call Us</h3>
                     <div className="text-muted-foreground">
                         {contactDetails.phones.filter(p => p).map((phone, index) => (
                             <a key={index} href={`tel:${phone}`} className="block hover:underline">{phone}</a>
@@ -108,7 +108,7 @@ export default function CustomerDashboardPage() {
                     <Mail className="w-6 h-6" />
                 </div>
                 <div>
-                    <h3 className="font-semibold">Email Us</h3>
+                    <h3 className="font-semibold uppercase">Email Us</h3>
                     <div className="text-muted-foreground">
                          {contactDetails.emails.filter(e => e).map((email, index) => (
                             <a key={index} href={`mailto:${email}`} className="block hover:underline">{email}</a>
@@ -121,7 +121,7 @@ export default function CustomerDashboardPage() {
                     <MapPin className="w-6 h-6" />
                 </div>
                 <div>
-                    <h3 className="font-semibold">Visit Us</h3>
+                    <h3 className="font-semibold uppercase">Visit Us</h3>
                     <p className="text-muted-foreground">{contactDetails.address}</p>
                 </div>
             </div>

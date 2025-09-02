@@ -26,15 +26,15 @@ export default function ProductsPage() {
       <CardHeader>
         <div className="flex items-center justify-between">
             <div>
-                <CardTitle>Product Catalog</CardTitle>
-                <CardDescription>
+                <CardTitle className="uppercase">Product Catalog</CardTitle>
+                <CardDescription className="uppercase">
                 Manage your product inventory and details.
                 </CardDescription>
             </div>
             <Button size="sm" className="gap-1" asChild>
                 <Link href="/admin/stock">
                     <PlusCircle className="h-3.5 w-3.5" />
-                    <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
+                    <span className="sr-only sm:not-sr-only sm:whitespace-nowrap uppercase">
                         Add Product
                     </span>
                 </Link>
@@ -46,15 +46,15 @@ export default function ProductsPage() {
           <TableHeader>
             <TableRow>
               <TableHead className="hidden w-[100px] sm:table-cell">
-                <span className="sr-only">Image</span>
+                <span className="sr-only uppercase">Image</span>
               </TableHead>
-              <TableHead>Style No.</TableHead>
-              <TableHead>Type</TableHead>
-              <TableHead className="hidden md:table-cell">Fabric</TableHead>
-              <TableHead>Price</TableHead>
-              <TableHead className="hidden md:table-cell">Stock</TableHead>
+              <TableHead className="uppercase">Style No.</TableHead>
+              <TableHead className="uppercase">Type</TableHead>
+              <TableHead className="hidden md:table-cell uppercase">Fabric</TableHead>
+              <TableHead className="uppercase">Price</TableHead>
+              <TableHead className="hidden md:table-cell uppercase">Stock</TableHead>
               <TableHead>
-                <span className="sr-only">Actions</span>
+                <span className="sr-only uppercase">Actions</span>
               </TableHead>
             </TableRow>
           </TableHeader>

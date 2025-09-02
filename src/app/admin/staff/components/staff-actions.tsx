@@ -119,45 +119,45 @@ export function StaffActions({
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
-          <DropdownMenuLabel>Actions</DropdownMenuLabel>
+          <DropdownMenuLabel className="uppercase">Actions</DropdownMenuLabel>
            <DialogTrigger asChild>
-             <DropdownMenuItem onSelect={(e) => e.preventDefault()}>Edit</DropdownMenuItem>
+             <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="uppercase">Edit</DropdownMenuItem>
            </DialogTrigger>
            <DropdownMenuSeparator />
            <AlertDialogTrigger asChild>
-            <DropdownMenuItem className="text-destructive focus:text-destructive">Delete</DropdownMenuItem>
+            <DropdownMenuItem className="text-destructive focus:text-destructive uppercase">Delete</DropdownMenuItem>
            </AlertDialogTrigger>
         </DropdownMenuContent>
       </DropdownMenu>
 
       <DialogContent className="sm:max-w-3xl">
         <DialogHeader>
-          <DialogTitle>Edit Staff Member</DialogTitle>
+          <DialogTitle className="uppercase">Edit Staff Member</DialogTitle>
         </DialogHeader>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 py-4">
              <div className="md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                    <Label htmlFor="edit-name">Full Name</Label>
+                    <Label htmlFor="edit-name" className="uppercase">Full Name</Label>
                     <Input id="edit-name" value={name} onChange={e => setName(e.target.value)} />
                 </div>
                 <div className="space-y-2">
-                    <Label htmlFor="edit-email">Email</Label>
+                    <Label htmlFor="edit-email" className="uppercase">Email</Label>
                     <Input id="edit-email" type="email" value={email} onChange={e => setEmail(e.target.value)} />
                 </div>
                     <div className="space-y-2">
-                    <Label htmlFor="edit-phone">Phone</Label>
+                    <Label htmlFor="edit-phone" className="uppercase">Phone</Label>
                     <Input id="edit-phone" type="tel" value={phone} onChange={e => setPhone(e.target.value)} />
                 </div>
                     <div className="space-y-2">
-                    <Label htmlFor="edit-pin">6-Digit PIN</Label>
+                    <Label htmlFor="edit-pin" className="uppercase">6-Digit PIN</Label>
                     <Input id="edit-pin" type="text" value={pin} onChange={e => setPin(e.target.value)} maxLength={6} />
                 </div>
                  <div className="space-y-2 md:col-span-2">
-                    <Label htmlFor="edit-address">Address</Label>
+                    <Label htmlFor="edit-address" className="uppercase">Address</Label>
                     <Textarea id="edit-address" value={address} onChange={e => setAddress(e.target.value)} placeholder="Enter staff member's address"/>
                 </div>
                 <div className="space-y-2">
-                    <Label htmlFor="edit-role">Role</Label>
+                    <Label htmlFor="edit-role" className="uppercase">Role</Label>
                     <Select value={role} onValueChange={(v) => setRole(v as 'admin' | 'staff')}>
                         <SelectTrigger id="edit-role"><SelectValue placeholder="Select role" /></SelectTrigger>
                         <SelectContent>
@@ -169,7 +169,7 @@ export function StaffActions({
             </div>
 
             <div className="flex flex-col items-center gap-4">
-                <Label>Profile Photo</Label>
+                <Label className="uppercase">Profile Photo</Label>
                 <Avatar className="w-32 h-32 border-4 border-primary/20 shadow-md">
                     <AvatarImage src={photoUrl} alt={name} data-ai-hint="person face" />
                     <AvatarFallback><User className="w-16 h-16 text-muted-foreground"/></AvatarFallback>
@@ -180,7 +180,7 @@ export function StaffActions({
                     "border border-input bg-background",
                     "hover:bg-accent hover:text-accent-foreground",
                     "rounded-md text-sm font-medium",
-                    "w-full justify-center max-w-48"
+                    "w-full justify-center uppercase"
                 )}>
                     <Upload className="h-4 w-4" />
                     <span>Change Photo</span>
@@ -189,7 +189,7 @@ export function StaffActions({
             </div>
 
             <div className="space-y-4 md:col-span-3">
-                <Label>Permissions</Label>
+                <Label className="uppercase">Permissions</Label>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4 rounded-md border p-4">
                     {allPermissions.map(p => (
                         <div key={`edit-${p.id}`} className="flex items-center space-x-2">
@@ -199,7 +199,7 @@ export function StaffActions({
                             onCheckedChange={(checked) => handlePermissionChange(p.id, checked)}
                             disabled={role === 'admin'}
                         />
-                        <Label htmlFor={`edit-perm-${p.id}`} className="font-normal">{p.label}</Label>
+                        <Label htmlFor={`edit-perm-${p.id}`} className="font-normal uppercase">{p.label}</Label>
                     </div>
                     ))}
                 </div>
@@ -207,22 +207,22 @@ export function StaffActions({
             </div>
         <DialogFooter>
             <DialogClose asChild>
-                <Button type="button" variant="secondary">Cancel</Button>
+                <Button type="button" variant="secondary" className="uppercase">Cancel</Button>
             </DialogClose>
-            <Button onClick={handleSaveChanges}>Save Changes</Button>
+            <Button onClick={handleSaveChanges} className="uppercase">Save Changes</Button>
         </DialogFooter>
       </DialogContent>
 
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
-          <AlertDialogDescription>
+          <AlertDialogTitle className="uppercase">Are you absolutely sure?</AlertDialogTitle>
+          <AlertDialogDescription className="uppercase">
             This action cannot be undone. This will permanently remove {staff.name} from the staff list.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
-          <AlertDialogAction onClick={() => onDelete(staff.id)} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
+          <AlertDialogCancel className="uppercase">Cancel</AlertDialogCancel>
+          <AlertDialogAction onClick={() => onDelete(staff.id)} className="bg-destructive text-destructive-foreground hover:bg-destructive/90 uppercase">
             Delete
           </AlertDialogAction>
         </AlertDialogFooter>

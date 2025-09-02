@@ -77,11 +77,11 @@ export function CustomerActions({ customer, onStatusChange, onUpdateCustomer }: 
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
-          <DropdownMenuLabel>Actions</DropdownMenuLabel>
+          <DropdownMenuLabel className="uppercase">Actions</DropdownMenuLabel>
           <DialogTrigger asChild>
-            <DropdownMenuItem onSelect={(e) => e.preventDefault()}>Edit</DropdownMenuItem>
+            <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="uppercase">Edit</DropdownMenuItem>
           </DialogTrigger>
-          <DropdownMenuItem onClick={handleBlock}>
+          <DropdownMenuItem onClick={handleBlock} className="uppercase">
             {customer.status === 'active' ? 'Block' : 'Unblock'}
           </DropdownMenuItem>
         </DropdownMenuContent>
@@ -89,38 +89,38 @@ export function CustomerActions({ customer, onStatusChange, onUpdateCustomer }: 
 
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>Edit Customer: {customer.name}</DialogTitle>
+          <DialogTitle className="uppercase">Edit Customer: {customer.name}</DialogTitle>
         </DialogHeader>
         <div className="grid gap-4 py-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="name">Name</Label>
+              <Label htmlFor="name" className="uppercase">Name</Label>
               <Input id="name" value={name} onChange={(e) => setName(e.target.value)} />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email" className="uppercase">Email</Label>
               <Input id="email" value={email} onChange={(e) => setEmail(e.target.value)} />
             </div>
              <div className="space-y-2">
-              <Label htmlFor="shop-name">Shop Name</Label>
+              <Label htmlFor="shop-name" className="uppercase">Shop Name</Label>
               <Input id="shop-name" value={shopName} onChange={(e) => setShopName(e.target.value)} />
             </div>
              <div className="space-y-2">
-              <Label htmlFor="pin">PIN</Label>
+              <Label htmlFor="pin" className="uppercase">PIN</Label>
               <Input id="pin" value={pin} onChange={(e) => setPin(e.target.value)} type="text" maxLength={6} />
             </div>
             <div className="space-y-2 md:col-span-2">
-              <Label htmlFor="address">Personal Address</Label>
+              <Label htmlFor="address" className="uppercase">Personal Address</Label>
               <Textarea id="address" value={address} onChange={(e) => setAddress(e.target.value)} />
             </div>
             <div className="space-y-2 md:col-span-2">
-              <Label htmlFor="shop-address">Shop Address</Label>
+              <Label htmlFor="shop-address" className="uppercase">Shop Address</Label>
               <Textarea id="shop-address" value={shopAddress} onChange={(e) => setShopAddress(e.target.value)} />
             </div>
           </div>
         </div>
         <div className="flex justify-end">
-            <Button onClick={handleSaveChanges}>Save changes</Button>
+            <Button onClick={handleSaveChanges} className="uppercase">Save changes</Button>
         </div>
       </DialogContent>
     </Dialog>

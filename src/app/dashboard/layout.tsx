@@ -34,17 +34,17 @@ export default function DashboardLayout({
             className="flex items-center gap-2 text-lg font-semibold md:text-base"
           >
             <Logo />
-            <span className="sr-only">KING TRADERS Hub</span>
+            <span className="sr-only uppercase">KING TRADERS Hub</span>
           </Link>
           <Link
             href="/dashboard/products"
-            className="text-muted-foreground transition-colors hover:text-foreground"
+            className="text-muted-foreground transition-colors hover:text-foreground uppercase"
           >
             Products
           </Link>
           <Link
             href="/dashboard/profile"
-            className="text-muted-foreground transition-colors hover:text-foreground"
+            className="text-muted-foreground transition-colors hover:text-foreground uppercase"
           >
             Profile
           </Link>
@@ -60,28 +60,28 @@ export default function DashboardLayout({
           </div>
           <Button variant="ghost" size="icon" className="rounded-full">
             <Palette className="h-5 w-5" />
-            <span className="sr-only">Customize Theme</span>
+            <span className="sr-only uppercase">Customize Theme</span>
           </Button>
           <Button variant="ghost" size="icon" className="rounded-full">
             <Bell className="h-5 w-5" />
-            <span className="sr-only">Toggle notifications</span>
+            <span className="sr-only uppercase">Toggle notifications</span>
           </Button>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="secondary" size="icon" className="rounded-full">
                 <User className="h-5 w-5" />
-                <span className="sr-only">Toggle user menu</span>
+                <span className="sr-only uppercase">Toggle user menu</span>
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuLabel>My Account</DropdownMenuLabel>
+              <DropdownMenuLabel className="uppercase">My Account</DropdownMenuLabel>
               <DropdownMenuSeparator />
-              <DropdownMenuItem asChild><Link href="/dashboard">Dashboard</Link></DropdownMenuItem>
-              <DropdownMenuItem asChild><Link href="/dashboard/products">Products</Link></DropdownMenuItem>
-              <DropdownMenuItem asChild><Link href="/dashboard/profile">Profile</Link></DropdownMenuItem>
-              <DropdownMenuItem asChild><Link href="/dashboard/contact">Contact Us</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link href="/dashboard" className="uppercase">Dashboard</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link href="/dashboard/products" className="uppercase">Products</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link href="/dashboard/profile" className="uppercase">Profile</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link href="/dashboard/contact" className="uppercase">Contact Us</Link></DropdownMenuItem>
               <DropdownMenuSeparator />
-               <DropdownMenuItem asChild><Link href="/">Logout</Link></DropdownMenuItem>
+               <DropdownMenuItem asChild><Link href="/" className="uppercase">Logout</Link></DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </div>

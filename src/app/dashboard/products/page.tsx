@@ -17,17 +17,17 @@ export default function ProductBrowsingPage() {
   return (
     <div className="container mx-auto py-8">
       <header className="mb-8">
-        <h1 className="text-4xl font-bold font-headline tracking-tight">
+        <h1 className="text-4xl font-bold font-headline tracking-tight uppercase">
           Our Collection
         </h1>
-        <p className="text-muted-foreground mt-2">
+        <p className="text-muted-foreground mt-2 uppercase">
           Explore our latest designs and finest fabrics.
         </p>
       </header>
       
       <div className="flex items-center gap-4 mb-8">
         <ListFilter className="w-5 h-5 text-muted-foreground" />
-        <span className="font-medium text-sm">Sort by:</span>
+        <span className="font-medium text-sm uppercase">Sort by:</span>
         <div className="w-48">
           <Select>
             <SelectTrigger>

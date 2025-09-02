@@ -60,54 +60,54 @@ export function ProductActions({ product }: { product: Product }) {
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
-          <DropdownMenuLabel>Actions</DropdownMenuLabel>
+          <DropdownMenuLabel className="uppercase">Actions</DropdownMenuLabel>
            <DialogTrigger asChild>
-             <DropdownMenuItem onSelect={(e) => e.preventDefault()}>Edit</DropdownMenuItem>
+             <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="uppercase">Edit</DropdownMenuItem>
            </DialogTrigger>
            <DropdownMenuSeparator />
            <AlertDialogTrigger asChild>
-            <DropdownMenuItem className="text-destructive focus:text-destructive">Delete</DropdownMenuItem>
+            <DropdownMenuItem className="text-destructive focus:text-destructive uppercase">Delete</DropdownMenuItem>
            </AlertDialogTrigger>
         </DropdownMenuContent>
       </DropdownMenu>
 
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Edit Product</DialogTitle>
+          <DialogTitle className="uppercase">Edit Product</DialogTitle>
         </DialogHeader>
         <div className="grid gap-4 py-4">
           <div className="grid grid-cols-4 items-center gap-4">
-            <Label htmlFor="style" className="text-right">Style No.</Label>
+            <Label htmlFor="style" className="text-right uppercase">Style No.</Label>
             <Input id="style" defaultValue={product.styleNumber} className="col-span-3" />
           </div>
           <div className="grid grid-cols-4 items-center gap-4">
-            <Label htmlFor="price" className="text-right">Price</Label>
+            <Label htmlFor="price" className="text-right uppercase">Price</Label>
             <Input id="price" type="number" defaultValue={product.price} className="col-span-3" />
           </div>
           <div className="grid grid-cols-4 items-center gap-4">
-            <Label htmlFor="stock" className="text-right">Stock</Label>
+            <Label htmlFor="stock" className="text-right uppercase">Stock</Label>
             <Input id="stock" type="number" defaultValue={product.stock} className="col-span-3" />
           </div>
         </div>
         <DialogFooter>
             <DialogClose asChild>
-                <Button type="button" variant="secondary">Cancel</Button>
+                <Button type="button" variant="secondary" className="uppercase">Cancel</Button>
             </DialogClose>
-            <Button onClick={() => setIsEditDialogOpen(false)}>Save changes</Button>
+            <Button onClick={() => setIsEditDialogOpen(false)} className="uppercase">Save changes</Button>
         </DialogFooter>
       </DialogContent>
 
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
-          <AlertDialogDescription>
+          <AlertDialogTitle className="uppercase">Are you absolutely sure?</AlertDialogTitle>
+          <AlertDialogDescription className="uppercase">
             This action cannot be undone. This will permanently delete the product
             from the catalog.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
-          <AlertDialogAction onClick={handleDelete} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
+          <AlertDialogCancel className="uppercase">Cancel</AlertDialogCancel>
+          <AlertDialogAction onClick={handleDelete} className="bg-destructive text-destructive-foreground hover:bg-destructive/90 uppercase">
             Delete
           </AlertDialogAction>
         </AlertDialogFooter>

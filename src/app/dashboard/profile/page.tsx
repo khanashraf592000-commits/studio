@@ -64,8 +64,8 @@ export default function ProfilePage() {
               <User className="w-8 h-8"/>
             </div>
             <div>
-              <CardTitle className="text-2xl font-headline">My Profile</CardTitle>
-              <CardDescription>View and edit your personal information.</CardDescription>
+              <CardTitle className="text-2xl font-headline uppercase">My Profile</CardTitle>
+              <CardDescription className="uppercase">View and edit your personal information.</CardDescription>
             </div>
           </div>
         </CardHeader>
@@ -77,7 +77,7 @@ export default function ProfilePage() {
                 name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Full Name</FormLabel>
+                    <FormLabel className="uppercase">Full Name</FormLabel>
                     <FormControl>
                       <Input {...field} />
                     </FormControl>
@@ -90,7 +90,7 @@ export default function ProfilePage() {
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Email</FormLabel>
+                    <FormLabel className="uppercase">Email</FormLabel>
                     <FormControl>
                       <Input type="email" {...field} />
                     </FormControl>
@@ -103,7 +103,7 @@ export default function ProfilePage() {
                 name="phone"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Phone Number</FormLabel>
+                    <FormLabel className="uppercase">Phone Number</FormLabel>
                     <FormControl>
                       <Input type="tel" {...field} />
                     </FormControl>
@@ -116,7 +116,7 @@ export default function ProfilePage() {
                 name="address"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Address</FormLabel>
+                    <FormLabel className="uppercase">Address</FormLabel>
                     <FormControl>
                       <Input {...field} />
                     </FormControl>
@@ -129,7 +129,7 @@ export default function ProfilePage() {
                   name="pin"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>New 6-Digit PIN (Optional)</FormLabel>
+                      <FormLabel className="uppercase">New 6-Digit PIN (Optional)</FormLabel>
                       <FormControl>
                         <Input type="password" placeholder="••••••" maxLength={6} {...field} />
                       </FormControl>
@@ -138,7 +138,7 @@ export default function ProfilePage() {
                   )}
                 />
               <div className="flex justify-end">
-                <Button type="submit">Save Changes</Button>
+                <Button type="submit" className="uppercase">Save Changes</Button>
               </div>
             </form>
           </Form>

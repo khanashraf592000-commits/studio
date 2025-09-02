@@ -63,8 +63,8 @@ export default function RegisterPage() {
         <Card className="shadow-lg">
           <CardHeader className="items-center text-center">
             <Logo />
-            <CardTitle className="text-2xl font-headline pt-4">Create an Account</CardTitle>
-            <CardDescription>
+            <CardTitle className="text-2xl font-headline pt-4 uppercase">Create an Account</CardTitle>
+            <CardDescription className="uppercase">
               Join KING TRADERS Hub to manage your profile and browse products.
             </CardDescription>
           </CardHeader>
@@ -76,7 +76,7 @@ export default function RegisterPage() {
                   name="name"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Full Name</FormLabel>
+                      <FormLabel className="uppercase">Full Name</FormLabel>
                       <FormControl>
                         <Input placeholder="e.g. Aarav Sharma" {...field} />
                       </FormControl>
@@ -89,7 +89,7 @@ export default function RegisterPage() {
                   name="phone"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Phone Number</FormLabel>
+                      <FormLabel className="uppercase">Phone Number</FormLabel>
                       <FormControl>
                         <Input type="tel" placeholder="e.g. 9876543210" {...field} />
                       </FormControl>
@@ -102,7 +102,7 @@ export default function RegisterPage() {
                   name="shopName"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Shop Name</FormLabel>
+                      <FormLabel className="uppercase">Shop Name</FormLabel>
                       <FormControl>
                         <Input placeholder="e.g. Sharma Textiles" {...field} />
                       </FormControl>
@@ -115,7 +115,7 @@ export default function RegisterPage() {
                   name="shopAddress"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Shop Address</FormLabel>
+                      <FormLabel className="uppercase">Shop Address</FormLabel>
                       <FormControl>
                         <Input placeholder="e.g. 123 Textile Market, Surat" {...field} />
                       </FormControl>
@@ -128,7 +128,7 @@ export default function RegisterPage() {
                   name="pin"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Create 6-Digit PIN</FormLabel>
+                      <FormLabel className="uppercase">Create 6-Digit PIN</FormLabel>
                       <FormControl>
                         <Input type="password" placeholder="••••••" maxLength={6} {...field} />
                       </FormControl>
@@ -136,13 +136,13 @@ export default function RegisterPage() {
                     </FormItem>
                   )}
                 />
-                <Button type="submit" className="w-full">
+                <Button type="submit" className="w-full uppercase">
                   Register
                 </Button>
               </form>
             </Form>
           </CardContent>
-          <CardDescription className="p-6 pt-2 text-center text-sm">
+          <CardDescription className="p-6 pt-2 text-center text-sm uppercase">
             Already have an account?{' '}
             <Link href="/" className="font-semibold text-primary underline-offset-4 hover:underline">
               Login

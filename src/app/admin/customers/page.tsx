@@ -46,8 +46,8 @@ export default function CustomersPage() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Customer Management</CardTitle>
-        <CardDescription>
+        <CardTitle className="uppercase">Customer Management</CardTitle>
+        <CardDescription className="uppercase">
           View, edit, and manage all customer accounts.
         </CardDescription>
       </CardHeader>
@@ -55,13 +55,13 @@ export default function CustomersPage() {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Name</TableHead>
-              <TableHead className="hidden md:table-cell">Email</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead className="hidden lg:table-cell">Shop Name</TableHead>
-              <TableHead className="hidden lg:table-cell">Shop Address</TableHead>
+              <TableHead className="uppercase">Name</TableHead>
+              <TableHead className="hidden md:table-cell uppercase">Email</TableHead>
+              <TableHead className="uppercase">Status</TableHead>
+              <TableHead className="hidden lg:table-cell uppercase">Shop Name</TableHead>
+              <TableHead className="hidden lg:table-cell uppercase">Shop Address</TableHead>
               <TableHead>
-                <span className="sr-only">Actions</span>
+                <span className="sr-only uppercase">Actions</span>
               </TableHead>
             </TableRow>
           </TableHeader>
@@ -73,7 +73,7 @@ export default function CustomersPage() {
                   {customer.email}
                 </TableCell>
                 <TableCell>
-                  <Badge variant={customer.status === 'active' ? 'secondary' : 'destructive'}>
+                  <Badge variant={customer.status === 'active' ? 'secondary' : 'destructive'} className="uppercase">
                     {customer.status}
                   </Badge>
                 </TableCell>

@@ -117,29 +117,29 @@ export default function StockManagementPage() {
     <div className="grid gap-6">
       <Card>
         <CardHeader>
-          <CardTitle>Category Management</CardTitle>
-          <CardDescription>
+          <CardTitle className="uppercase">Category Management</CardTitle>
+          <CardDescription className="uppercase">
             Add or remove categories for organizing products.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
             <div className='flex items-end gap-4'>
                 <div className='flex-1 space-y-2'>
-                    <Label>Fabrics</Label>
+                    <Label className="uppercase">Fabrics</Label>
                     <div className='flex items-center gap-2'>
                         <Input value={newFabric} onChange={e => setNewFabric(e.target.value)} placeholder="Add new fabric type..."/>
                         <Button size="icon" variant="outline" onClick={() => handleAddCategory('fabric')}><PlusCircle className="h-4 w-4"/></Button>
                     </div>
                 </div>
                 <div className='flex-1 space-y-2'>
-                    <Label>Sizes</Label>
+                    <Label className="uppercase">Sizes</Label>
                     <div className='flex items-center gap-2'>
                         <Input value={newSize} onChange={e => setNewSize(e.target.value)} placeholder="Add new size..."/>
                         <Button size="icon" variant="outline" onClick={() => handleAddCategory('size')}><PlusCircle className="h-4 w-4"/></Button>
                     </div>
                 </div>
                 <div className='flex-1 space-y-2'>
-                    <Label>Types</Label>
+                    <Label className="uppercase">Types</Label>
                     <div className='flex items-center gap-2'>
                         <Input value={newType} onChange={e => setNewType(e.target.value)} placeholder="Add new product type..."/>
                         <Button size="icon" variant="outline" onClick={() => handleAddCategory('type')}><PlusCircle className="h-4 w-4"/></Button>
@@ -151,27 +151,27 @@ export default function StockManagementPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Add/Delete Stock</CardTitle>
-          <CardDescription>
+          <CardTitle className="uppercase">Add/Delete Stock</CardTitle>
+          <CardDescription className="uppercase">
             Add new products to your inventory or remove existing ones.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <div className="space-y-2">
-                    <Label htmlFor="style-no">Style No.</Label>
+                    <Label htmlFor="style-no" className="uppercase">Style No.</Label>
                     <Input id="style-no" placeholder="e.g. KT-009" value={styleNo} onChange={e => setStyleNo(e.target.value)} />
                 </div>
                  <div className="space-y-2">
-                    <Label htmlFor="price">Price (₹)</Label>
+                    <Label htmlFor="price" className="uppercase">Price (₹)</Label>
                     <Input id="price" type="number" placeholder="e.g. 1599" value={price} onChange={e => setPrice(e.target.value)} />
                 </div>
                  <div className="space-y-2">
-                    <Label htmlFor="stock-qty">Available Stock</Label>
+                    <Label htmlFor="stock-qty" className="uppercase">Available Stock</Label>
                     <Input id="stock-qty" type="number" placeholder="e.g. 50" value={stock} onChange={e => setStock(e.target.value)} />
                 </div>
                 <div className="space-y-2">
-                    <Label htmlFor="fabric">Fabric</Label>
+                    <Label htmlFor="fabric" className="uppercase">Fabric</Label>
                     <Select value={selectedFabric} onValueChange={setSelectedFabric}>
                         <SelectTrigger id="fabric"><SelectValue placeholder="Select fabric" /></SelectTrigger>
                         <SelectContent>
@@ -180,7 +180,7 @@ export default function StockManagementPage() {
                     </Select>
                 </div>
                 <div className="space-y-2">
-                    <Label htmlFor="size">Size</Label>
+                    <Label htmlFor="size" className="uppercase">Size</Label>
                     <Select value={selectedSize} onValueChange={setSelectedSize}>
                         <SelectTrigger id="size"><SelectValue placeholder="Select size" /></SelectTrigger>
                         <SelectContent>
@@ -189,7 +189,7 @@ export default function StockManagementPage() {
                     </Select>
                 </div>
                  <div className="space-y-2">
-                    <Label htmlFor="type">Type</Label>
+                    <Label htmlFor="type" className="uppercase">Type</Label>
                     <Select value={selectedType} onValueChange={setSelectedType}>
                         <SelectTrigger id="type"><SelectValue placeholder="Select type" /></SelectTrigger>
                         <SelectContent>
@@ -198,14 +198,14 @@ export default function StockManagementPage() {
                     </Select>
                 </div>
                  <div className="space-y-2 col-span-1 md:col-span-2 lg:col-span-3">
-                    <Label>Product Image</Label>
+                    <Label className="uppercase">Product Image</Label>
                     <div className="flex items-center gap-4">
                         <Label htmlFor="image" className={cn(
                             "flex items-center gap-2 cursor-pointer",
                             "h-10 px-4 py-2",
                             "border border-input bg-background",
                             "hover:bg-accent hover:text-accent-foreground",
-                            "rounded-md text-sm font-medium",
+                            "rounded-md text-sm font-medium uppercase",
                         )}>
                             <Upload className="h-4 w-4" />
                             <span>Choose Image</span>
@@ -216,16 +216,16 @@ export default function StockManagementPage() {
                 </div>
             </div>
             <div className="flex justify-end gap-2">
-                <Button variant="outline" onClick={clearFields}>Clear Fields</Button>
-                <Button onClick={handleAddProduct}>Add Product</Button>
+                <Button variant="outline" onClick={clearFields} className="uppercase">Clear Fields</Button>
+                <Button onClick={handleAddProduct} className="uppercase">Add Product</Button>
             </div>
         </CardContent>
       </Card>
       
       <Card>
         <CardHeader>
-          <CardTitle>Stock Details</CardTitle>
-          <CardDescription>
+          <CardTitle className="uppercase">Stock Details</CardTitle>
+          <CardDescription className="uppercase">
             View all available stock.
           </CardDescription>
         </CardHeader>
@@ -234,15 +234,15 @@ export default function StockManagementPage() {
           <TableHeader>
             <TableRow>
               <TableHead className="hidden w-[100px] sm:table-cell">
-                <span className="sr-only">Image</span>
+                <span className="sr-only uppercase">Image</span>
               </TableHead>
-              <TableHead>Style No.</TableHead>
-              <TableHead>Type</TableHead>
-              <TableHead className="hidden md:table-cell">Fabric</TableHead>
-              <TableHead>Price</TableHead>
-              <TableHead>Stock</TableHead>
+              <TableHead className="uppercase">Style No.</TableHead>
+              <TableHead className="uppercase">Type</TableHead>
+              <TableHead className="hidden md:table-cell uppercase">Fabric</TableHead>
+              <TableHead className="uppercase">Price</TableHead>
+              <TableHead className="uppercase">Stock</TableHead>
               <TableHead>
-                <span className="sr-only">Actions</span>
+                <span className="sr-only uppercase">Actions</span>
               </TableHead>
             </TableRow>
           </TableHeader>
