@@ -22,14 +22,16 @@ import type { Customer } from '@/lib/types';
 import { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
 
-export function CustomerActions({ customer }: { customer: Customer }) {
+export function CustomerActions({ customer, onStatusChange }: { customer: Customer, onStatusChange: (id: string, status: 'active' | 'blocked') => void }) {
   const [isOpen, setIsOpen] = useState(false);
   const { toast } = useToast();
 
   const handleBlock = () => {
+    const newStatus = customer.status === 'active' ? 'blocked' : 'active';
+    onStatusChange(customer.id, newStatus);
     toast({
-        title: `Customer ${customer.status === 'active' ? 'Blocked' : 'Unblocked'}`,
-        description: `${customer.name} has been ${customer.status === 'active' ? 'blocked' : 'unblocked'}.`,
+        title: `Customer ${newStatus === 'blocked' ? 'Blocked' : 'Unblocked'}`,
+        description: `${customer.name} has been ${newStatus === 'blocked' ? 'blocked' : 'unblocked'}.`,
         variant: 'destructive',
     });
   };

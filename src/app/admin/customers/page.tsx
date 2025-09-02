@@ -1,3 +1,6 @@
+'use client';
+
+import { useState } from 'react';
 import {
   Table,
   TableBody,
@@ -16,8 +19,18 @@ import {
     CardHeader,
     CardTitle,
   } from '@/components/ui/card';
+import type { Customer } from '@/lib/types';
 
 export default function CustomersPage() {
+  const [customers, setCustomers] = useState<Customer[]>(mockCustomers);
+
+  const handleStatusChange = (customerId: string, newStatus: 'active' | 'blocked') => {
+    setCustomers(customers.map(c => 
+      c.id === customerId ? { ...c, status: newStatus } : c
+    ));
+  };
+
+
   return (
     <Card>
       <CardHeader>
@@ -41,7 +54,7 @@ export default function CustomersPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {mockCustomers.map((customer) => (
+            {customers.map((customer) => (
               <TableRow key={customer.id}>
                 <TableCell className="font-medium">{customer.name}</TableCell>
                 <TableCell className="hidden md:table-cell">
@@ -57,7 +70,7 @@ export default function CustomersPage() {
                   {customer.phone}
                 </TableCell>
                 <TableCell>
-                  <CustomerActions customer={customer} />
+                  <CustomerActions customer={customer} onStatusChange={handleStatusChange} />
                 </TableCell>
               </TableRow>
             ))}
