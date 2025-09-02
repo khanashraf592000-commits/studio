@@ -19,3 +19,15 @@ export type Customer = {
   status: 'active' | 'blocked';
   pin: string;
 };
+
+export type Permission = 'dashboard' | 'customers' | 'products' | 'stock' | 'staff' | 'contact' | 'settings';
+
+export type Staff = {
+    id: string;
+    name: string;
+    email: string;
+    phone: string;
+    pin: string;
+    role: 'admin' | 'staff';
+    permissions: Permission[];
+}

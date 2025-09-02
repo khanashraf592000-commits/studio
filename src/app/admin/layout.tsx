@@ -7,6 +7,7 @@ import {
   Settings,
   Users,
   Warehouse,
+  ShieldUser,
 } from 'lucide-react';
 import {
   SidebarProvider,
@@ -62,6 +63,14 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 <Link href="/admin/stock">
                   <Warehouse />
                   <span>Stock</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton asChild tooltip="Staff">
+                <Link href="/admin/staff">
+                  <ShieldUser />
+                  <span>Staff</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
