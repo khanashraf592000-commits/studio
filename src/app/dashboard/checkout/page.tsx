@@ -13,11 +13,11 @@ import {
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { CheckCircle, Package, Package2, ShoppingCart, CreditCard, TicketPercent } from 'lucide-react';
+import { CheckCircle, Package, Package2, ShoppingCart, CreditCard, TicketPercent, Phone, Mail, MapPin } from 'lucide-react';
 import Link from 'next/link';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
-import { mockCustomers, orderStore } from '@/lib/mock-data';
+import { mockCustomers, orderStore, mockContactDetails } from '@/lib/mock-data';
 import { useState } from 'react';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
@@ -59,6 +59,7 @@ export default function CheckoutPage() {
   
   // Using the first mock customer for this example
   const currentCustomer = mockCustomers[0];
+  const contactDetails = mockContactDetails;
 
   const handleConfirmOrder = () => {
     if (!paymentMethod) {
@@ -241,6 +242,43 @@ export default function CheckoutPage() {
                             CONFIRM ORDER & PAY
                         </Button>
                     </CardFooter>
+                </Card>
+                 <Card>
+                    <CardHeader>
+                        <CardTitle className="uppercase">NEED HELP?</CardTitle>
+                        <CardDescription className="uppercase">CONTACT US FOR ASSISTANCE</CardDescription>
+                    </CardHeader>
+                    <CardContent className="space-y-4 text-sm">
+                        <div className="flex items-start gap-4">
+                            <Phone className="w-5 h-5 mt-1 text-primary flex-shrink-0" />
+                            <div>
+                                <h4 className="font-semibold uppercase">PHONE</h4>
+                                <div className="text-muted-foreground">
+                                    {contactDetails.phones.filter(p => p).map((phone, index) => (
+                                        <a key={index} href={`tel:${phone}`} className="block hover:underline">{phone}</a>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                         <div className="flex items-start gap-4">
+                            <Mail className="w-5 h-5 mt-1 text-primary flex-shrink-0" />
+                            <div>
+                                <h4 className="font-semibold uppercase">EMAIL</h4>
+                                <div className="text-muted-foreground">
+                                    {contactDetails.emails.filter(e => e).map((email, index) => (
+                                        <a key={index} href={`mailto:${email}`} className="block hover:underline">{email}</a>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                         <div className="flex items-start gap-4">
+                            <MapPin className="w-5 h-5 mt-1 text-primary flex-shrink-0" />
+                            <div>
+                                <h4 className="font-semibold uppercase">ADDRESS</h4>
+                                <p className="text-muted-foreground">{contactDetails.address}</p>
+                            </div>
+                        </div>
+                    </CardContent>
                 </Card>
             </div>
         )}
