@@ -20,15 +20,27 @@ import {
     CardTitle,
   } from '@/components/ui/card';
 import type { Customer } from '@/lib/types';
+import { useToast } from '@/hooks/use-toast';
 
 export default function CustomersPage() {
   const [customers, setCustomers] = useState<Customer[]>(mockCustomers);
+  const { toast } = useToast();
 
   const handleStatusChange = (customerId: string, newStatus: 'active' | 'blocked') => {
     setCustomers(customers.map(c => 
       c.id === customerId ? { ...c, status: newStatus } : c
     ));
   };
+
+  const handleUpdateCustomer = (updatedCustomer: Customer) => {
+    setCustomers(customers.map(c =>
+        c.id === updatedCustomer.id ? updatedCustomer : c
+    ));
+    toast({
+        title: 'Customer Updated',
+        description: `Details for ${updatedCustomer.name} have been updated.`
+    })
+  }
 
 
   return (
@@ -70,7 +82,7 @@ export default function CustomersPage() {
                   {customer.phone}
                 </TableCell>
                 <TableCell>
-                  <CustomerActions customer={customer} onStatusChange={handleStatusChange} />
+                  <CustomerActions customer={customer} onStatusChange={handleStatusChange} onUpdateCustomer={handleUpdateCustomer} />
                 </TableCell>
               </TableRow>
             ))}

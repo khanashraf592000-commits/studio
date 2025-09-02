@@ -19,12 +19,23 @@ import {
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import type { Customer } from '@/lib/types';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useToast } from '@/hooks/use-toast';
 
-export function CustomerActions({ customer, onStatusChange }: { customer: Customer, onStatusChange: (id: string, status: 'active' | 'blocked') => void }) {
+export function CustomerActions({ customer, onStatusChange, onUpdateCustomer }: { customer: Customer, onStatusChange: (id: string, status: 'active' | 'blocked') => void, onUpdateCustomer: (customer: Customer) => void }) {
   const [isOpen, setIsOpen] = useState(false);
   const { toast } = useToast();
+  const [name, setName] = useState(customer.name);
+  const [email, setEmail] = useState(customer.email);
+  const [pin, setPin] = useState(customer.pin);
+
+  useEffect(() => {
+    if (isOpen) {
+        setName(customer.name);
+        setEmail(customer.email);
+        setPin(customer.pin);
+    }
+  }, [isOpen, customer]);
 
   const handleBlock = () => {
     const newStatus = customer.status === 'active' ? 'blocked' : 'active';
@@ -32,9 +43,19 @@ export function CustomerActions({ customer, onStatusChange }: { customer: Custom
     toast({
         title: `Customer ${newStatus === 'blocked' ? 'Blocked' : 'Unblocked'}`,
         description: `${customer.name} has been ${newStatus === 'blocked' ? 'blocked' : 'unblocked'}.`,
-        variant: 'destructive',
+        variant: newStatus === 'blocked' ? 'destructive' : 'default',
     });
   };
+
+  const handleSaveChanges = () => {
+    onUpdateCustomer({
+        ...customer,
+        name,
+        email,
+        pin,
+    });
+    setIsOpen(false);
+  }
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
@@ -65,23 +86,23 @@ export function CustomerActions({ customer, onStatusChange }: { customer: Custom
             <Label htmlFor="name" className="text-right">
               Name
             </Label>
-            <Input id="name" defaultValue={customer.name} className="col-span-3" />
+            <Input id="name" value={name} onChange={(e) => setName(e.target.value)} className="col-span-3" />
           </div>
           <div className="grid grid-cols-4 items-center gap-4">
             <Label htmlFor="email" className="text-right">
               Email
             </Label>
-            <Input id="email" defaultValue={customer.email} className="col-span-3" />
+            <Input id="email" value={email} onChange={(e) => setEmail(e.target.value)} className="col--span-3" />
           </div>
           <div className="grid grid-cols-4 items-center gap-4">
             <Label htmlFor="pin" className="text-right">
               PIN
             </Label>
-            <Input id="pin" defaultValue={customer.pin} className="col-span-3" type="text" />
+            <Input id="pin" value={pin} onChange={(e) => setPin(e.target.value)} className="col-span-3" type="text" maxLength={4} />
           </div>
         </div>
         <div className="flex justify-end">
-            <Button onClick={() => setIsOpen(false)}>Save changes</Button>
+            <Button onClick={handleSaveChanges}>Save changes</Button>
         </div>
       </DialogContent>
     </Dialog>
