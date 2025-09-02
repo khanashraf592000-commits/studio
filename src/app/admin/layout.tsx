@@ -135,11 +135,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </SidebarFooter>
       </Sidebar>
       <SidebarInset>
-        <header className="flex h-14 items-center gap-4 border-b bg-muted/40 px-6">
-            <SidebarTrigger className="md:hidden"/>
+        <header className="flex h-14 items-center gap-4 border-b bg-primary text-primary-foreground px-6">
+            <SidebarTrigger className="md:hidden text-primary-foreground hover:text-accent"/>
             <h1 className="text-lg font-semibold md:text-xl uppercase">Admin Dashboard</h1>
         </header>
-        <main className="flex-1 p-6">{children}</main>
+        <main className="flex-1 p-6 bg-muted/40">{children}</main>
       </SidebarInset>
     </SidebarProvider>
   );

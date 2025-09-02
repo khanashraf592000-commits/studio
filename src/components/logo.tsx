@@ -7,7 +7,7 @@ type LogoProps = {
 
 export function Logo({ className, showText = true }: LogoProps) {
   return (
-    <div className={cn("flex items-center gap-3 font-bold text-foreground font-headline", className)}>
+    <div className={cn("flex items-center gap-3 font-bold font-headline", className)}>
       <div className="relative h-10 w-10">
         <svg
           width="40"
@@ -36,13 +36,13 @@ export function Logo({ className, showText = true }: LogoProps) {
           <circle cx="105" cy="20" r="8" fill="url(#blue-gradient)" />
 
           {/* KT */}
-          <path d="M35 60 L35 110 L55 110 L55 90 L75 110 L95 110 L65 85 L95 60 L75 60 L55 80 L55 60 Z" fill="hsl(var(--primary))" />
+          <path d="M35 60 L35 110 L55 110 L55 90 L75 110 L95 110 L65 85 L95 60 L75 60 L55 80 L55 60 Z" className="fill-current text-primary-foreground group-hover:text-accent transition-colors" />
         </svg>
       </div>
 
       {showText && <div className="flex flex-col -space-y-1">
-        <span className="text-xl text-primary uppercase tracking-wide">KING TRADERS</span>
-        <span className="text-xs font-normal text-amber-600 uppercase tracking-widest">EST. 2023</span>
+        <span className="text-xl uppercase tracking-wide">KING TRADERS</span>
+        <span className="text-xs font-normal text-amber-400 uppercase tracking-widest">EST. 2023</span>
       </div>}
     </div>
   );
