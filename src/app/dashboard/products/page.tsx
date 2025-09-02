@@ -17,8 +17,8 @@ import Link from 'next/link';
 
 export default function ProductBrowsingPage() {
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedFabric, setSelectedFabric] = useState('');
-  const [selectedSize, setSelectedSize] = useState('');
+  const [selectedFabric, setSelectedFabric] = useState('all');
+  const [selectedSize, setSelectedSize] = useState('all');
 
   const fabrics = [...new Set(mockProducts.map(p => p.fabric))];
   const sizes = [...new Set(mockProducts.map(p => p.size))];
@@ -26,8 +26,8 @@ export default function ProductBrowsingPage() {
   const filteredProducts = useMemo(() => {
     return mockProducts.filter(product => {
       const matchesSearch = product.styleNumber.toLowerCase().includes(searchQuery.toLowerCase());
-      const matchesFabric = selectedFabric ? product.fabric === selectedFabric : true;
-      const matchesSize = selectedSize ? product.size === selectedSize : true;
+      const matchesFabric = selectedFabric !== 'all' ? product.fabric === selectedFabric : true;
+      const matchesSize = selectedSize !== 'all' ? product.size === selectedSize : true;
       return matchesSearch && matchesFabric && matchesSize;
     });
   }, [searchQuery, selectedFabric, selectedSize]);
@@ -56,12 +56,12 @@ export default function ProductBrowsingPage() {
         <div className="flex items-center gap-4 w-full md:w-auto">
             <ListFilter className="w-5 h-5 text-muted-foreground" />
             <div className="w-full md:w-48">
-            <Select onValueChange={setSelectedFabric} value={selectedFabric}>
+            <Select onValueChange={setSelectedFabric} defaultValue="all">
                 <SelectTrigger className="uppercase">
                 <SelectValue placeholder="Fabric Type" />
                 </SelectTrigger>
                 <SelectContent>
-                <SelectItem value="" className="uppercase">All Fabrics</SelectItem>
+                <SelectItem value="all" className="uppercase">All Fabrics</SelectItem>
                 {fabrics.map(fabric => (
                     <SelectItem key={fabric} value={fabric} className="uppercase">{fabric}</SelectItem>
                 ))}
@@ -69,12 +69,12 @@ export default function ProductBrowsingPage() {
             </Select>
             </div>
             <div className="w-full md:w-32">
-            <Select onValueChange={setSelectedSize} value={selectedSize}>
+            <Select onValueChange={setSelectedSize} defaultValue="all">
                 <SelectTrigger className="uppercase">
                 <SelectValue placeholder="Size" />
                 </SelectTrigger>
                 <SelectContent>
-                 <SelectItem value="" className="uppercase">All Sizes</SelectItem>
+                 <SelectItem value="all" className="uppercase">All Sizes</SelectItem>
                 {sizes.map(size => (
                     <SelectItem key={size} value={size} className="uppercase">{size}</SelectItem>
                 ))}

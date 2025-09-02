@@ -19,7 +19,7 @@ export default function ProductDetailPage() {
   const { toast } = useToast();
   const { addToCart } = useCart();
   const params = useParams();
-  const { id } = params;
+  const id = Array.isArray(params.id) ? params.id[0] : params.id;
   
   const { product, productIndex } = useMemo(() => {
     const index = mockProducts.findIndex((p) => p.id === id);
