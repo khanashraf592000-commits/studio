@@ -1,0 +1,182 @@
+
+'use client';
+import { Button } from '@/components/ui/button';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { PlusCircle, Trash2 } from 'lucide-react';
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+  } from '@/components/ui/select';
+import { mockProducts } from '@/lib/mock-data';
+import Image from 'next/image';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+
+export default function StockManagementPage() {
+    const fabrics = [...new Set(mockProducts.map(p => p.fabric))];
+    const sizes = [...new Set(mockProducts.map(p => p.size))];
+    const types = [...new Set(mockProducts.map(p => p.type))];
+
+
+  return (
+    <div className="grid gap-6">
+      <Card>
+        <CardHeader>
+          <CardTitle>Category Management</CardTitle>
+          <CardDescription>
+            Add or remove categories for organizing products.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+            <div className='flex items-end gap-4'>
+                <div className='flex-1 space-y-2'>
+                    <Label>Fabrics</Label>
+                    <div className='flex items-center gap-2'>
+                        <Input placeholder="Add new fabric type..."/>
+                        <Button size="icon" variant="outline"><PlusCircle className="h-4 w-4"/></Button>
+                    </div>
+                </div>
+                <div className='flex-1 space-y-2'>
+                    <Label>Sizes</Label>
+                    <div className='flex items-center gap-2'>
+                        <Input placeholder="Add new size..."/>
+                        <Button size="icon" variant="outline"><PlusCircle className="h-4 w-4"/></Button>
+                    </div>
+                </div>
+                <div className='flex-1 space-y-2'>
+                    <Label>Types</Label>
+                    <div className='flex items-center gap-2'>
+                        <Input placeholder="Add new product type..."/>
+                        <Button size="icon" variant="outline"><PlusCircle className="h-4 w-4"/></Button>
+                    </div>
+                </div>
+            </div>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Add/Delete Stock</CardTitle>
+          <CardDescription>
+            Add new products to your inventory or remove existing ones.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="space-y-2">
+                    <Label htmlFor="style-no">Style No.</Label>
+                    <Input id="style-no" placeholder="e.g. KT-009" />
+                </div>
+                 <div className="space-y-2">
+                    <Label htmlFor="price">Price (₹)</Label>
+                    <Input id="price" type="number" placeholder="e.g. 1599" />
+                </div>
+                 <div className="space-y-2">
+                    <Label htmlFor="stock-qty">Available Stock</Label>
+                    <Input id="stock-qty" type="number" placeholder="e.g. 50" />
+                </div>
+                <div className="space-y-2">
+                    <Label htmlFor="fabric">Fabric</Label>
+                    <Select>
+                        <SelectTrigger id="fabric"><SelectValue placeholder="Select fabric" /></SelectTrigger>
+                        <SelectContent>
+                            {fabrics.map(f => <SelectItem key={f} value={f}>{f}</SelectItem>)}
+                        </SelectContent>
+                    </Select>
+                </div>
+                <div className="space-y-2">
+                    <Label htmlFor="size">Size</Label>
+                    <Select>
+                        <SelectTrigger id="size"><SelectValue placeholder="Select size" /></SelectTrigger>
+                        <SelectContent>
+                             {sizes.map(s => <SelectItem key={s} value={s}>{s}</SelectItem>)}
+                        </SelectContent>
+                    </Select>
+                </div>
+                 <div className="space-y-2">
+                    <Label htmlFor="type">Type</Label>
+                    <Select>
+                        <SelectTrigger id="type"><SelectValue placeholder="Select type" /></SelectTrigger>
+                        <SelectContent>
+                             {types.map(t => <SelectItem key={t} value={t}>{t}</SelectItem>)}
+                        </SelectContent>
+                    </Select>
+                </div>
+                 <div className="space-y-2 col-span-1 md:col-span-2 lg:col-span-3">
+                    <Label htmlFor="image">Product Image</Label>
+                    <Input id="image" type="file" />
+                </div>
+            </div>
+            <div className="flex justify-end gap-2">
+                <Button variant="outline">Clear Fields</Button>
+                <Button>Add Product</Button>
+            </div>
+        </CardContent>
+      </Card>
+      
+      <Card>
+        <CardHeader>
+          <CardTitle>Stock Details</CardTitle>
+          <CardDescription>
+            View all available stock.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead className="hidden w-[100px] sm:table-cell">
+                <span className="sr-only">Image</span>
+              </TableHead>
+              <TableHead>Style No.</TableHead>
+              <TableHead>Type</TableHead>
+              <TableHead className="hidden md:table-cell">Fabric</TableHead>
+              <TableHead>Price</TableHead>
+              <TableHead>Stock</TableHead>
+              <TableHead>
+                <span className="sr-only">Actions</span>
+              </TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {mockProducts.map((product) => (
+              <TableRow key={product.id}>
+                <TableCell className="hidden sm:table-cell">
+                  <Image
+                    alt="Product image"
+                    className="aspect-square rounded-md object-cover"
+                    height="64"
+                    src={product.imageUrl}
+                    width="64"
+                    data-ai-hint="fabric clothing"
+                  />
+                </TableCell>
+                <TableCell className="font-medium">{product.styleNumber}</TableCell>
+                <TableCell>{product.type}</TableCell>
+                <TableCell className="hidden md:table-cell">{product.fabric}</TableCell>
+                <TableCell>₹{product.price.toLocaleString()}</TableCell>
+                <TableCell>{product.stock}</TableCell>
+                <TableCell>
+                  <Button variant="ghost" size="icon">
+                    <Trash2 className="h-4 w-4 text-destructive" />
+                  </Button>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}

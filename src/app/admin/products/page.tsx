@@ -14,9 +14,10 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
 import { mockProducts } from '@/lib/mock-data';
 import { ProductActions } from './components/product-actions';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
 import { PlusCircle } from 'lucide-react';
 
 export default function ProductsPage() {
@@ -30,11 +31,13 @@ export default function ProductsPage() {
                 Manage your product inventory and details.
                 </CardDescription>
             </div>
-            <Button size="sm" className="gap-1">
-                <PlusCircle className="h-3.5 w-3.5" />
-                <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
-                    Add Product
-                </span>
+            <Button size="sm" className="gap-1" asChild>
+                <Link href="/admin/stock">
+                    <PlusCircle className="h-3.5 w-3.5" />
+                    <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
+                        Add Product
+                    </span>
+                </Link>
             </Button>
         </div>
       </CardHeader>
