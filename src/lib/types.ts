@@ -18,6 +18,8 @@ export type Customer = {
   address: string;
   status: 'active' | 'blocked';
   pin: string;
+  shopName?: string;
+  shopAddress?: string;
 };
 
 export type Permission = 'dashboard' | 'customers' | 'products' | 'stock' | 'staff' | 'contact' | 'settings';

@@ -1,11 +1,11 @@
 import type { Customer, Product, Staff, ContactDetails } from './types';
 
 export const mockCustomers: Customer[] = [
-  { id: '1', name: 'Aarav Sharma', email: 'aarav.sharma@example.com', phone: '9876543210', address: '123, Silk Board, Bangalore', status: 'active', pin: '123456' },
-  { id: '2', name: 'Diya Patel', email: 'diya.patel@example.com', phone: '8765432109', address: '456, Textile Market, Surat', status: 'active', pin: '567890' },
-  { id: '3', name: 'Rohan Mehta', email: 'rohan.mehta@example.com', phone: '7654321098', address: '789, Apparel Park, Gurgaon', status: 'blocked', pin: '901234' },
-  { id: '4', name: 'Priya Singh', email: 'priya.singh@example.com', phone: '6543210987', address: '101, Fashion Street, Mumbai', status: 'active', pin: '345678' },
-  { id: '5', name: 'Vikram Reddy', email: 'vikram.reddy@example.com', phone: '5432109876', address: '212, Garment Zone, Chennai', status: 'active', pin: '789012' },
+  { id: '1', name: 'Aarav Sharma', email: 'aarav.sharma@example.com', phone: '9876543210', address: '123, Silk Board, Bangalore', status: 'active', pin: '123456', shopName: 'Sharma Fabrics', shopAddress: '10, Silk Market, Bangalore' },
+  { id: '2', name: 'Diya Patel', email: 'diya.patel@example.com', phone: '8765432109', address: '456, Textile Market, Surat', status: 'active', pin: '567890', shopName: 'Patel Prints', shopAddress: '25, Ring Road, Surat' },
+  { id: '3', name: 'Rohan Mehta', email: 'rohan.mehta@example.com', phone: '7654321098', address: '789, Apparel Park, Gurgaon', status: 'blocked', pin: '901234', shopName: 'Mehta Collections', shopAddress: '99, Udyog Vihar, Gurgaon' },
+  { id: '4', name: 'Priya Singh', email: 'priya.singh@example.com', phone: '6543210987', address: '101, Fashion Street, Mumbai', status: 'active', pin: '345678', shopName: 'Singh Stylewear', shopAddress: '42, Linking Road, Mumbai' },
+  { id: '5', name: 'Vikram Reddy', email: 'vikram.reddy@example.com', phone: '5432109876', address: '212, Garment Zone, Chennai', status: 'active', pin: '789012', shopName: 'Reddy Readymades', shopAddress: '8, Pondy Bazaar, Chennai' },
 ];
 
 export const mockProducts: Product[] = [

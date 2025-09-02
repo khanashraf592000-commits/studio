@@ -27,9 +27,9 @@ import { useToast } from '@/hooks/use-toast';
 
 const registerSchema = z.object({
   name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
-  email: z.string().email({ message: 'Please enter a valid email.' }),
   phone: z.string().min(10, { message: 'Phone number must be at least 10 digits.' }),
-  address: z.string().min(5, { message: 'Address must be at least 5 characters.' }),
+  shopName: z.string().min(2, { message: 'Shop name must be at least 2 characters.' }),
+  shopAddress: z.string().min(5, { message: 'Shop address must be at least 5 characters.' }),
   pin: z.string().length(6, { message: 'PIN must be 6 digits.' }),
 });
 
@@ -40,9 +40,9 @@ export default function RegisterPage() {
     resolver: zodResolver(registerSchema),
     defaultValues: {
       name: '',
-      email: '',
       phone: '',
-      address: '',
+      shopName: '',
+      shopAddress: '',
       pin: '',
     },
   });
@@ -53,6 +53,8 @@ export default function RegisterPage() {
       title: 'Registration Successful',
       description: 'Your account has been created. Please log in.',
     });
+    // In a real app, you would probably redirect the user
+    // e.g., router.push('/');
   }
 
   return (
@@ -76,20 +78,7 @@ export default function RegisterPage() {
                     <FormItem>
                       <FormLabel>Full Name</FormLabel>
                       <FormControl>
-                        <Input placeholder="John Doe" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="email"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Email</FormLabel>
-                      <FormControl>
-                        <Input placeholder="john.doe@example.com" {...field} />
+                        <Input placeholder="e.g. Aarav Sharma" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -102,7 +91,20 @@ export default function RegisterPage() {
                     <FormItem>
                       <FormLabel>Phone Number</FormLabel>
                       <FormControl>
-                        <Input type="tel" placeholder="9876543210" {...field} />
+                        <Input type="tel" placeholder="e.g. 9876543210" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="shopName"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Shop Name</FormLabel>
+                      <FormControl>
+                        <Input placeholder="e.g. Sharma Textiles" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -110,12 +112,12 @@ export default function RegisterPage() {
                 />
                  <FormField
                   control={form.control}
-                  name="address"
+                  name="shopAddress"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Address</FormLabel>
+                      <FormLabel>Shop Address</FormLabel>
                       <FormControl>
-                        <Input placeholder="123 Main St, City" {...field} />
+                        <Input placeholder="e.g. 123 Textile Market, Surat" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -126,7 +128,7 @@ export default function RegisterPage() {
                   name="pin"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>6-Digit PIN</FormLabel>
+                      <FormLabel>Create 6-Digit PIN</FormLabel>
                       <FormControl>
                         <Input type="password" placeholder="••••••" maxLength={6} {...field} />
                       </FormControl>

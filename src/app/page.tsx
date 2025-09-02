@@ -13,6 +13,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Logo } from '@/components/logo';
+import { Checkbox } from '@/components/ui/checkbox';
 
 export default function LoginPage() {
   return (
@@ -35,9 +36,9 @@ export default function LoginPage() {
                 autoFocus
               />
             </div>
-            <div className="flex items-center">
-              <input id="auto-login" type="checkbox" className="mr-2" />
-              <Label htmlFor="auto-login">Remember me</Label>
+            <div className="flex items-center space-x-2">
+              <Checkbox id="remember-me" />
+              <Label htmlFor="remember-me" className="font-normal">Remember me</Label>
             </div>
           </CardContent>
           <CardFooter className="flex flex-col gap-4">
@@ -50,7 +51,7 @@ export default function LoginPage() {
                 Register here
               </Link>
             </div>
-            <div className="text-center text-sm text-muted-foreground">
+             <div className="text-center text-sm text-muted-foreground">
               <Link href="/admin/login" className="font-semibold text-primary underline-offset-4 hover:underline">
                 Switch to Admin Login
               </Link>
