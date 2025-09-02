@@ -21,12 +21,80 @@ import {
 import { mockProducts } from '@/lib/mock-data';
 import Image from 'next/image';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import React, { useState } from 'react';
+import { useToast } from '@/hooks/use-toast';
+import type { Product } from '@/lib/types';
 
 export default function StockManagementPage() {
-    const fabrics = [...new Set(mockProducts.map(p => p.fabric))];
-    const sizes = [...new Set(mockProducts.map(p => p.size))];
-    const types = [...new Set(mockProducts.map(p => p.type))];
+    const { toast } = useToast();
+    const [products, setProducts] = useState<Product[]>(mockProducts);
+    const [fabrics, setFabrics] = useState([...new Set(mockProducts.map(p => p.fabric))]);
+    const [sizes, setSizes] = useState([...new Set(mockProducts.map(p => p.size))]);
+    const [types, setTypes] = useState([...new Set(mockProducts.map(p => p.type))]);
+    
+    const [newFabric, setNewFabric] = useState('');
+    const [newSize, setNewSize] = useState('');
+    const [newType, setNewType] = useState('');
 
+    const [styleNo, setStyleNo] = useState('');
+    const [price, setPrice] = useState('');
+    const [stock, setStock] = useState('');
+    const [selectedFabric, setSelectedFabric] = useState('');
+    const [selectedSize, setSelectedSize] = useState('');
+    const [selectedType, setSelectedType] = useState('');
+
+
+    const handleAddCategory = (category: 'fabric' | 'size' | 'type') => {
+        if (category === 'fabric' && newFabric && !fabrics.includes(newFabric)) {
+            setFabrics([...fabrics, newFabric]);
+            setNewFabric('');
+        }
+        if (category === 'size' && newSize && !sizes.includes(newSize)) {
+            setSizes([...sizes, newSize]);
+            setNewSize('');
+        }
+        if (category === 'type' && newType && !types.includes(newType)) {
+            setTypes([...types, newType]);
+            setNewType('');
+        }
+    }
+
+    const clearFields = () => {
+        setStyleNo('');
+        setPrice('');
+        setStock('');
+        setSelectedFabric('');
+        setSelectedSize('');
+        setSelectedType('');
+    }
+
+    const handleAddProduct = () => {
+        if(styleNo && price && stock && selectedFabric && selectedSize && selectedType) {
+            const newProduct: Product = {
+                id: (products.length + 1).toString(),
+                styleNumber: styleNo,
+                price: Number(price),
+                stock: Number(stock),
+                fabric: selectedFabric,
+                size: selectedSize as any,
+                type: selectedType,
+                imageUrl: 'https://picsum.photos/400/500',
+                category: 'Uncategorized'
+            };
+            setProducts([newProduct, ...products]);
+            clearFields();
+            toast({
+                title: 'Product Added',
+                description: `${newProduct.styleNumber} has been added to the stock.`,
+            });
+        } else {
+            toast({
+                title: 'Missing Fields',
+                description: 'Please fill out all product details.',
+                variant: 'destructive'
+            })
+        }
+    }
 
   return (
     <div className="grid gap-6">
@@ -42,22 +110,22 @@ export default function StockManagementPage() {
                 <div className='flex-1 space-y-2'>
                     <Label>Fabrics</Label>
                     <div className='flex items-center gap-2'>
-                        <Input placeholder="Add new fabric type..."/>
-                        <Button size="icon" variant="outline"><PlusCircle className="h-4 w-4"/></Button>
+                        <Input value={newFabric} onChange={e => setNewFabric(e.target.value)} placeholder="Add new fabric type..."/>
+                        <Button size="icon" variant="outline" onClick={() => handleAddCategory('fabric')}><PlusCircle className="h-4 w-4"/></Button>
                     </div>
                 </div>
                 <div className='flex-1 space-y-2'>
                     <Label>Sizes</Label>
                     <div className='flex items-center gap-2'>
-                        <Input placeholder="Add new size..."/>
-                        <Button size="icon" variant="outline"><PlusCircle className="h-4 w-4"/></Button>
+                        <Input value={newSize} onChange={e => setNewSize(e.target.value)} placeholder="Add new size..."/>
+                        <Button size="icon" variant="outline" onClick={() => handleAddCategory('size')}><PlusCircle className="h-4 w-4"/></Button>
                     </div>
                 </div>
                 <div className='flex-1 space-y-2'>
                     <Label>Types</Label>
                     <div className='flex items-center gap-2'>
-                        <Input placeholder="Add new product type..."/>
-                        <Button size="icon" variant="outline"><PlusCircle className="h-4 w-4"/></Button>
+                        <Input value={newType} onChange={e => setNewType(e.target.value)} placeholder="Add new product type..."/>
+                        <Button size="icon" variant="outline" onClick={() => handleAddCategory('type')}><PlusCircle className="h-4 w-4"/></Button>
                     </div>
                 </div>
             </div>
@@ -75,19 +143,19 @@ export default function StockManagementPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <div className="space-y-2">
                     <Label htmlFor="style-no">Style No.</Label>
-                    <Input id="style-no" placeholder="e.g. KT-009" />
+                    <Input id="style-no" placeholder="e.g. KT-009" value={styleNo} onChange={e => setStyleNo(e.target.value)} />
                 </div>
                  <div className="space-y-2">
                     <Label htmlFor="price">Price (₹)</Label>
-                    <Input id="price" type="number" placeholder="e.g. 1599" />
+                    <Input id="price" type="number" placeholder="e.g. 1599" value={price} onChange={e => setPrice(e.target.value)} />
                 </div>
                  <div className="space-y-2">
                     <Label htmlFor="stock-qty">Available Stock</Label>
-                    <Input id="stock-qty" type="number" placeholder="e.g. 50" />
+                    <Input id="stock-qty" type="number" placeholder="e.g. 50" value={stock} onChange={e => setStock(e.target.value)} />
                 </div>
                 <div className="space-y-2">
                     <Label htmlFor="fabric">Fabric</Label>
-                    <Select>
+                    <Select value={selectedFabric} onValueChange={setSelectedFabric}>
                         <SelectTrigger id="fabric"><SelectValue placeholder="Select fabric" /></SelectTrigger>
                         <SelectContent>
                             {fabrics.map(f => <SelectItem key={f} value={f}>{f}</SelectItem>)}
@@ -96,7 +164,7 @@ export default function StockManagementPage() {
                 </div>
                 <div className="space-y-2">
                     <Label htmlFor="size">Size</Label>
-                    <Select>
+                    <Select value={selectedSize} onValueChange={setSelectedSize}>
                         <SelectTrigger id="size"><SelectValue placeholder="Select size" /></SelectTrigger>
                         <SelectContent>
                              {sizes.map(s => <SelectItem key={s} value={s}>{s}</SelectItem>)}
@@ -105,7 +173,7 @@ export default function StockManagementPage() {
                 </div>
                  <div className="space-y-2">
                     <Label htmlFor="type">Type</Label>
-                    <Select>
+                    <Select value={selectedType} onValueChange={setSelectedType}>
                         <SelectTrigger id="type"><SelectValue placeholder="Select type" /></SelectTrigger>
                         <SelectContent>
                              {types.map(t => <SelectItem key={t} value={t}>{t}</SelectItem>)}
@@ -118,8 +186,8 @@ export default function StockManagementPage() {
                 </div>
             </div>
             <div className="flex justify-end gap-2">
-                <Button variant="outline">Clear Fields</Button>
-                <Button>Add Product</Button>
+                <Button variant="outline" onClick={clearFields}>Clear Fields</Button>
+                <Button onClick={handleAddProduct}>Add Product</Button>
             </div>
         </CardContent>
       </Card>
@@ -149,7 +217,7 @@ export default function StockManagementPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {mockProducts.map((product) => (
+            {products.map((product) => (
               <TableRow key={product.id}>
                 <TableCell className="hidden sm:table-cell">
                   <Image
