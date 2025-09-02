@@ -29,7 +29,7 @@ export default function StockManagementPage() {
     const { toast } = useToast();
     const [products, setProducts] = useState<Product[]>(mockProducts);
     const [fabrics, setFabrics] = useState([...new Set(mockProducts.map(p => p.fabric))]);
-    const [sizes, setSizes] = useState([...new Set(mockProducts.map(p => p.size))]);
+    const [sizes, setSizes] = useState([...new Set(mockProducts.map(p => p.size).sort())]);
     const [types, setTypes] = useState([...new Set(mockProducts.map(p => p.type))]);
     
     const [newFabric, setNewFabric] = useState('');
@@ -46,15 +46,15 @@ export default function StockManagementPage() {
 
     const handleAddCategory = (category: 'fabric' | 'size' | 'type') => {
         if (category === 'fabric' && newFabric && !fabrics.includes(newFabric)) {
-            setFabrics([...fabrics, newFabric]);
+            setFabrics([...fabrics, newFabric].sort());
             setNewFabric('');
         }
         if (category === 'size' && newSize && !sizes.includes(newSize)) {
-            setSizes([...sizes, newSize]);
+            setSizes([...sizes, newSize].sort());
             setNewSize('');
         }
         if (category === 'type' && newType && !types.includes(newType)) {
-            setTypes([...types, newType]);
+            setTypes([...types, newType].sort());
             setNewType('');
         }
     }
@@ -93,6 +93,18 @@ export default function StockManagementPage() {
                 description: 'Please fill out all product details.',
                 variant: 'destructive'
             })
+        }
+    }
+
+    const handleDeleteProduct = (productId: string) => {
+        const productToDelete = products.find(p => p.id === productId);
+        if (productToDelete) {
+            setProducts(products.filter(p => p.id !== productId));
+            toast({
+                title: 'Product Deleted',
+                description: `${productToDelete.styleNumber} has been removed from stock.`,
+                variant: 'destructive',
+            });
         }
     }
 
@@ -235,7 +247,7 @@ export default function StockManagementPage() {
                 <TableCell>₹{product.price.toLocaleString()}</TableCell>
                 <TableCell>{product.stock}</TableCell>
                 <TableCell>
-                  <Button variant="ghost" size="icon">
+                  <Button variant="ghost" size="icon" onClick={() => handleDeleteProduct(product.id)}>
                     <Trash2 className="h-4 w-4 text-destructive" />
                   </Button>
                 </TableCell>
