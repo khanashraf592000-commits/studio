@@ -37,7 +37,7 @@ export default function AdminLoginPage() {
             </div>
           </CardContent>
           <CardFooter className="flex flex-col gap-4">
-            <Button className="w-full" variant="destructive" asChild>
+            <Button className="w-full" asChild>
               <Link href="/admin/dashboard">Login as Admin</Link>
             </Button>
             <div className="text-center text-sm text-gray-500">
