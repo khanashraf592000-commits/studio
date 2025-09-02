@@ -29,7 +29,7 @@ export default function SettingsPage() {
         <CardHeader>
           <CardTitle>PIN Management</CardTitle>
           <CardDescription>
-            Manage administrator and master PINs for secure access.
+            Manage administrator PIN for secure access.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-8">
@@ -42,16 +42,6 @@ export default function SettingsPage() {
               </div>
             </div>
             <Button variant="destructive" onClick={() => handleReset('Admin')}>Reset Admin PIN</Button>
-          </div>
-          <div className="flex items-end gap-4">
-            <div className="flex-1 space-y-2">
-              <Label htmlFor="master-pin">New Master PIN</Label>
-               <div className="flex items-center gap-2">
-                <KeyRound className="w-5 h-5 text-muted-foreground" />
-                <Input id="master-pin" type="password" placeholder="Enter new 6-digit PIN" maxLength={6} />
-              </div>
-            </div>
-            <Button variant="destructive" onClick={() => handleReset('Master')}>Reset Master PIN</Button>
           </div>
         </CardContent>
       </Card>

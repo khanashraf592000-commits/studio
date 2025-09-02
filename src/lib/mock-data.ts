@@ -1,11 +1,11 @@
 import type { Customer, Product } from './types';
 
 export const mockCustomers: Customer[] = [
-  { id: '1', name: 'Aarav Sharma', email: 'aarav.sharma@example.com', phone: '9876543210', address: '123, Silk Board, Bangalore', status: 'active' },
-  { id: '2', name: 'Diya Patel', email: 'diya.patel@example.com', phone: '8765432109', address: '456, Textile Market, Surat', status: 'active' },
-  { id: '3', name: 'Rohan Mehta', email: 'rohan.mehta@example.com', phone: '7654321098', address: '789, Apparel Park, Gurgaon', status: 'blocked' },
-  { id: '4', name: 'Priya Singh', email: 'priya.singh@example.com', phone: '6543210987', address: '101, Fashion Street, Mumbai', status: 'active' },
-  { id: '5', name: 'Vikram Reddy', email: 'vikram.reddy@example.com', phone: '5432109876', address: '212, Garment Zone, Chennai', status: 'active' },
+  { id: '1', name: 'Aarav Sharma', email: 'aarav.sharma@example.com', phone: '9876543210', address: '123, Silk Board, Bangalore', status: 'active', pin: '1234' },
+  { id: '2', name: 'Diya Patel', email: 'diya.patel@example.com', phone: '8765432109', address: '456, Textile Market, Surat', status: 'active', pin: '5678' },
+  { id: '3', name: 'Rohan Mehta', email: 'rohan.mehta@example.com', phone: '7654321098', address: '789, Apparel Park, Gurgaon', status: 'blocked', pin: '9012' },
+  { id: '4', name: 'Priya Singh', email: 'priya.singh@example.com', phone: '6543210987', address: '101, Fashion Street, Mumbai', status: 'active', pin: '3456' },
+  { id: '5', name: 'Vikram Reddy', email: 'vikram.reddy@example.com', phone: '5432109876', address: '212, Garment Zone, Chennai', status: 'active', pin: '7890' },
 ];
 
 export const mockProducts: Product[] = [

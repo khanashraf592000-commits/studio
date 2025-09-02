@@ -71,6 +71,12 @@ export function CustomerActions({ customer }: { customer: Customer }) {
             </Label>
             <Input id="email" defaultValue={customer.email} className="col-span-3" />
           </div>
+          <div className="grid grid-cols-4 items-center gap-4">
+            <Label htmlFor="pin" className="text-right">
+              PIN
+            </Label>
+            <Input id="pin" defaultValue={customer.pin} className="col-span-3" type="password" />
+          </div>
         </div>
         <div className="flex justify-end">
             <Button onClick={() => setIsOpen(false)}>Save changes</Button>

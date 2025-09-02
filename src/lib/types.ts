@@ -17,4 +17,5 @@ export type Customer = {
   phone: string;
   address: string;
   status: 'active' | 'blocked';
+  pin: string;
 };
