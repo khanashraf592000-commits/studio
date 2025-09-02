@@ -3,7 +3,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, useParams } from 'next/navigation';
 import { mockProducts } from '@/lib/mock-data';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -11,16 +11,20 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Separator } from '@/components/ui/separator';
 import { Input } from '@/components/ui/input';
 import { Plus, Minus, ShoppingCart, Package2, ArrowLeft, ArrowRight } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { useCart } from '@/hooks/use-cart';
 
-export default function ProductDetailPage({ params }: { params: { id: string } }) {
+export default function ProductDetailPage() {
   const { toast } = useToast();
   const { addToCart } = useCart();
+  const params = useParams();
+  const { id } = params;
   
-  const productIndex = mockProducts.findIndex((p) => p.id === params.id);
-  const product = mockProducts[productIndex];
+  const { product, productIndex } = useMemo(() => {
+    const index = mockProducts.findIndex((p) => p.id === id);
+    return { product: mockProducts[index], productIndex: index };
+  }, [id]);
   
   const [quantity, setQuantity] = useState(1);
 
