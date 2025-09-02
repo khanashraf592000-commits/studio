@@ -14,7 +14,7 @@ import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { useCart } from '@/hooks/use-cart';
-import { ShoppingCart, Trash2 } from 'lucide-react';
+import { ShoppingCart, Trash2, Package, Package2 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -23,6 +23,9 @@ export default function OrdersPage() {
   const hasItems = cart.length > 0;
 
   const totalAmount = cart.reduce((acc, item) => acc + item.product.price * item.quantity, 0);
+  const totalPacks = cart.reduce((acc, item) => acc + item.quantity, 0);
+  const totalPieces = cart.reduce((acc, item) => acc + (item.quantity * item.product.piecesPerPack), 0);
+
 
   return (
     <div className="container mx-auto py-8">
@@ -49,7 +52,7 @@ export default function OrdersPage() {
                     <TableRow>
                         <TableHead className="hidden sm:table-cell uppercase">IMAGE</TableHead>
                         <TableHead className="uppercase">PRODUCT</TableHead>
-                        <TableHead className="text-center uppercase">QUANTITY</TableHead>
+                        <TableHead className="text-center uppercase">QUANTITY (PACKS)</TableHead>
                         <TableHead className="text-right uppercase">PRICE</TableHead>
                         <TableHead className="text-right uppercase">SUBTOTAL</TableHead>
                         <TableHead><span className="sr-only">REMOVE</span></TableHead>
@@ -99,7 +102,7 @@ export default function OrdersPage() {
                 <ShoppingCart className="mx-auto h-12 w-12 text-muted-foreground" />
                 <h3 className="mt-4 text-lg font-semibold uppercase">YOUR ORDER IS EMPTY</h3>
                 <p className="mt-2 text-sm text-muted-foreground uppercase">
-                    You have not added any items to your order yet.
+                    YOU HAVE NOT ADDED ANY ITEMS TO YOUR ORDER YET.
                 </p>
                 <Button asChild className="mt-6 uppercase">
                     <Link href="/dashboard/products">BROWSE PRODUCTS</Link>
@@ -109,9 +112,20 @@ export default function OrdersPage() {
         </CardContent>
         {hasItems && (
             <CardFooter className="flex flex-col items-end gap-4 bg-muted/50 p-6">
-                <div className="flex justify-between w-full max-w-sm text-lg font-semibold">
-                    <span className="uppercase">TOTAL:</span>
-                    <span>₹{totalAmount.toLocaleString()}</span>
+                <div className="w-full max-w-sm space-y-2 text-lg">
+                    <div className="flex justify-between items-center text-muted-foreground">
+                       <span className="text-sm uppercase flex items-center gap-2"><Package className="w-4 h-4"/> TOTAL PACKS:</span>
+                       <span className="font-semibold text-foreground">{totalPacks}</span>
+                    </div>
+                    <div className="flex justify-between items-center text-muted-foreground">
+                        <span className="text-sm uppercase flex items-center gap-2"><Package2 className="w-4 h-4"/> TOTAL PIECES:</span>
+                        <span className="font-semibold text-foreground">{totalPieces}</span>
+                    </div>
+                    <Separator />
+                     <div className="flex justify-between font-bold">
+                        <span className="uppercase">GRAND TOTAL:</span>
+                        <span>₹{totalAmount.toLocaleString()}</span>
+                    </div>
                 </div>
                 <Separator className="my-2" />
                 <p className="text-xs text-muted-foreground uppercase text-right max-w-sm">SHIPPING & TAXES CALCULATED AT CHECKOUT.</p>
