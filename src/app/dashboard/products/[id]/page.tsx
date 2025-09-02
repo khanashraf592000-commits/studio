@@ -89,7 +89,7 @@ export default function ProductDetailPage() {
           <Badge variant="secondary" className="w-fit mb-2 uppercase">{product.category}</Badge>
           <h1 className="text-4xl font-bold font-headline tracking-tight uppercase">{product.type}</h1>
           <p className="text-muted-foreground mt-1 uppercase">STYLE: {product.styleNumber}</p>
-          <p className="text-4xl font-bold text-primary mt-4">₹{product.price.toLocaleString()}</p>
+          <p className="text-4xl font-bold text-foreground mt-4">₹{product.price.toLocaleString()}</p>
           
           <Separator className="my-6" />
 

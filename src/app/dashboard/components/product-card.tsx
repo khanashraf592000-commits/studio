@@ -36,7 +36,7 @@ export function ProductCard({ product }: ProductCardProps) {
         <CardDescription className="uppercase">STYLE: {product.styleNumber}</CardDescription>
       </CardContent>
       <CardFooter className="p-4 pt-0 flex justify-between items-center">
-        <p className="text-xl font-bold text-primary">₹{product.price.toLocaleString()}</p>
+        <p className="text-xl font-bold text-foreground">₹{product.price.toLocaleString()}</p>
         <Button asChild className="uppercase">
           <Link href={`/dashboard/products/${product.id}`}>VIEW</Link>
         </Button>

@@ -29,13 +29,13 @@
     --chart-3: 197 37% 24%;
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
-    --sidebar-background: 240 10% 3.9%;
+    --sidebar-background: 220 45% 30%;
     --sidebar-foreground: 0 0% 98%;
     --sidebar-primary: 45 86% 51%; /* Gold */
     --sidebar-primary-foreground: 45 100% 10%;
-    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent: 220 45% 40%;
     --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-border: 220 45% 40%;
     --sidebar-ring: 45 86% 51%; /* Gold */
   }
  
@@ -64,7 +64,7 @@
     --chart-3: 30 80% 55%;
     --chart-4: 280 65% 60%;
     --chart-5: 340 75% 55%;
-    --sidebar-background: 222.2 84% 4.9%;
+    --sidebar-background: 220 45% 30%;
     --sidebar-foreground: 210 40% 98%;
     --sidebar-primary: 45 86% 61%; /* Gold */
     --sidebar-primary-foreground: 45 100% 10%;
