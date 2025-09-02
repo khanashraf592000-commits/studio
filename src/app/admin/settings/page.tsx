@@ -162,10 +162,10 @@ export default function SettingsPage() {
                             <Upload className="h-4 w-4" />
                             <span>Choose Logo</span>
                         </Label>
-                         <Input id="logo-upload" type="file" className="hidden" accept="image/png, image/jpeg, image/svg+xml" onChange={handleLogoChange} />
+                         <Input id="logo-upload" type="file" className="hidden" accept="image/jpeg" onChange={handleLogoChange} />
                          {logoFile && <span className="text-sm text-muted-foreground">{logoFile.name}</span>}
                     </div>
-                    <p className="text-xs text-muted-foreground">Recommended: SVG file for best quality.</p>
+                    <p className="text-xs text-muted-foreground">Only JPG files are accepted.</p>
                 </div>
             </div>
 
