@@ -18,7 +18,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 
 export default function LoginPage() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-gray-900 p-4">
+    <main className="flex min-h-screen flex-col items-center justify-center bg-black p-4">
       <div className="w-full max-w-md">
         <Card className="shadow-lg bg-card/95 backdrop-blur-sm border-primary/20">
           <CardHeader className="items-center text-center">
@@ -35,7 +35,7 @@ export default function LoginPage() {
                 placeholder="••••••"
                 maxLength={6}
                 autoFocus
-                className="bg-gray-800 border-gray-700 text-white"
+                className="bg-gray-900 border-gray-700 text-white"
               />
             </div>
             <div className="flex items-center space-x-2">
