@@ -1,0 +1,63 @@
+import { mockProducts } from '@/lib/mock-data';
+import { ProductCard } from './components/product-card';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { ListFilter } from 'lucide-react';
+
+export default function ProductBrowsingPage() {
+  const fabrics = [...new Set(mockProducts.map(p => p.fabric))];
+  const sizes = [...new Set(mockProducts.map(p => p.size))];
+
+  return (
+    <div className="container mx-auto py-8">
+      <header className="mb-8">
+        <h1 className="text-4xl font-bold font-headline tracking-tight">
+          Our Collection
+        </h1>
+        <p className="text-muted-foreground mt-2">
+          Explore our latest designs and finest fabrics.
+        </p>
+      </header>
+      
+      <div className="flex items-center gap-4 mb-8">
+        <ListFilter className="w-5 h-5 text-muted-foreground" />
+        <span className="font-medium text-sm">Sort by:</span>
+        <div className="w-48">
+          <Select>
+            <SelectTrigger>
+              <SelectValue placeholder="Fabric Type" />
+            </SelectTrigger>
+            <SelectContent>
+              {fabrics.map(fabric => (
+                <SelectItem key={fabric} value={fabric}>{fabric}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+        <div className="w-32">
+          <Select>
+            <SelectTrigger>
+              <SelectValue placeholder="Size" />
+            </SelectTrigger>
+            <SelectContent>
+              {sizes.map(size => (
+                <SelectItem key={size} value={size}>{size}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+        {mockProducts.map((product) => (
+          <ProductCard key={product.id} product={product} />
+        ))}
+      </div>
+    </div>
+  );
+}

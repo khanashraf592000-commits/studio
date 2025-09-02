@@ -1,0 +1,86 @@
+import Image from 'next/image';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { mockProducts } from '@/lib/mock-data';
+import { ProductActions } from './components/product-actions';
+import { PlusCircle } from 'lucide-react';
+
+export default function ProductsPage() {
+  return (
+    <Card>
+      <CardHeader>
+        <div className="flex items-center justify-between">
+            <div>
+                <CardTitle>Product Catalog</CardTitle>
+                <CardDescription>
+                Manage your product inventory and details.
+                </CardDescription>
+            </div>
+            <Button size="sm" className="gap-1">
+                <PlusCircle className="h-3.5 w-3.5" />
+                <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
+                    Add Product
+                </span>
+            </Button>
+        </div>
+      </CardHeader>
+      <CardContent>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead className="hidden w-[100px] sm:table-cell">
+                <span className="sr-only">Image</span>
+              </TableHead>
+              <TableHead>Style No.</TableHead>
+              <TableHead>Type</TableHead>
+              <TableHead className="hidden md:table-cell">Fabric</TableHead>
+              <TableHead>Price</TableHead>
+              <TableHead className="hidden md:table-cell">Stock</TableHead>
+              <TableHead>
+                <span className="sr-only">Actions</span>
+              </TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {mockProducts.map((product) => (
+              <TableRow key={product.id}>
+                <TableCell className="hidden sm:table-cell">
+                  <Image
+                    alt="Product image"
+                    className="aspect-square rounded-md object-cover"
+                    height="64"
+                    src={product.imageUrl}
+                    width="64"
+                    data-ai-hint="fabric clothing"
+                  />
+                </TableCell>
+                <TableCell className="font-medium">{product.styleNumber}</TableCell>
+                <TableCell>{product.type}</TableCell>
+                <TableCell className="hidden md:table-cell">{product.fabric}</TableCell>
+                <TableCell>₹{product.price.toLocaleString()}</TableCell>
+                <TableCell className="hidden md:table-cell">{product.stock}</TableCell>
+                <TableCell>
+                  <ProductActions product={product} />
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </CardContent>
+    </Card>
+  );
+}

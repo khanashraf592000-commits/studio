@@ -1,0 +1,81 @@
+'use client';
+
+import { MoreHorizontal } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog';
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
+import type { Customer } from '@/lib/types';
+import { useState } from 'react';
+import { useToast } from '@/hooks/use-toast';
+
+export function CustomerActions({ customer }: { customer: Customer }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const { toast } = useToast();
+
+  const handleBlock = () => {
+    toast({
+        title: `Customer ${customer.status === 'active' ? 'Blocked' : 'Unblocked'}`,
+        description: `${customer.name} has been ${customer.status === 'active' ? 'blocked' : 'unblocked'}.`,
+        variant: 'destructive',
+    });
+  };
+
+  return (
+    <Dialog open={isOpen} onOpenChange={setIsOpen}>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button aria-haspopup="true" size="icon" variant="ghost">
+            <MoreHorizontal className="h-4 w-4" />
+            <span className="sr-only">Toggle menu</span>
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end">
+          <DropdownMenuLabel>Actions</DropdownMenuLabel>
+          <DialogTrigger asChild>
+            <DropdownMenuItem onSelect={(e) => e.preventDefault()}>Edit</DropdownMenuItem>
+          </DialogTrigger>
+          <DropdownMenuItem onClick={handleBlock}>
+            {customer.status === 'active' ? 'Block' : 'Unblock'}
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+
+      <DialogContent className="sm:max-w-[425px]">
+        <DialogHeader>
+          <DialogTitle>Edit Customer</DialogTitle>
+        </DialogHeader>
+        <div className="grid gap-4 py-4">
+          <div className="grid grid-cols-4 items-center gap-4">
+            <Label htmlFor="name" className="text-right">
+              Name
+            </Label>
+            <Input id="name" defaultValue={customer.name} className="col-span-3" />
+          </div>
+          <div className="grid grid-cols-4 items-center gap-4">
+            <Label htmlFor="email" className="text-right">
+              Email
+            </Label>
+            <Input id="email" defaultValue={customer.email} className="col-span-3" />
+          </div>
+        </div>
+        <div className="flex justify-end">
+            <Button onClick={() => setIsOpen(false)}>Save changes</Button>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}

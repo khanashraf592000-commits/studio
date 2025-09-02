@@ -1,0 +1,43 @@
+import Image from 'next/image';
+import type { Product } from '@/lib/types';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+
+type ProductCardProps = {
+  product: Product;
+};
+
+export function ProductCard({ product }: ProductCardProps) {
+  return (
+    <Card className="overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col">
+      <CardHeader className="p-0">
+        <div className="relative aspect-[4/5] w-full">
+          <Image
+            src={product.imageUrl}
+            alt={product.type}
+            fill
+            className="object-cover"
+            data-ai-hint="fabric clothing"
+          />
+        </div>
+      </CardHeader>
+      <CardContent className="p-4 flex-grow">
+        <Badge variant="secondary" className="mb-2">{product.fabric}</Badge>
+        <CardTitle className="text-lg font-semibold leading-tight mb-1">{product.type}</CardTitle>
+        <CardDescription>Style: {product.styleNumber}</CardDescription>
+      </CardContent>
+      <CardFooter className="p-4 pt-0 flex justify-between items-center">
+        <p className="text-xl font-bold text-primary">₹{product.price.toLocaleString()}</p>
+        <Button>View</Button>
+      </CardFooter>
+    </Card>
+  );
+}
