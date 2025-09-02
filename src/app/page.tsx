@@ -23,12 +23,12 @@ export default function LoginPage() {
         <Card className="shadow-lg bg-card/95 backdrop-blur-sm border-primary/20">
           <CardHeader className="items-center text-center">
             <Logo />
-            <CardTitle className="text-2xl font-headline pt-4 uppercase text-red-500">Customer Login</CardTitle>
-            <CardDescription className="uppercase text-gray-400">Enter your PIN to access your account</CardDescription>
+            <CardTitle className="text-2xl font-headline pt-4 uppercase text-accent">Customer Login</CardTitle>
+            <CardDescription className="uppercase text-accent">Enter your PIN to access your account</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="pin" className="uppercase text-red-500">PIN</Label>
+              <Label htmlFor="pin" className="uppercase text-accent">PIN</Label>
               <Input
                 id="pin"
                 type="password"
