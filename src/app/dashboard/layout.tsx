@@ -1,3 +1,5 @@
+'use client';
+
 import Link from 'next/link';
 import {
   Bell,
@@ -7,6 +9,8 @@ import {
   User,
   Phone,
   Package,
+  ShoppingCart,
+  History,
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -40,13 +44,19 @@ export default function DashboardLayout({
             href="/dashboard/products"
             className="text-muted-foreground transition-colors hover:text-foreground uppercase"
           >
-            Products
+            PRODUCTS
           </Link>
-          <Link
-            href="/dashboard/profile"
+           <Link
+            href="/dashboard/orders"
             className="text-muted-foreground transition-colors hover:text-foreground uppercase"
           >
-            Profile
+            ORDERS
+          </Link>
+           <Link
+            href="/dashboard/order-history"
+            className="text-muted-foreground transition-colors hover:text-foreground uppercase"
+          >
+            ORDER HISTORY
           </Link>
         </nav>
         <div className="flex w-full items-center gap-4 md:ml-auto md:gap-2 lg:gap-4">
@@ -60,28 +70,29 @@ export default function DashboardLayout({
           </div>
           <Button variant="ghost" size="icon" className="rounded-full">
             <Palette className="h-5 w-5" />
-            <span className="sr-only uppercase">Customize Theme</span>
+            <span className="sr-only uppercase">CUSTOMIZE THEME</span>
           </Button>
           <Button variant="ghost" size="icon" className="rounded-full">
             <Bell className="h-5 w-5" />
-            <span className="sr-only uppercase">Toggle notifications</span>
+            <span className="sr-only uppercase">TOGGLE NOTIFICATIONS</span>
           </Button>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="secondary" size="icon" className="rounded-full">
                 <User className="h-5 w-5" />
-                <span className="sr-only uppercase">Toggle user menu</span>
+                <span className="sr-only uppercase">TOGGLE USER MENU</span>
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuLabel className="uppercase">My Account</DropdownMenuLabel>
+              <DropdownMenuLabel className="uppercase">MY ACCOUNT</DropdownMenuLabel>
               <DropdownMenuSeparator />
-              <DropdownMenuItem asChild><Link href="/dashboard" className="uppercase">Dashboard</Link></DropdownMenuItem>
-              <DropdownMenuItem asChild><Link href="/dashboard/products" className="uppercase">Products</Link></DropdownMenuItem>
-              <DropdownMenuItem asChild><Link href="/dashboard/profile" className="uppercase">Profile</Link></DropdownMenuItem>
-              <DropdownMenuItem asChild><Link href="/dashboard/contact" className="uppercase">Contact Us</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link href="/dashboard/products" className="uppercase"><Package className="mr-2 h-4 w-4"/>PRODUCTS</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link href="/dashboard/orders" className="uppercase"><ShoppingCart className="mr-2 h-4 w-4"/>ORDERS</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link href="/dashboard/order-history" className="uppercase"><History className="mr-2 h-4 w-4"/>ORDER HISTORY</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link href="/dashboard/profile" className="uppercase"><User className="mr-2 h-4 w-4"/>PROFILE</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link href="/dashboard/contact" className="uppercase"><Phone className="mr-2 h-4 w-4"/>CONTACT US</Link></DropdownMenuItem>
               <DropdownMenuSeparator />
-               <DropdownMenuItem asChild><Link href="/" className="uppercase">Logout</Link></DropdownMenuItem>
+               <DropdownMenuItem asChild><Link href="/" className="uppercase"><LogOut className="mr-2 h-4 w-4"/>LOGOUT</Link></DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </div>

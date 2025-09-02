@@ -10,6 +10,7 @@ import {
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import Link from 'next/link';
 
 type ProductCardProps = {
   product: Product;
@@ -32,11 +33,13 @@ export function ProductCard({ product }: ProductCardProps) {
       <CardContent className="p-4 flex-grow">
         <Badge variant="secondary" className="mb-2 uppercase">{product.fabric}</Badge>
         <CardTitle className="text-lg font-semibold leading-tight mb-1 uppercase">{product.type}</CardTitle>
-        <CardDescription className="uppercase">Style: {product.styleNumber}</CardDescription>
+        <CardDescription className="uppercase">STYLE: {product.styleNumber}</CardDescription>
       </CardContent>
       <CardFooter className="p-4 pt-0 flex justify-between items-center">
         <p className="text-xl font-bold text-primary">₹{product.price.toLocaleString()}</p>
-        <Button className="uppercase">View</Button>
+        <Button asChild className="uppercase">
+          <Link href={`/dashboard/products/${product.id}`}>VIEW</Link>
+        </Button>
       </CardFooter>
     </Card>
   );
