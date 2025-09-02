@@ -10,7 +10,7 @@ import {
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { PlusCircle, Trash2 } from 'lucide-react';
+import { PlusCircle, Trash2, Upload } from 'lucide-react';
 import {
     Select,
     SelectContent,
@@ -24,6 +24,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import React, { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import type { Product } from '@/lib/types';
+import { cn } from '@/lib/utils';
 
 export default function StockManagementPage() {
     const { toast } = useToast();
@@ -42,6 +43,7 @@ export default function StockManagementPage() {
     const [selectedFabric, setSelectedFabric] = useState('');
     const [selectedSize, setSelectedSize] = useState('');
     const [selectedType, setSelectedType] = useState('');
+    const [imageFile, setImageFile] = useState<File | null>(null);
 
 
     const handleAddCategory = (category: 'fabric' | 'size' | 'type') => {
@@ -66,6 +68,9 @@ export default function StockManagementPage() {
         setSelectedFabric('');
         setSelectedSize('');
         setSelectedType('');
+        setImageFile(null);
+        const fileInput = document.getElementById('image') as HTMLInputElement;
+        if(fileInput) fileInput.value = '';
     }
 
     const handleAddProduct = () => {
@@ -78,7 +83,7 @@ export default function StockManagementPage() {
                 fabric: selectedFabric,
                 size: selectedSize as any,
                 type: selectedType,
-                imageUrl: 'https://picsum.photos/400/500',
+                imageUrl: imageFile ? URL.createObjectURL(imageFile) : 'https://picsum.photos/400/500',
                 category: 'Uncategorized'
             };
             setProducts([newProduct, ...products]);
@@ -193,8 +198,21 @@ export default function StockManagementPage() {
                     </Select>
                 </div>
                  <div className="space-y-2 col-span-1 md:col-span-2 lg:col-span-3">
-                    <Label htmlFor="image">Product Image</Label>
-                    <Input id="image" type="file" />
+                    <Label>Product Image</Label>
+                    <div className="flex items-center gap-4">
+                        <Label htmlFor="image" className={cn(
+                            "flex items-center gap-2 cursor-pointer",
+                            "h-10 px-4 py-2",
+                            "border border-input bg-background",
+                            "hover:bg-accent hover:text-accent-foreground",
+                            "rounded-md text-sm font-medium",
+                        )}>
+                            <Upload className="h-4 w-4" />
+                            <span>Choose Image</span>
+                        </Label>
+                         <Input id="image" type="file" className="hidden" onChange={e => setImageFile(e.target.files?.[0] || null)} />
+                         {imageFile && <span className="text-sm text-muted-foreground">{imageFile.name}</span>}
+                    </div>
                 </div>
             </div>
             <div className="flex justify-end gap-2">
