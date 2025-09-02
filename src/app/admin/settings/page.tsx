@@ -11,7 +11,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
-import { KeyRound } from 'lucide-react';
+import { KeyRound, UserCircle } from 'lucide-react';
 
 export default function SettingsPage() {
     const { toast } = useToast();
@@ -23,8 +23,42 @@ export default function SettingsPage() {
             variant: "destructive",
         })
     }
+
+    const handleProfileUpdate = () => {
+        toast({
+            title: 'Profile Updated',
+            description: 'Your personal details have been saved.',
+        })
+    }
+
   return (
     <div className="grid gap-6">
+       <Card>
+        <CardHeader>
+          <CardTitle>Profile Information</CardTitle>
+          <CardDescription>
+            Update your administrator profile details.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-8">
+           <div className="flex items-start gap-4">
+                <UserCircle className="w-10 h-10 text-muted-foreground mt-2" />
+                <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                        <Label htmlFor="admin-name">Admin Name</Label>
+                        <Input id="admin-name" defaultValue="Admin User" />
+                    </div>
+                    <div className="space-y-2">
+                        <Label htmlFor="admin-email">Admin Email</Label>
+                        <Input id="admin-email" type="email" defaultValue="admin@kingtraders.com" />
+                    </div>
+                </div>
+           </div>
+           <div className="flex justify-end">
+                <Button onClick={handleProfileUpdate}>Save Profile</Button>
+           </div>
+        </CardContent>
+      </Card>
       <Card>
         <CardHeader>
           <CardTitle>PIN Management</CardTitle>
