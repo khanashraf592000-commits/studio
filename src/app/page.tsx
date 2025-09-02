@@ -40,20 +40,20 @@ export default function LoginPage() {
             </div>
             <div className="flex items-center space-x-2">
               <Checkbox id="remember-me" className="border-gray-500 data-[state=checked]:bg-primary data-[state=checked]:border-primary" />
-              <Label htmlFor="remember-me" className="font-normal uppercase text-gray-300">Remember me</Label>
+              <Label htmlFor="remember-me" className="font-normal uppercase text-primary">Remember me</Label>
             </div>
           </CardContent>
           <CardFooter className="flex flex-col gap-4">
             <Button className="w-full uppercase" asChild>
               <Link href="/dashboard">Login</Link>
             </Button>
-            <div className="text-center text-sm text-gray-400 uppercase">
+            <div className="text-center text-sm text-primary uppercase">
               New customer?{' '}
-              <Link href="/register" className="font-semibold text-accent underline-offset-4 hover:underline">
+              <Link href="/register" className="font-semibold text-primary underline-offset-4 hover:underline">
                 Register here
               </Link>
             </div>
-             <div className="text-center text-sm text-gray-400 uppercase">
+             <div className="text-center text-sm text-accent uppercase">
               <Link href="/admin/login" className="font-semibold text-accent underline-offset-4 hover:underline">
                 Switch to Admin Login
               </Link>

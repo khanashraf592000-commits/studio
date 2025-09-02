@@ -1,3 +1,4 @@
+
 import { cn } from '@/lib/utils';
 import { Package } from 'lucide-react';
 
@@ -14,7 +15,7 @@ export function Logo({ className, showText = true }: LogoProps) {
       </div>
 
       {showText && <div className="flex flex-col">
-        <span className="text-xl uppercase tracking-wide text-red-500">KING TRADER</span>
+        <span className="text-xl uppercase tracking-wide text-primary">KING TRADER</span>
       </div>}
     </div>
   );
