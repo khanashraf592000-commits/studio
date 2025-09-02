@@ -150,12 +150,22 @@ export default function SettingsPage() {
                     </div>
                 </div>
                 <div className="flex-1 space-y-2">
-                    <Label htmlFor="logo-upload">Upload New Logo</Label>
-                    <div className="flex items-center gap-2">
-                        <Building className="w-5 h-5 text-muted-foreground" />
-                        <Input id="logo-upload" type="file" accept="image/png, image/jpeg, image/svg+xml" onChange={handleLogoChange} />
+                    <Label>Upload New Logo</Label>
+                    <div className="flex items-center gap-4">
+                        <Label htmlFor="logo-upload" className={cn(
+                            "flex items-center gap-2 cursor-pointer",
+                            "h-10 px-4 py-2",
+                            "border border-input bg-background",
+                            "hover:bg-accent hover:text-accent-foreground",
+                            "rounded-md text-sm font-medium",
+                        )}>
+                            <Upload className="h-4 w-4" />
+                            <span>Choose Logo</span>
+                        </Label>
+                         <Input id="logo-upload" type="file" className="hidden" accept="image/png, image/jpeg, image/svg+xml" onChange={handleLogoChange} />
+                         {logoFile && <span className="text-sm text-muted-foreground">{logoFile.name}</span>}
                     </div>
-                    <p className="text-xs text-muted-foreground pl-7">Recommended: SVG file for best quality.</p>
+                    <p className="text-xs text-muted-foreground">Recommended: SVG file for best quality.</p>
                 </div>
             </div>
 
