@@ -48,7 +48,7 @@ export default function ProductDetailPage() {
   }
 
   return (
-    <div className="container mx-auto py-8">
+    <div>
       <div className="flex justify-between items-center mb-4">
         <Button variant="outline" asChild>
             <Link href="/dashboard/products">
