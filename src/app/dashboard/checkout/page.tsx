@@ -169,7 +169,7 @@ export default function CheckoutPage() {
                     <Separator />
                     <div className="flex justify-between">
                         <span className="text-sm uppercase">SUBTOTAL:</span>
-                        <span>₹{subtotal.toLocaleString()}</span>
+                        <span className="text-foreground">₹{subtotal.toLocaleString()}</span>
                     </div>
                     {discount > 0 && (
                         <div className="flex justify-between text-destructive">
@@ -180,7 +180,7 @@ export default function CheckoutPage() {
                     <Separator />
                     <div className="flex justify-between font-bold">
                         <span className="uppercase">GRAND TOTAL:</span>
-                        <span>₹{totalAmount.toLocaleString()}</span>
+                        <span className="text-foreground">₹{totalAmount.toLocaleString()}</span>
                     </div>
                     </div>
                 </CardFooter>
@@ -280,7 +280,14 @@ export default function CheckoutPage() {
                             <MapPin className="w-5 h-5 mt-1 text-primary flex-shrink-0" />
                             <div>
                                 <h4 className="font-semibold uppercase">ADDRESS</h4>
-                                <p className="text-muted-foreground">{contactDetails.address}</p>
+                                <a 
+                                    href="https://www.google.com/maps/search/?api=1&query=king%20traders%20ajmal%20khan"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-muted-foreground hover:underline"
+                                >
+                                    {contactDetails.address}
+                                </a>
                             </div>
                         </div>
                     </CardContent>

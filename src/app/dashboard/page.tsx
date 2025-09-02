@@ -63,7 +63,7 @@ export default function CustomerDashboardPage() {
                                 <div className="p-4">
                                      <h3 className="font-semibold text-lg uppercase">{product.type}</h3>
                                      <p className="text-sm text-muted-foreground uppercase">Style: {product.styleNumber}</p>
-                                     <p className="text-lg font-bold mt-2">₹{product.price.toLocaleString()}</p>
+                                     <p className="text-lg font-bold mt-2 text-foreground">₹{product.price.toLocaleString()}</p>
                                 </div>
                             </CardContent>
                         </Card>
@@ -128,7 +128,14 @@ export default function CustomerDashboardPage() {
                 </div>
                 <div>
                     <h3 className="font-semibold uppercase">Visit Us</h3>
-                    <p className="text-muted-foreground">{contactDetails.address}</p>
+                    <a
+                      href="https://www.google.com/maps/search/?api=1&query=king%20traders%20ajmal%20khan"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-muted-foreground hover:underline"
+                    >
+                      {contactDetails.address}
+                    </a>
                 </div>
             </div>
         </CardContent>
