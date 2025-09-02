@@ -187,7 +187,8 @@ export const orderStore = {
             id: `ORD${(this.orders.length + 1).toString().padStart(3, '0')}`,
             invoiceDate: format(today, 'yyyy-MM-dd'),
             paymentDate: format(addDays(today, 1), 'yyyy-MM-dd'), // Assumes payment is next day
-            status: 'Pending'
+            status: 'Pending',
+            adminDiscountNote: '',
         };
         this.orders.unshift(newOrder);
     }

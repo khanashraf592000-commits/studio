@@ -63,4 +63,5 @@ export type Order = {
     paymentDetails: string;
     discount?: number;
     couponCode?: string;
+    adminDiscountNote?: string;
 }
