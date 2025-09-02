@@ -65,7 +65,7 @@ export default function RegisterPage() {
             <Logo />
             <CardTitle className="text-2xl font-headline pt-4 uppercase">Create an Account</CardTitle>
             <CardDescription className="uppercase">
-              Join KING TRADERS Hub to manage your profile and browse products.
+              Join KING TRADER Hub to manage your profile and browse products.
             </CardDescription>
           </CardHeader>
           <CardContent>

@@ -13,9 +13,8 @@ export function Logo({ className, showText = true }: LogoProps) {
         <Package className="h-6 w-6" />
       </div>
 
-      {showText && <div className="flex flex-col -space-y-1">
+      {showText && <div className="flex flex-col">
         <span className="text-xl uppercase tracking-wide text-white">KING TRADER</span>
-        <span className="text-lg font-bold text-primary uppercase tracking-wider">KIDS ZONE</span>
       </div>}
     </div>
   );

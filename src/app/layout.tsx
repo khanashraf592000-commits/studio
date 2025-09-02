@@ -4,8 +4,8 @@ import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'KING TRADER KIDS ZONE Hub',
-  description: 'Welcome to KING TRADER KIDS ZONE Hub',
+  title: 'KING TRADER Hub',
+  description: 'Welcome to KING TRADER Hub',
 };
 
 export default function RootLayout({
