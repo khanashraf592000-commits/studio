@@ -2,6 +2,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { mockProducts } from '@/lib/mock-data';
 import { Badge } from '@/components/ui/badge';
@@ -9,8 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Plus, Minus, ShoppingCart, Package2 } from 'lucide-react';
+import { Plus, Minus, ShoppingCart, Package2, ArrowLeft, ArrowRight } from 'lucide-react';
 import { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { useCart } from '@/hooks/use-cart';
@@ -18,12 +18,18 @@ import { useCart } from '@/hooks/use-cart';
 export default function ProductDetailPage({ params }: { params: { id: string } }) {
   const { toast } = useToast();
   const { addToCart } = useCart();
-  const product = mockProducts.find((p) => p.id === params.id);
+  
+  const productIndex = mockProducts.findIndex((p) => p.id === params.id);
+  const product = mockProducts[productIndex];
+  
   const [quantity, setQuantity] = useState(1);
 
   if (!product) {
     notFound();
   }
+
+  const previousProduct = productIndex > 0 ? mockProducts[productIndex - 1] : null;
+  const nextProduct = productIndex < mockProducts.length - 1 ? mockProducts[productIndex + 1] : null;
 
   const handleQuantityChange = (amount: number) => {
     setQuantity((prev) => Math.max(1, prev + amount));
@@ -39,6 +45,32 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
 
   return (
     <div className="container mx-auto py-8">
+      <div className="flex justify-between items-center mb-4">
+        <Button variant="outline" asChild>
+            <Link href="/dashboard/products">
+                <ArrowLeft className="mr-2 h-4 w-4" />
+                BACK TO PRODUCTS
+            </Link>
+        </Button>
+        <div className="flex gap-2">
+            {previousProduct ? (
+                 <Button variant="outline" asChild>
+                    <Link href={`/dashboard/products/${previousProduct.id}`}>
+                        <ArrowLeft className="mr-2 h-4 w-4" />
+                        PREVIOUS
+                    </Link>
+                </Button>
+            ) : <div className="w-32"></div>}
+           {nextProduct && (
+             <Button variant="outline" asChild>
+                <Link href={`/dashboard/products/${nextProduct.id}`}>
+                    NEXT
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+            </Button>
+           )}
+        </div>
+      </div>
       <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
         <div className="aspect-[4/5] relative overflow-hidden rounded-lg shadow-lg">
           <Image
