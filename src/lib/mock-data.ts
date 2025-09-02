@@ -151,6 +151,8 @@ export const mockOrders: Order[] = [
         totalPieces: 14,
         orderDate: '2024-07-20',
         status: 'Shipped',
+        paymentMethod: 'UPI',
+        paymentDetails: 'upi-12345678',
     },
     {
         id: 'ORD002',
@@ -164,6 +166,8 @@ export const mockOrders: Order[] = [
         totalPieces: 37,
         orderDate: '2024-07-19',
         status: 'Delivered',
+        paymentMethod: 'Bank Transfer',
+        paymentDetails: 'bank-98765432',
     }
 ];
 

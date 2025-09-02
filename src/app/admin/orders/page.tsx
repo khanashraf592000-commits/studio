@@ -34,7 +34,7 @@ import {
 import { orderStore } from '@/lib/mock-data';
 import type { Order } from '@/lib/types';
 import Image from 'next/image';
-import { Truck, Package, Package2 } from 'lucide-react';
+import { Truck, Package, Package2, CreditCard } from 'lucide-react';
 
 export default function AdminOrdersPage() {
   const [orders, setOrders] = useState<Order[]>(orderStore.orders);
@@ -65,7 +65,7 @@ export default function AdminOrdersPage() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="uppercase">Customer Orders</CardTitle>
+        <CardTitle className="uppercase">CUSTOMER ORDERS</CardTitle>
         <CardDescription className="uppercase">
           VIEW AND MANAGE ALL INCOMING ORDERS.
         </CardDescription>
@@ -94,7 +94,7 @@ export default function AdminOrdersPage() {
               </AccordionTrigger>
               <AccordionContent>
                 <div className="p-4 bg-muted/50 rounded-md">
-                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6 text-sm">
+                   <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-6 text-sm">
                         <div>
                             <h4 className="font-semibold mb-1 uppercase">CUSTOMER DETAILS</h4>
                             <p>{order.customer.name}</p>
@@ -105,12 +105,17 @@ export default function AdminOrdersPage() {
                             <h4 className="font-semibold mb-1 uppercase">SHIPPING ADDRESS</h4>
                             <p>{order.customer.shopAddress}</p>
                         </div>
-                        <div>
+                        <div className="space-y-2">
                             <h4 className="font-semibold mb-1 uppercase">ORDER SUMMARY</h4>
                             <p className="flex items-center gap-2"><Package className="w-4 h-4"/>{order.totalPacks} PACKS</p>
                             <p className="flex items-center gap-2"><Package2 className="w-4 h-4"/>{order.totalPieces} PIECES</p>
                         </div>
-                        <div>
+                        <div className="space-y-2">
+                            <h4 className="font-semibold mb-1 uppercase">PAYMENT DETAILS</h4>
+                            <p className="flex items-center gap-2"><CreditCard className="w-4 h-4"/>{order.paymentMethod}</p>
+                            <p className="text-xs text-muted-foreground uppercase">REF: {order.paymentDetails}</p>
+                        </div>
+                        <div className="md:col-span-4">
                             <h4 className="font-semibold mb-1 uppercase">UPDATE STATUS</h4>
                             <Select 
                                 value={order.status}

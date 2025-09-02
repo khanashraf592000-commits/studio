@@ -13,17 +13,25 @@ import {
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { CheckCircle, Package, Package2, ShoppingCart } from 'lucide-react';
+import { CheckCircle, Package, Package2, ShoppingCart, CreditCard } from 'lucide-react';
 import Link from 'next/link';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
 import { mockCustomers, orderStore } from '@/lib/mock-data';
+import { useState } from 'react';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
+import type { Order } from '@/lib/types';
 
 export default function CheckoutPage() {
   const { cart, clearCart } = useCart();
   const { toast } = useToast();
   const router = useRouter();
   const hasItems = cart.length > 0;
+  
+  const [paymentMethod, setPaymentMethod] = useState<'UPI' | 'Bank Transfer' | undefined>();
+  const [paymentDetails, setPaymentDetails] = useState('');
 
   const totalAmount = cart.reduce((acc, item) => acc + item.product.price * item.quantity, 0);
   const totalPacks = cart.reduce((acc, item) => acc + item.quantity, 0);
@@ -33,19 +41,36 @@ export default function CheckoutPage() {
   const currentCustomer = mockCustomers[0];
 
   const handleConfirmOrder = () => {
-    // In a real app, you would process the payment here.
-    // For now, we'll just add the order to our mock store.
+    if (!paymentMethod) {
+        toast({
+            title: 'PAYMENT METHOD REQUIRED',
+            description: 'PLEASE SELECT A PAYMENT METHOD TO PROCEED.',
+            variant: 'destructive',
+        });
+        return;
+    }
+    if (!paymentDetails) {
+        toast({
+            title: 'PAYMENT DETAILS REQUIRED',
+            description: 'PLEASE ENTER YOUR PAYMENT TRANSACTION DETAILS.',
+            variant: 'destructive',
+        });
+        return;
+    }
+
     orderStore.addOrder({
         customer: currentCustomer,
         items: cart,
         totalAmount,
         totalPacks,
         totalPieces,
+        paymentMethod: paymentMethod,
+        paymentDetails: paymentDetails,
     });
     
     toast({
       title: "ORDER PLACED SUCCESSFULLY",
-      description: "Thank you for your purchase! Your order is being processed.",
+      description: "THANK YOU FOR YOUR PURCHASE! YOUR ORDER IS BEING PROCESSED.",
     });
     clearCart();
     router.push('/dashboard/order-history');
@@ -62,74 +87,116 @@ export default function CheckoutPage() {
         </p>
       </header>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="uppercase">ORDER SUMMARY</CardTitle>
-          <CardDescription className="uppercase">
-            THIS IS THE FINAL STEP BEFORE PLACING YOUR ORDER.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          {hasItems ? (
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead className="uppercase">PRODUCT</TableHead>
-                  <TableHead className="text-center uppercase">QUANTITY (PACKS)</TableHead>
-                  <TableHead className="text-right uppercase">SUBTOTAL</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {cart.map(item => (
-                  <TableRow key={item.product.id}>
-                    <TableCell className="font-medium">
-                      <div className="uppercase">{item.product.type}</div>
-                      <div className="text-sm text-muted-foreground uppercase">STYLE: {item.product.styleNumber}</div>
-                    </TableCell>
-                    <TableCell className="text-center">{item.quantity}</TableCell>
-                    <TableCell className="text-right">₹{(item.product.price * item.quantity).toLocaleString()}</TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          ) : (
-            <div className="text-center py-16">
-              <ShoppingCart className="mx-auto h-12 w-12 text-muted-foreground" />
-              <h3 className="mt-4 text-lg font-semibold uppercase">YOUR ORDER IS EMPTY</h3>
-              <p className="mt-2 text-sm text-muted-foreground uppercase">
-                THERE ARE NO ITEMS TO CHECK OUT.
-              </p>
-              <Button asChild className="mt-6 uppercase">
-                <Link href="/dashboard/products">BROWSE PRODUCTS</Link>
-              </Button>
-            </div>
-          )}
-        </CardContent>
+      <div className="grid md:grid-cols-3 gap-8">
+        <div className="md:col-span-2">
+            <Card>
+                <CardHeader>
+                <CardTitle className="uppercase">ORDER SUMMARY</CardTitle>
+                <CardDescription className="uppercase">
+                    THIS IS THE FINAL STEP BEFORE PLACING YOUR ORDER.
+                </CardDescription>
+                </CardHeader>
+                <CardContent>
+                {hasItems ? (
+                    <Table>
+                    <TableHeader>
+                        <TableRow>
+                        <TableHead className="uppercase">PRODUCT</TableHead>
+                        <TableHead className="text-center uppercase">QUANTITY (PACKS)</TableHead>
+                        <TableHead className="text-right uppercase">SUBTOTAL</TableHead>
+                        </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                        {cart.map(item => (
+                        <TableRow key={item.product.id}>
+                            <TableCell className="font-medium">
+                            <div className="uppercase">{item.product.type}</div>
+                            <div className="text-sm text-muted-foreground uppercase">STYLE: {item.product.styleNumber}</div>
+                            </TableCell>
+                            <TableCell className="text-center">{item.quantity}</TableCell>
+                            <TableCell className="text-right">₹{(item.product.price * item.quantity).toLocaleString()}</TableCell>
+                        </TableRow>
+                        ))}
+                    </TableBody>
+                    </Table>
+                ) : (
+                    <div className="text-center py-16">
+                    <ShoppingCart className="mx-auto h-12 w-12 text-muted-foreground" />
+                    <h3 className="mt-4 text-lg font-semibold uppercase">YOUR ORDER IS EMPTY</h3>
+                    <p className="mt-2 text-sm text-muted-foreground uppercase">
+                        THERE ARE NO ITEMS TO CHECK OUT.
+                    </p>
+                    <Button asChild className="mt-6 uppercase">
+                        <Link href="/dashboard/products">BROWSE PRODUCTS</Link>
+                    </Button>
+                    </div>
+                )}
+                </CardContent>
+                {hasItems && (
+                <CardFooter className="flex flex-col items-end gap-4 bg-muted/50 p-6">
+                    <div className="w-full max-w-sm space-y-2 text-lg">
+                    <div className="flex justify-between items-center text-muted-foreground">
+                        <span className="text-sm uppercase flex items-center gap-2"><Package className="w-4 h-4" /> TOTAL PACKS:</span>
+                        <span className="font-semibold text-foreground">{totalPacks}</span>
+                    </div>
+                    <div className="flex justify-between items-center text-muted-foreground">
+                        <span className="text-sm uppercase flex items-center gap-2"><Package2 className="w-4 h-4" /> TOTAL PIECES:</span>
+                        <span className="font-semibold text-foreground">{totalPieces}</span>
+                    </div>
+                    <Separator />
+                    <div className="flex justify-between font-bold">
+                        <span className="uppercase">GRAND TOTAL:</span>
+                        <span>₹{totalAmount.toLocaleString()}</span>
+                    </div>
+                    </div>
+                </CardFooter>
+                )}
+            </Card>
+        </div>
+        
         {hasItems && (
-          <CardFooter className="flex flex-col items-end gap-4 bg-muted/50 p-6">
-            <div className="w-full max-w-sm space-y-2 text-lg">
-              <div className="flex justify-between items-center text-muted-foreground">
-                <span className="text-sm uppercase flex items-center gap-2"><Package className="w-4 h-4" /> TOTAL PACKS:</span>
-                <span className="font-semibold text-foreground">{totalPacks}</span>
-              </div>
-              <div className="flex justify-between items-center text-muted-foreground">
-                <span className="text-sm uppercase flex items-center gap-2"><Package2 className="w-4 h-4" /> TOTAL PIECES:</span>
-                <span className="font-semibold text-foreground">{totalPieces}</span>
-              </div>
-              <Separator />
-              <div className="flex justify-between font-bold">
-                <span className="uppercase">GRAND TOTAL:</span>
-                <span>₹{totalAmount.toLocaleString()}</span>
-              </div>
+            <div className="md:col-span-1">
+                <Card>
+                    <CardHeader>
+                        <CardTitle className="uppercase flex items-center gap-2"><CreditCard className="w-6 h-6"/> PAYMENT</CardTitle>
+                        <CardDescription className="uppercase">CHOOSE YOUR PAYMENT METHOD.</CardDescription>
+                    </CardHeader>
+                    <CardContent className="space-y-6">
+                       <RadioGroup value={paymentMethod} onValueChange={(value) => setPaymentMethod(value as any)}>
+                            <div className="flex items-center space-x-2">
+                                <RadioGroupItem value="UPI" id="upi"/>
+                                <Label htmlFor="upi" className="uppercase font-medium">UPI / QR CODE</Label>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                                <RadioGroupItem value="Bank Transfer" id="bank"/>
+                                <Label htmlFor="bank" className="uppercase font-medium">BANK TRANSFER</Label>
+                            </div>
+                       </RadioGroup>
+                       {paymentMethod && (
+                         <div className="space-y-2">
+                            <Label htmlFor="payment-details" className="uppercase">{paymentMethod === 'UPI' ? 'UPI Transaction ID' : 'Bank Reference No.'}</Label>
+                            <Input 
+                                id="payment-details" 
+                                placeholder="ENTER TRANSACTION ID"
+                                value={paymentDetails}
+                                onChange={e => setPaymentDetails(e.target.value)}
+                            />
+                         </div>
+                       )}
+                    </CardContent>
+                    <CardFooter className="flex-col gap-4">
+                        <p className="text-xs text-muted-foreground text-center uppercase">
+                            THIS IS A SIMULATED PAYMENT. NO REAL TRANSACTION WILL OCCUR.
+                        </p>
+                        <Button size="lg" className="uppercase w-full" onClick={handleConfirmOrder}>
+                            <CheckCircle className="mr-2 h-5 w-5" />
+                            CONFIRM ORDER & PAY
+                        </Button>
+                    </CardFooter>
+                </Card>
             </div>
-            <Separator className="my-2" />
-            <Button size="lg" className="uppercase w-full max-w-sm" onClick={handleConfirmOrder}>
-              <CheckCircle className="mr-2 h-5 w-5" />
-              CONFIRM ORDER & PAY
-            </Button>
-          </CardFooter>
         )}
-      </Card>
+      </div>
     </div>
   );
 }

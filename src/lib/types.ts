@@ -58,4 +58,6 @@ export type Order = {
     totalPieces: number;
     orderDate: string;
     status: 'Pending' | 'Shipped' | 'Delivered' | 'Cancelled';
+    paymentMethod: 'UPI' | 'Bank Transfer';
+    paymentDetails: string;
 }
