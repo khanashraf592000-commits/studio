@@ -1,3 +1,4 @@
+
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -26,11 +27,11 @@ import { mockCustomers } from '@/lib/mock-data';
 import { User } from 'lucide-react';
 
 const profileSchema = z.object({
-  name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
-  email: z.string().email({ message: 'Please enter a valid email.' }),
-  phone: z.string().min(10, { message: 'Phone number must be at least 10 digits.' }),
-  address: z.string().min(5, { message: 'Address must be at least 5 characters.' }),
-  pin: z.string().optional(),
+  name: z.string().min(2, { message: 'NAME MUST BE AT LEAST 2 CHARACTERS.' }),
+  email: z.string().email({ message: 'PLEASE ENTER A VALID EMAIL.' }).optional().or(z.literal('')),
+  phone: z.string().length(10, { message: 'PHONE NUMBER MUST BE EXACTLY 10 DIGITS.' }),
+  address: z.string().min(5, { message: 'ADDRESS MUST BE AT LEAST 5 CHARACTERS.' }),
+  pin: z.string().length(6, { message: 'NEW PIN MUST BE EXACTLY 6 DIGITS.' }).optional().or(z.literal('')),
 });
 
 export default function ProfilePage() {
@@ -44,14 +45,15 @@ export default function ProfilePage() {
       email: user.email,
       phone: user.phone,
       address: user.address,
+      pin: '',
     },
   });
 
   function onSubmit(values: z.infer<typeof profileSchema>) {
     console.log(values);
     toast({
-      title: 'Profile Updated',
-      description: 'Your details have been successfully saved.',
+      title: 'PROFILE UPDATED',
+      description: 'YOUR DETAILS HAVE BEEN SUCCESSFULLY SAVED.',
     });
   }
 
@@ -64,8 +66,8 @@ export default function ProfilePage() {
               <User className="w-8 h-8"/>
             </div>
             <div>
-              <CardTitle className="text-2xl font-headline uppercase">My Profile</CardTitle>
-              <CardDescription className="uppercase">View and edit your personal information.</CardDescription>
+              <CardTitle className="text-2xl font-headline uppercase">MY PROFILE</CardTitle>
+              <CardDescription className="uppercase">VIEW AND EDIT YOUR PERSONAL INFORMATION.</CardDescription>
             </div>
           </div>
         </CardHeader>
@@ -77,7 +79,7 @@ export default function ProfilePage() {
                 name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="uppercase">Full Name</FormLabel>
+                    <FormLabel className="uppercase">FULL NAME</FormLabel>
                     <FormControl>
                       <Input {...field} />
                     </FormControl>
@@ -90,7 +92,7 @@ export default function ProfilePage() {
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="uppercase">Email</FormLabel>
+                    <FormLabel className="uppercase">EMAIL (OPTIONAL)</FormLabel>
                     <FormControl>
                       <Input type="email" {...field} />
                     </FormControl>
@@ -103,7 +105,7 @@ export default function ProfilePage() {
                 name="phone"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="uppercase">Phone Number</FormLabel>
+                    <FormLabel className="uppercase">PHONE NUMBER</FormLabel>
                     <FormControl>
                       <Input type="tel" {...field} />
                     </FormControl>
@@ -116,7 +118,7 @@ export default function ProfilePage() {
                 name="address"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="uppercase">Address</FormLabel>
+                    <FormLabel className="uppercase">ADDRESS</FormLabel>
                     <FormControl>
                       <Input {...field} />
                     </FormControl>
@@ -129,7 +131,7 @@ export default function ProfilePage() {
                   name="pin"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="uppercase">New 6-Digit PIN (Optional)</FormLabel>
+                      <FormLabel className="uppercase">CHANGE 6-DIGIT PIN (LEAVE BLANK TO KEEP CURRENT PIN)</FormLabel>
                       <FormControl>
                         <Input type="password" placeholder="••••••" maxLength={6} {...field} />
                       </FormControl>
@@ -138,7 +140,7 @@ export default function ProfilePage() {
                   )}
                 />
               <div className="flex justify-end">
-                <Button type="submit" className="uppercase">Save Changes</Button>
+                <Button type="submit" className="uppercase">SAVE CHANGES</Button>
               </div>
             </form>
           </Form>
