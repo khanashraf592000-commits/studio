@@ -75,7 +75,7 @@ export function CustomerActions({ customer }: { customer: Customer }) {
             <Label htmlFor="pin" className="text-right">
               PIN
             </Label>
-            <Input id="pin" defaultValue={customer.pin} className="col-span-3" type="password" />
+            <Input id="pin" defaultValue={customer.pin} className="col-span-3" type="text" />
           </div>
         </div>
         <div className="flex justify-end">
