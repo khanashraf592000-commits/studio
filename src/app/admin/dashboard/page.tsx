@@ -4,36 +4,37 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { Users, Package, DollarSign, Activity } from 'lucide-react';
-
-const stats = [
-  {
-    title: 'Total Customers',
-    value: '1,254',
-    icon: Users,
-    change: '+20.1% from last month',
-  },
-  {
-    title: 'Total Products',
-    value: '342',
-    icon: Package,
-    change: '+180 since last week',
-  },
-  {
-    title: 'Monthly Sales',
-    value: '₹12,45,000',
-    icon: DollarSign,
-    change: '+12% from last month',
-  },
-  {
-    title: 'Active Sessions',
-    value: '78',
-    icon: Activity,
-    change: 'Currently online',
-  },
-];
+import { Users, Package, DollarSign, Activity, Shield } from 'lucide-react';
+import { mockCustomers, mockProducts, mockStaff } from '@/lib/mock-data';
 
 export default function AdminDashboardPage() {
+  const stats = [
+    {
+      title: 'Total Customers',
+      value: mockCustomers.length.toLocaleString(),
+      icon: Users,
+      change: '+20.1% from last month',
+    },
+    {
+      title: 'Total Products',
+      value: mockProducts.length.toLocaleString(),
+      icon: Package,
+      change: '+180 since last week',
+    },
+     {
+      title: 'Total Staff',
+      value: mockStaff.length.toLocaleString(),
+      icon: Shield,
+      change: `Total staff members`,
+    },
+    {
+      title: 'Active Sessions',
+      value: '78',
+      icon: Activity,
+      change: 'Currently online',
+    },
+  ];
+
   return (
     <div>
       <h2 className="text-3xl font-bold tracking-tight mb-6">Overview</h2>
