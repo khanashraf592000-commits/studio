@@ -129,9 +129,9 @@ export default function ProfilePage() {
                   name="pin"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>New 4-Digit PIN (Optional)</FormLabel>
+                      <FormLabel>New 6-Digit PIN (Optional)</FormLabel>
                       <FormControl>
-                        <Input type="password" placeholder="••••" maxLength={4} {...field} />
+                        <Input type="password" placeholder="••••••" maxLength={6} {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>

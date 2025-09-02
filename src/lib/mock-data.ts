@@ -1,11 +1,11 @@
 import type { Customer, Product, Staff } from './types';
 
 export const mockCustomers: Customer[] = [
-  { id: '1', name: 'Aarav Sharma', email: 'aarav.sharma@example.com', phone: '9876543210', address: '123, Silk Board, Bangalore', status: 'active', pin: '1234' },
-  { id: '2', name: 'Diya Patel', email: 'diya.patel@example.com', phone: '8765432109', address: '456, Textile Market, Surat', status: 'active', pin: '5678' },
-  { id: '3', name: 'Rohan Mehta', email: 'rohan.mehta@example.com', phone: '7654321098', address: '789, Apparel Park, Gurgaon', status: 'blocked', pin: '9012' },
-  { id: '4', name: 'Priya Singh', email: 'priya.singh@example.com', phone: '6543210987', address: '101, Fashion Street, Mumbai', status: 'active', pin: '3456' },
-  { id: '5', name: 'Vikram Reddy', email: 'vikram.reddy@example.com', phone: '5432109876', address: '212, Garment Zone, Chennai', status: 'active', pin: '7890' },
+  { id: '1', name: 'Aarav Sharma', email: 'aarav.sharma@example.com', phone: '9876543210', address: '123, Silk Board, Bangalore', status: 'active', pin: '123456' },
+  { id: '2', name: 'Diya Patel', email: 'diya.patel@example.com', phone: '8765432109', address: '456, Textile Market, Surat', status: 'active', pin: '567890' },
+  { id: '3', name: 'Rohan Mehta', email: 'rohan.mehta@example.com', phone: '7654321098', address: '789, Apparel Park, Gurgaon', status: 'blocked', pin: '901234' },
+  { id: '4', name: 'Priya Singh', email: 'priya.singh@example.com', phone: '6543210987', address: '101, Fashion Street, Mumbai', status: 'active', pin: '345678' },
+  { id: '5', name: 'Vikram Reddy', email: 'vikram.reddy@example.com', phone: '5432109876', address: '212, Garment Zone, Chennai', status: 'active', pin: '789012' },
 ];
 
 export const mockProducts: Product[] = [
@@ -105,7 +105,7 @@ export const mockStaff: Staff[] = [
         name: 'Karan Kapoor',
         email: 'karan.k@kingtraders.com',
         phone: '9988776655',
-        pin: '4321',
+        pin: '432100',
         role: 'admin',
         permissions: ['dashboard', 'customers', 'products', 'stock', 'staff', 'contact', 'settings'],
         address: '12 Admin Avenue, HQ City',
@@ -116,7 +116,7 @@ export const mockStaff: Staff[] = [
         name: 'Sunita Sharma',
         email: 'sunita.s@kingtraders.com',
         phone: '9887766554',
-        pin: '8765',
+        pin: '876543',
         role: 'staff',
         permissions: ['dashboard', 'products', 'stock'],
         address: '45 Staff Quarters, Worktown',

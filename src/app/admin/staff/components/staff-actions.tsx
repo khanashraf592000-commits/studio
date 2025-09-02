@@ -149,8 +149,8 @@ export function StaffActions({
                     <Input id="edit-phone" type="tel" value={phone} onChange={e => setPhone(e.target.value)} />
                 </div>
                     <div className="space-y-2">
-                    <Label htmlFor="edit-pin">4-Digit PIN</Label>
-                    <Input id="edit-pin" type="text" value={pin} onChange={e => setPin(e.target.value)} maxLength={4} />
+                    <Label htmlFor="edit-pin">6-Digit PIN</Label>
+                    <Input id="edit-pin" type="text" value={pin} onChange={e => setPin(e.target.value)} maxLength={6} />
                 </div>
                  <div className="space-y-2 md:col-span-2">
                     <Label htmlFor="edit-address">Address</Label>

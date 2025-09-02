@@ -92,13 +92,13 @@ export function CustomerActions({ customer, onStatusChange, onUpdateCustomer }: 
             <Label htmlFor="email" className="text-right">
               Email
             </Label>
-            <Input id="email" value={email} onChange={(e) => setEmail(e.target.value)} className="col--span-3" />
+            <Input id="email" value={email} onChange={(e) => setEmail(e.target.value)} className="col-span-3" />
           </div>
           <div className="grid grid-cols-4 items-center gap-4">
             <Label htmlFor="pin" className="text-right">
               PIN
             </Label>
-            <Input id="pin" value={pin} onChange={(e) => setPin(e.target.value)} className="col-span-3" type="text" maxLength={4} />
+            <Input id="pin" value={pin} onChange={(e) => setPin(e.target.value)} className="col-span-3" type="text" maxLength={6} />
           </div>
         </div>
         <div className="flex justify-end">

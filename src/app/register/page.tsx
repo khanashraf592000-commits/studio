@@ -30,7 +30,7 @@ const registerSchema = z.object({
   email: z.string().email({ message: 'Please enter a valid email.' }),
   phone: z.string().min(10, { message: 'Phone number must be at least 10 digits.' }),
   address: z.string().min(5, { message: 'Address must be at least 5 characters.' }),
-  pin: z.string().length(4, { message: 'PIN must be 4 digits.' }),
+  pin: z.string().length(6, { message: 'PIN must be 6 digits.' }),
 });
 
 export default function RegisterPage() {
@@ -126,9 +126,9 @@ export default function RegisterPage() {
                   name="pin"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>4-Digit PIN</FormLabel>
+                      <FormLabel>6-Digit PIN</FormLabel>
                       <FormControl>
-                        <Input type="password" placeholder="••••" maxLength={4} {...field} />
+                        <Input type="password" placeholder="••••••" maxLength={6} {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>

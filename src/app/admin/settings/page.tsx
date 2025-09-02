@@ -91,7 +91,7 @@ export default function SettingsPage() {
                     </div>
                      <div className="space-y-2">
                         <Label htmlFor="admin-pin">Current Admin PIN</Label>
-                        <Input id="admin-pin" type="password" defaultValue="1234" />
+                        <Input id="admin-pin" type="password" defaultValue="123456" maxLength={6} />
                     </div>
                     <div className="space-y-2 md:col-span-2">
                         <Label htmlFor="admin-address">Admin Address</Label>
@@ -117,7 +117,7 @@ export default function SettingsPage() {
               <Label htmlFor="new-admin-pin">New Admin PIN</Label>
               <div className="flex items-center gap-2">
                 <KeyRound className="w-5 h-5 text-muted-foreground" />
-                <Input id="new-admin-pin" type="password" placeholder="Enter new 4-digit PIN" maxLength={4} />
+                <Input id="new-admin-pin" type="password" placeholder="Enter new 6-digit PIN" maxLength={6} />
               </div>
             </div>
             <Button variant="destructive" onClick={() => handleReset('Admin')}>Reset Admin PIN</Button>

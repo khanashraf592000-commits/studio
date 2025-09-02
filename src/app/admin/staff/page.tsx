@@ -234,8 +234,8 @@ export default function StaffManagementPage() {
                         <Input id="phone" type="tel" value={phone} onChange={e => setPhone(e.target.value)} placeholder="e.g. 9876543210" />
                     </div>
                     <div className="space-y-2">
-                        <Label htmlFor="pin">4-Digit PIN</Label>
-                        <Input id="pin" type="password" value={pin} onChange={e => setPin(e.target.value)} placeholder="e.g. 1234" maxLength={4} />
+                        <Label htmlFor="pin">6-Digit PIN</Label>
+                        <Input id="pin" type="password" value={pin} onChange={e => setPin(e.target.value)} placeholder="e.g. 123456" maxLength={6} />
                     </div>
                      <div className="space-y-2 md:col-span-2">
                         <Label htmlFor="address">Address</Label>

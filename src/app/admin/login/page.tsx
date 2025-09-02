@@ -31,6 +31,7 @@ export default function AdminLoginPage() {
                 id="admin-pin-input"
                 type="password"
                 placeholder="Enter PIN"
+                maxLength={6}
                 className="bg-gray-800 border-gray-700 text-white"
               />
             </div>

@@ -30,8 +30,8 @@ export default function LoginPage() {
               <Input
                 id="pin"
                 type="password"
-                placeholder="••••"
-                maxLength={4}
+                placeholder="••••••"
+                maxLength={6}
                 autoFocus
               />
             </div>
