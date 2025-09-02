@@ -115,7 +115,7 @@ export function StaffActions({
         <DropdownMenuTrigger asChild>
           <Button aria-haspopup="true" size="icon" variant="ghost">
             <MoreHorizontal className="h-4 w-4" />
-            <span className="sr-only">Toggle menu</span>
+            <span className="sr-only uppercase">Toggle menu</span>
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
@@ -161,8 +161,8 @@ export function StaffActions({
                     <Select value={role} onValueChange={(v) => setRole(v as 'admin' | 'staff')}>
                         <SelectTrigger id="edit-role"><SelectValue placeholder="Select role" /></SelectTrigger>
                         <SelectContent>
-                            <SelectItem value="staff">Staff</SelectItem>
-                            <SelectItem value="admin">Admin</SelectItem>
+                            <SelectItem value="staff" className="uppercase">Staff</SelectItem>
+                            <SelectItem value="admin" className="uppercase">Admin</SelectItem>
                         </SelectContent>
                     </Select>
                 </div>

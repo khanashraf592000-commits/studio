@@ -9,7 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Separator } from '@/components/ui/separator';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Plus, Minus, ShoppingCart } from 'lucide-react';
+import { Plus, Minus, ShoppingCart, Package2 } from 'lucide-react';
 import { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
 
@@ -76,28 +76,35 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
 
            <Card className="bg-muted/40">
              <CardHeader>
-                <CardTitle className="uppercase">ADD TO ORDER</CardTitle>
-                <CardDescription className="uppercase">SPECIFY THE QUANTITY YOU WISH TO ORDER.</CardDescription>
+                <CardTitle className="uppercase">Add to Order</CardTitle>
+                <CardDescription className="uppercase">Specify the quantity you wish to order.</CardDescription>
              </CardHeader>
-             <CardContent className="flex items-center gap-4">
-                <div className="flex items-center gap-2">
-                    <Button variant="outline" size="icon" onClick={() => handleQuantityChange(-1)}>
-                        <Minus className="h-4 w-4"/>
-                    </Button>
-                    <Input 
-                        type="number" 
-                        className="w-20 text-center" 
-                        value={quantity}
-                        onChange={(e) => setQuantity(Math.max(1, parseInt(e.target.value) || 1))}
-                    />
-                     <Button variant="outline" size="icon" onClick={() => handleQuantityChange(1)}>
-                        <Plus className="h-4 w-4"/>
+             <CardContent className="flex flex-col gap-4">
+                <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-2">
+                        <Button variant="outline" size="icon" onClick={() => handleQuantityChange(-1)}>
+                            <Minus className="h-4 w-4"/>
+                        </Button>
+                        <Input 
+                            type="number" 
+                            className="w-20 text-center" 
+                            value={quantity}
+                            onChange={(e) => setQuantity(Math.max(1, parseInt(e.target.value) || 1))}
+                        />
+                         <Button variant="outline" size="icon" onClick={() => handleQuantityChange(1)}>
+                            <Plus className="h-4 w-4"/>
+                        </Button>
+                    </div>
+                    <Button className="flex-1 uppercase" onClick={handleAddToCart}>
+                        <ShoppingCart className="mr-2 h-4 w-4"/>
+                        ADD TO ORDER
                     </Button>
                 </div>
-                <Button className="flex-1 uppercase" onClick={handleAddToCart}>
-                    <ShoppingCart className="mr-2 h-4 w-4"/>
-                    ADD TO ORDER
-                </Button>
+                 <div className="flex items-center justify-center text-sm text-muted-foreground gap-2 p-2 rounded-md bg-background/50">
+                    <Package2 className="h-5 w-5 text-primary" />
+                    <span>Total Pieces:</span>
+                    <span className="font-bold text-foreground">{quantity * product.piecesPerPack}</span>
+                </div>
              </CardContent>
            </Card>
 

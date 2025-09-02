@@ -246,8 +246,8 @@ export default function StaffManagementPage() {
                         <Select value={role} onValueChange={(v) => setRole(v as 'admin' | 'staff')}>
                             <SelectTrigger id="role"><SelectValue placeholder="Select role" /></SelectTrigger>
                             <SelectContent>
-                                <SelectItem value="staff">Staff</SelectItem>
-                                <SelectItem value="admin">Admin</SelectItem>
+                                <SelectItem value="staff" className="uppercase">Staff</SelectItem>
+                                <SelectItem value="admin" className="uppercase">Admin</SelectItem>
                             </SelectContent>
                         </Select>
                     </div>

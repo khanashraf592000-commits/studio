@@ -30,24 +30,24 @@ export default function ProductBrowsingPage() {
         <span className="font-medium text-sm uppercase">Sort by:</span>
         <div className="w-48">
           <Select>
-            <SelectTrigger>
+            <SelectTrigger className="uppercase">
               <SelectValue placeholder="Fabric Type" />
             </SelectTrigger>
             <SelectContent>
               {fabrics.map(fabric => (
-                <SelectItem key={fabric} value={fabric}>{fabric}</SelectItem>
+                <SelectItem key={fabric} value={fabric} className="uppercase">{fabric}</SelectItem>
               ))}
             </SelectContent>
           </Select>
         </div>
         <div className="w-32">
           <Select>
-            <SelectTrigger>
+            <SelectTrigger className="uppercase">
               <SelectValue placeholder="Size" />
             </SelectTrigger>
             <SelectContent>
               {sizes.map(size => (
-                <SelectItem key={size} value={size}>{size}</SelectItem>
+                <SelectItem key={size} value={size} className="uppercase">{size}</SelectItem>
               ))}
             </SelectContent>
           </Select>

@@ -182,7 +182,7 @@ export default function StockManagementPage() {
                     <Select value={selectedFabric} onValueChange={setSelectedFabric}>
                         <SelectTrigger id="fabric"><SelectValue placeholder="Select fabric" /></SelectTrigger>
                         <SelectContent>
-                            {fabrics.map(f => <SelectItem key={f} value={f}>{f}</SelectItem>)}
+                            {fabrics.map(f => <SelectItem key={f} value={f} className="uppercase">{f}</SelectItem>)}
                         </SelectContent>
                     </Select>
                 </div>
@@ -191,7 +191,7 @@ export default function StockManagementPage() {
                     <Select value={selectedSize} onValueChange={setSelectedSize}>
                         <SelectTrigger id="size"><SelectValue placeholder="Select size" /></SelectTrigger>
                         <SelectContent>
-                             {sizes.map(s => <SelectItem key={s} value={s}>{s}</SelectItem>)}
+                             {sizes.map(s => <SelectItem key={s} value={s} className="uppercase">{s}</SelectItem>)}
                         </SelectContent>
                     </Select>
                 </div>
@@ -200,7 +200,7 @@ export default function StockManagementPage() {
                     <Select value={selectedType} onValueChange={setSelectedType}>
                         <SelectTrigger id="type"><SelectValue placeholder="Select type" /></SelectTrigger>
                         <SelectContent>
-                             {types.map(t => <SelectItem key={t} value={t}>{t}</SelectItem>)}
+                             {types.map(t => <SelectItem key={t} value={t} className="uppercase">{t}</SelectItem>)}
                         </SelectContent>
                     </Select>
                 </div>
