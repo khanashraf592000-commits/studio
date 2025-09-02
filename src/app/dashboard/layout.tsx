@@ -48,29 +48,29 @@ export default function DashboardLayout({
   return (
     <CartProvider>
       <div className="flex min-h-screen w-full flex-col">
-        <header className="sticky top-0 flex h-16 items-center gap-4 border-b bg-primary text-primary-foreground px-4 md:px-6 z-50">
+        <header className="sticky top-0 flex h-16 items-center gap-4 border-b bg-accent text-accent-foreground px-4 md:px-6 z-50">
           <nav className="hidden flex-col gap-6 text-lg font-medium md:flex md:flex-row md:items-center md:gap-5 md:text-sm lg:gap-6">
             <Link
               href="/dashboard"
               className="flex items-center gap-2 text-lg font-semibold md:text-base"
             >
-              <Logo className="text-primary-foreground" />
+              <Logo className="text-accent-foreground" />
             </Link>
             <Link
               href="/dashboard/products"
-              className="transition-colors hover:text-accent uppercase"
+              className="transition-colors hover:text-primary uppercase"
             >
               PRODUCTS
             </Link>
              <Link
               href="/dashboard/orders"
-              className="transition-colors hover:text-accent uppercase"
+              className="transition-colors hover:text-primary uppercase"
             >
               ORDERS
             </Link>
              <Link
               href="/dashboard/order-history"
-              className="transition-colors hover:text-accent uppercase"
+              className="transition-colors hover:text-primary uppercase"
             >
               ORDER HISTORY
             </Link>
@@ -78,26 +78,26 @@ export default function DashboardLayout({
           <div className="flex w-full items-center gap-4 md:ml-auto md:gap-2 lg:gap-4">
             <div className="md:hidden">
                <Link href="/dashboard">
-                <Logo className="text-primary-foreground" />
+                <Logo className="text-accent-foreground" />
               </Link>
             </div>
             <div className="ml-auto flex-1 sm:flex-initial">
               {/* Future search bar could go here */}
             </div>
-            <Button variant="ghost" size="icon" className="rounded-full relative hover:bg-primary/80 hover:text-accent" asChild>
+            <Button variant="ghost" size="icon" className="rounded-full relative hover:bg-accent/80 hover:text-primary" asChild>
                 <Link href="/dashboard/orders">
                     <ShoppingCart className="h-5 w-5" />
                     <span className="sr-only uppercase">VIEW ORDER</span>
                     <CartBadge />
                 </Link>
             </Button>
-            <Button variant="ghost" size="icon" className="rounded-full hover:bg-primary/80 hover:text-accent">
+            <Button variant="ghost" size="icon" className="rounded-full hover:bg-accent/80 hover:text-primary">
               <Bell className="h-5 w-5" />
               <span className="sr-only uppercase">TOGGLE NOTIFICATIONS</span>
             </Button>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="secondary" size="icon" className="rounded-full bg-accent text-accent-foreground hover:bg-accent/90">
+                <Button variant="secondary" size="icon" className="rounded-full bg-primary text-primary-foreground hover:bg-primary/90">
                   <User className="h-5 w-5" />
                   <span className="sr-only uppercase">TOGGLE USER MENU</span>
                 </Button>
