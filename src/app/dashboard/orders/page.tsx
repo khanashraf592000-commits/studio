@@ -129,7 +129,9 @@ export default function OrdersPage() {
                 </div>
                 <Separator className="my-2" />
                 <p className="text-xs text-muted-foreground uppercase text-right max-w-sm">SHIPPING & TAXES CALCULATED AT CHECKOUT.</p>
-                <Button size="lg" className="uppercase w-full max-w-sm">PROCEED TO PAYMENT</Button>
+                <Button asChild size="lg" className="uppercase w-full max-w-sm">
+                    <Link href="/dashboard/checkout">PROCEED TO PAYMENT</Link>
+                </Button>
             </CardFooter>
         )}
       </Card>

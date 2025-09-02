@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import Link from 'next/link';
@@ -83,10 +84,12 @@ export default function DashboardLayout({
             <div className="ml-auto flex-1 sm:flex-initial">
               {/* Future search bar could go here */}
             </div>
-            <Button variant="ghost" size="icon" className="rounded-full relative">
-                <ShoppingCart className="h-5 w-5" />
-                <span className="sr-only uppercase">VIEW ORDER</span>
-                <CartBadge />
+            <Button variant="ghost" size="icon" className="rounded-full relative" asChild>
+                <Link href="/dashboard/orders">
+                    <ShoppingCart className="h-5 w-5" />
+                    <span className="sr-only uppercase">VIEW ORDER</span>
+                    <CartBadge />
+                </Link>
             </Button>
             <Button variant="ghost" size="icon" className="rounded-full">
               <Bell className="h-5 w-5" />
