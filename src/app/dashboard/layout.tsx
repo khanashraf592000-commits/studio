@@ -6,6 +6,7 @@ import {
   Palette,
   User,
   Phone,
+  Package,
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -33,7 +34,13 @@ export default function DashboardLayout({
           </Link>
           <Link
             href="/dashboard"
-            className="text-foreground transition-colors hover:text-foreground"
+            className="text-muted-foreground transition-colors hover:text-foreground"
+          >
+            Dashboard
+          </Link>
+          <Link
+            href="/dashboard/products"
+            className="text-muted-foreground transition-colors hover:text-foreground"
           >
             Products
           </Link>
@@ -75,6 +82,8 @@ export default function DashboardLayout({
             <DropdownMenuContent align="end">
               <DropdownMenuLabel>My Account</DropdownMenuLabel>
               <DropdownMenuSeparator />
+              <DropdownMenuItem asChild><Link href="/dashboard">Dashboard</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link href="/dashboard/products">Products</Link></DropdownMenuItem>
               <DropdownMenuItem asChild><Link href="/dashboard/profile">Profile</Link></DropdownMenuItem>
               <DropdownMenuItem asChild><Link href="/dashboard/contact">Contact Us</Link></DropdownMenuItem>
               <DropdownMenuSeparator />
@@ -83,7 +92,7 @@ export default function DashboardLayout({
           </DropdownMenu>
         </div>
       </header>
-      <main className="flex-1 p-4 sm:px-6 sm:py-0 md:gap-8">{children}</main>
+      <main className="flex-1 p-4 sm:px-6 sm:py-0 md:gap-8 bg-muted/40">{children}</main>
     </div>
   );
 }
