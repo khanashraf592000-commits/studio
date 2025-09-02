@@ -11,7 +11,7 @@ import {
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { PlusCircle, Shield, User } from 'lucide-react';
+import { PlusCircle, Shield, User, Upload } from 'lucide-react';
 import {
   Select,
   SelectContent,
@@ -42,6 +42,10 @@ import {
   DialogClose
 } from '@/components/ui/dialog';
 import { Switch } from '@/components/ui/switch';
+import { Textarea } from '@/components/ui/textarea';
+import Image from 'next/image';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { cn } from '@/lib/utils';
 
 
 const allPermissions: {id: Permission, label: string}[] = [
@@ -63,6 +67,8 @@ export default function StaffManagementPage() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
+  const [address, setAddress] = useState('');
+  const [photoFile, setPhotoFile] = useState<File | null>(null);
   const [pin, setPin] = useState('');
   const [role, setRole] = useState<'admin' | 'staff'>('staff');
   const [permissions, setPermissions] = useState<Permission[]>(['dashboard']);
@@ -78,12 +84,14 @@ export default function StaffManagementPage() {
     setEmail('');
     setPhone('');
     setPin('');
+    setAddress('');
+    setPhotoFile(null);
     setRole('staff');
     setPermissions(['dashboard']);
   }
 
   const handleAddStaff = () => {
-    if(!name || !email || !phone || !pin) {
+    if(!name || !email || !phone || !pin || !address) {
         toast({
             title: 'Missing Fields',
             description: 'Please fill out all the details for the new staff member.',
@@ -98,6 +106,8 @@ export default function StaffManagementPage() {
         email,
         phone,
         pin,
+        address,
+        photoUrl: photoFile ? URL.createObjectURL(photoFile) : 'https://picsum.photos/100',
         role,
         permissions: role === 'admin' ? allPermissions.map(p => p.id) : permissions
     }
@@ -158,6 +168,7 @@ export default function StaffManagementPage() {
             <Table>
               <TableHeader>
                 <TableRow>
+                  <TableHead className="hidden w-[64px] sm:table-cell">Photo</TableHead>
                   <TableHead>Name</TableHead>
                   <TableHead>Role</TableHead>
                   <TableHead className="hidden md:table-cell">Email</TableHead>
@@ -170,6 +181,12 @@ export default function StaffManagementPage() {
               <TableBody>
                 {staffList.map((staff) => (
                   <TableRow key={staff.id}>
+                    <TableCell className="hidden sm:table-cell">
+                        <Avatar>
+                            <AvatarImage src={staff.photoUrl} alt={staff.name} data-ai-hint="person face"/>
+                            <AvatarFallback>{staff.name.charAt(0)}</AvatarFallback>
+                        </Avatar>
+                    </TableCell>
                     <TableCell className="font-medium">{staff.name}</TableCell>
                      <TableCell>
                         <Badge variant={staff.role === 'admin' ? 'default' : 'secondary'} className="gap-1">
@@ -198,40 +215,67 @@ export default function StaffManagementPage() {
           </CardContent>
         </Card>
         
-        <DialogContent className="sm:max-w-2xl">
+        <DialogContent className="sm:max-w-3xl">
             <DialogHeader>
                 <DialogTitle>Add New Staff Member</DialogTitle>
             </DialogHeader>
-             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 py-4">
-                <div className="space-y-2">
-                    <Label htmlFor="name">Full Name</Label>
-                    <Input id="name" value={name} onChange={e => setName(e.target.value)} placeholder="e.g. John Doe" />
+             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 py-4">
+                <div className="md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                        <Label htmlFor="name">Full Name</Label>
+                        <Input id="name" value={name} onChange={e => setName(e.target.value)} placeholder="e.g. John Doe" />
+                    </div>
+                    <div className="space-y-2">
+                        <Label htmlFor="email">Email</Label>
+                        <Input id="email" type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="e.g. john.d@example.com" />
+                    </div>
+                    <div className="space-y-2">
+                        <Label htmlFor="phone">Phone</Label>
+                        <Input id="phone" type="tel" value={phone} onChange={e => setPhone(e.target.value)} placeholder="e.g. 9876543210" />
+                    </div>
+                    <div className="space-y-2">
+                        <Label htmlFor="pin">4-Digit PIN</Label>
+                        <Input id="pin" type="password" value={pin} onChange={e => setPin(e.target.value)} placeholder="e.g. 1234" maxLength={4} />
+                    </div>
+                     <div className="space-y-2 md:col-span-2">
+                        <Label htmlFor="address">Address</Label>
+                        <Textarea id="address" value={address} onChange={e => setAddress(e.target.value)} placeholder="Enter staff member's address"/>
+                    </div>
+                    <div className="space-y-2">
+                        <Label htmlFor="role">Role</Label>
+                        <Select value={role} onValueChange={(v) => setRole(v as 'admin' | 'staff')}>
+                            <SelectTrigger id="role"><SelectValue placeholder="Select role" /></SelectTrigger>
+                            <SelectContent>
+                                <SelectItem value="staff">Staff</SelectItem>
+                                <SelectItem value="admin">Admin</SelectItem>
+                            </SelectContent>
+                        </Select>
+                    </div>
                 </div>
-                <div className="space-y-2">
-                    <Label htmlFor="email">Email</Label>
-                    <Input id="email" type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="e.g. john.d@example.com" />
+
+                <div className="flex flex-col items-center gap-4">
+                    <Label>Profile Photo</Label>
+                    <Avatar className="w-32 h-32 border-4 border-primary/20 shadow-md">
+                        <AvatarImage src={photoFile ? URL.createObjectURL(photoFile) : ''} alt="Staff member photo" data-ai-hint="person face" />
+                        <AvatarFallback><User className="w-16 h-16 text-muted-foreground"/></AvatarFallback>
+                    </Avatar>
+                     <Label htmlFor="staff-photo-upload" className={cn(
+                        "flex items-center gap-2 cursor-pointer",
+                        "h-9 px-3 py-2",
+                        "border border-input bg-background",
+                        "hover:bg-accent hover:text-accent-foreground",
+                        "rounded-md text-sm font-medium",
+                        "w-full justify-center max-w-48"
+                    )}>
+                        <Upload className="h-4 w-4" />
+                        <span>Choose Photo</span>
+                    </Label>
+                    <Input id="staff-photo-upload" type="file" className="hidden" accept="image/*" onChange={(e) => setPhotoFile(e.target.files?.[0] ?? null)} />
                 </div>
-                 <div className="space-y-2">
-                    <Label htmlFor="phone">Phone</Label>
-                    <Input id="phone" type="tel" value={phone} onChange={e => setPhone(e.target.value)} placeholder="e.g. 9876543210" />
-                </div>
-                 <div className="space-y-2">
-                    <Label htmlFor="pin">4-Digit PIN</Label>
-                    <Input id="pin" type="password" value={pin} onChange={e => setPin(e.target.value)} placeholder="e.g. 1234" maxLength={4} />
-                </div>
-                 <div className="space-y-2">
-                    <Label htmlFor="role">Role</Label>
-                    <Select value={role} onValueChange={(v) => setRole(v as 'admin' | 'staff')}>
-                        <SelectTrigger id="role"><SelectValue placeholder="Select role" /></SelectTrigger>
-                        <SelectContent>
-                            <SelectItem value="staff">Staff</SelectItem>
-                            <SelectItem value="admin">Admin</SelectItem>
-                        </SelectContent>
-                    </Select>
-                </div>
-                <div className="space-y-4 md:col-span-2">
+                
+                <div className="space-y-4 md:col-span-3">
                     <Label>Permissions</Label>
-                     <div className="grid grid-cols-2 md:grid-cols-3 gap-4 rounded-md border p-4">
+                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4 rounded-md border p-4">
                        {allPermissions.map(p => (
                          <div key={p.id} className="flex items-center space-x-2">
                             <Switch 

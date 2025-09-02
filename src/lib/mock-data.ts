@@ -108,6 +108,8 @@ export const mockStaff: Staff[] = [
         pin: '4321',
         role: 'admin',
         permissions: ['dashboard', 'customers', 'products', 'stock', 'staff', 'contact', 'settings'],
+        address: '12 Admin Avenue, HQ City',
+        photoUrl: 'https://picsum.photos/101',
     },
     {
         id: 's2',
@@ -117,5 +119,7 @@ export const mockStaff: Staff[] = [
         pin: '8765',
         role: 'staff',
         permissions: ['dashboard', 'products', 'stock'],
+        address: '45 Staff Quarters, Worktown',
+        photoUrl: 'https://picsum.photos/102',
     }
 ];

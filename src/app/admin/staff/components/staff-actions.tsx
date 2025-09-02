@@ -1,6 +1,6 @@
 'use client';
 
-import { MoreHorizontal } from 'lucide-react';
+import { MoreHorizontal, Upload, User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -37,6 +37,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import type { Staff, Permission } from '@/lib/types';
 import { useState, useEffect } from 'react';
 import { useToast } from '@/hooks/use-toast';
+import { Textarea } from '@/components/ui/textarea';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { cn } from '@/lib/utils';
 
 export function StaffActions({ 
     staff, 
@@ -55,18 +58,24 @@ export function StaffActions({
   const [name, setName] = useState(staff.name);
   const [email, setEmail] = useState(staff.email);
   const [phone, setPhone] = useState(staff.phone);
+  const [address, setAddress] = useState(staff.address);
   const [pin, setPin] = useState(staff.pin);
   const [role, setRole] = useState(staff.role);
   const [permissions, setPermissions] = useState(staff.permissions);
+  const [photoUrl, setPhotoUrl] = useState(staff.photoUrl);
+  const [photoFile, setPhotoFile] = useState<File | null>(null);
 
   useEffect(() => {
     if (isEditDialogOpen) {
         setName(staff.name);
         setEmail(staff.email);
         setPhone(staff.phone);
+        setAddress(staff.address);
         setPin(staff.pin);
         setRole(staff.role);
         setPermissions(staff.permissions);
+        setPhotoUrl(staff.photoUrl);
+        setPhotoFile(null);
     }
   }, [isEditDialogOpen, staff]);
 
@@ -76,14 +85,24 @@ export function StaffActions({
     )
   }
   
+  const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files[0]) {
+        const file = e.target.files[0];
+        setPhotoFile(file);
+        setPhotoUrl(URL.createObjectURL(file));
+    }
+  };
+
   const handleSaveChanges = () => {
     onUpdate({
         ...staff,
         name,
         email,
         phone,
+        address,
         pin,
         role,
+        photoUrl,
         permissions: role === 'admin' ? allPermissions.map(p => p.id) : permissions
     });
     setIsEditDialogOpen(false);
@@ -111,40 +130,67 @@ export function StaffActions({
         </DropdownMenuContent>
       </DropdownMenu>
 
-      <DialogContent className="sm:max-w-2xl">
+      <DialogContent className="sm:max-w-3xl">
         <DialogHeader>
           <DialogTitle>Edit Staff Member</DialogTitle>
         </DialogHeader>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 py-4">
-            <div className="space-y-2">
-                <Label htmlFor="edit-name">Full Name</Label>
-                <Input id="edit-name" value={name} onChange={e => setName(e.target.value)} />
-            </div>
-            <div className="space-y-2">
-                <Label htmlFor="edit-email">Email</Label>
-                <Input id="edit-email" type="email" value={email} onChange={e => setEmail(e.target.value)} />
-            </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 py-4">
+             <div className="md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                <Label htmlFor="edit-phone">Phone</Label>
-                <Input id="edit-phone" type="tel" value={phone} onChange={e => setPhone(e.target.value)} />
-            </div>
+                    <Label htmlFor="edit-name">Full Name</Label>
+                    <Input id="edit-name" value={name} onChange={e => setName(e.target.value)} />
+                </div>
                 <div className="space-y-2">
-                <Label htmlFor="edit-pin">4-Digit PIN</Label>
-                <Input id="edit-pin" type="text" value={pin} onChange={e => setPin(e.target.value)} maxLength={4} />
-            </div>
+                    <Label htmlFor="edit-email">Email</Label>
+                    <Input id="edit-email" type="email" value={email} onChange={e => setEmail(e.target.value)} />
+                </div>
+                    <div className="space-y-2">
+                    <Label htmlFor="edit-phone">Phone</Label>
+                    <Input id="edit-phone" type="tel" value={phone} onChange={e => setPhone(e.target.value)} />
+                </div>
+                    <div className="space-y-2">
+                    <Label htmlFor="edit-pin">4-Digit PIN</Label>
+                    <Input id="edit-pin" type="text" value={pin} onChange={e => setPin(e.target.value)} maxLength={4} />
+                </div>
+                 <div className="space-y-2 md:col-span-2">
+                    <Label htmlFor="edit-address">Address</Label>
+                    <Textarea id="edit-address" value={address} onChange={e => setAddress(e.target.value)} placeholder="Enter staff member's address"/>
+                </div>
                 <div className="space-y-2">
-                <Label htmlFor="edit-role">Role</Label>
-                <Select value={role} onValueChange={(v) => setRole(v as 'admin' | 'staff')}>
-                    <SelectTrigger id="edit-role"><SelectValue placeholder="Select role" /></SelectTrigger>
-                    <SelectContent>
-                        <SelectItem value="staff">Staff</SelectItem>
-                        <SelectItem value="admin">Admin</SelectItem>
-                    </SelectContent>
-                </Select>
+                    <Label htmlFor="edit-role">Role</Label>
+                    <Select value={role} onValueChange={(v) => setRole(v as 'admin' | 'staff')}>
+                        <SelectTrigger id="edit-role"><SelectValue placeholder="Select role" /></SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="staff">Staff</SelectItem>
+                            <SelectItem value="admin">Admin</SelectItem>
+                        </SelectContent>
+                    </Select>
+                </div>
             </div>
-            <div className="space-y-4 md:col-span-2">
+
+            <div className="flex flex-col items-center gap-4">
+                <Label>Profile Photo</Label>
+                <Avatar className="w-32 h-32 border-4 border-primary/20 shadow-md">
+                    <AvatarImage src={photoUrl} alt={name} data-ai-hint="person face" />
+                    <AvatarFallback><User className="w-16 h-16 text-muted-foreground"/></AvatarFallback>
+                </Avatar>
+                    <Label htmlFor={`edit-staff-photo-upload-${staff.id}`} className={cn(
+                    "flex items-center gap-2 cursor-pointer",
+                    "h-9 px-3 py-2",
+                    "border border-input bg-background",
+                    "hover:bg-accent hover:text-accent-foreground",
+                    "rounded-md text-sm font-medium",
+                    "w-full justify-center max-w-48"
+                )}>
+                    <Upload className="h-4 w-4" />
+                    <span>Change Photo</span>
+                </Label>
+                <Input id={`edit-staff-photo-upload-${staff.id}`} type="file" className="hidden" accept="image/*" onChange={handlePhotoChange} />
+            </div>
+
+            <div className="space-y-4 md:col-span-3">
                 <Label>Permissions</Label>
-                    <div className="grid grid-cols-2 md:grid-cols-3 gap-4 rounded-md border p-4">
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 rounded-md border p-4">
                     {allPermissions.map(p => (
                         <div key={`edit-${p.id}`} className="flex items-center space-x-2">
                         <Switch 

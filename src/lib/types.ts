@@ -30,4 +30,6 @@ export type Staff = {
     pin: string;
     role: 'admin' | 'staff';
     permissions: Permission[];
+    address: string;
+    photoUrl: string;
 }
