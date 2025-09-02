@@ -10,6 +10,7 @@ import {
   Shield,
   BarChart,
   ShoppingCart,
+  CreditCard,
 } from 'lucide-react';
 import {
   SidebarProvider,
@@ -81,6 +82,14 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 <Link href="/admin/staff">
                   <Shield />
                   <span className="uppercase">Staff</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+             <SidebarMenuItem>
+              <SidebarMenuButton asChild tooltip="Payments">
+                <Link href="/admin/payments">
+                  <CreditCard />
+                  <span className="uppercase">Payments</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>

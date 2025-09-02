@@ -24,7 +24,7 @@ export type Customer = {
   shopAddress?: string;
 };
 
-export type Permission = 'dashboard' | 'customers' | 'products' | 'stock' | 'staff' | 'contact' | 'settings' | 'orders';
+export type Permission = 'dashboard' | 'customers' | 'products' | 'stock' | 'staff' | 'contact' | 'settings' | 'orders' | 'payments' | 'reports';
 
 export type Staff = {
     id: string;

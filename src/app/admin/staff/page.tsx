@@ -55,6 +55,8 @@ const allPermissions: {id: Permission, label: string}[] = [
     { id: 'products', label: 'Products' },
     { id: 'stock', label: 'Stock' },
     { id: 'staff', label: 'Staff' },
+    { id: 'payments', label: 'Payments' },
+    { id: 'reports', label: 'Reports' },
     { id: 'contact', label: 'Contact Us' },
     { id: 'settings', label: 'Settings' },
 ]
