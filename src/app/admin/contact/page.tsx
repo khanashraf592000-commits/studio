@@ -14,18 +14,17 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { Mail, Phone, MapPin } from 'lucide-react';
 import { useState } from 'react';
+import { mockContactDetails } from '@/lib/mock-data';
 
 export default function ContactUsPage() {
   const { toast } = useToast();
-  const [phone1, setPhone1] = useState('9876543210');
-  const [phone2, setPhone2] = useState('8765432109');
-  const [phone3, setPhone3] = useState('');
-  const [email1, setEmail1] = useState('contact@kingtraders.com');
-  const [email2, setEmail2] = useState('support@kingtraders.com');
-  const [address, setAddress] = useState('123, Commerce House, Textile Market, Surat, Gujarat - 395002');
+  const [contactDetails, setContactDetails] = useState(mockContactDetails);
 
 
   const handleSaveChanges = () => {
+    // In a real app, you'd save this to a database.
+    // For now, we just show a confirmation.
+    console.log("Updated contact details:", contactDetails);
     toast({
       title: 'Contact Details Updated',
       description: 'Your contact information has been successfully saved.',
@@ -48,9 +47,21 @@ export default function ContactUsPage() {
                 <span>Phone Numbers</span>
             </Label>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pl-7">
-              <Input value={phone1} onChange={e => setPhone1(e.target.value)} placeholder="Phone Number 1" />
-              <Input value={phone2} onChange={e => setPhone2(e.target.value)} placeholder="Phone Number 2" />
-              <Input value={phone3} onChange={e => setPhone3(e.target.value)} placeholder="Phone Number 3 (Optional)" />
+              <Input 
+                value={contactDetails.phones[0]} 
+                onChange={e => setContactDetails(prev => ({...prev, phones: [e.target.value, prev.phones[1], prev.phones[2]]}))}
+                placeholder="Phone Number 1" 
+              />
+              <Input 
+                value={contactDetails.phones[1]} 
+                onChange={e => setContactDetails(prev => ({...prev, phones: [prev.phones[0], e.target.value, prev.phones[2]]}))} 
+                placeholder="Phone Number 2" 
+              />
+               <Input 
+                value={contactDetails.phones[2]} 
+                onChange={e => setContactDetails(prev => ({...prev, phones: [prev.phones[0], prev.phones[1], e.target.value]}))}
+                placeholder="Phone Number 3 (Optional)" 
+              />
             </div>
           </div>
 
@@ -60,8 +71,18 @@ export default function ContactUsPage() {
                 <span>Email Addresses</span>
             </Label>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pl-7">
-              <Input value={email1} onChange={e => setEmail1(e.target.value)} placeholder="Email ID 1" type="email" />
-              <Input value={email2} onChange={e => setEmail2(e.target.value)} placeholder="Email ID 2" type="email" />
+              <Input 
+                value={contactDetails.emails[0]} 
+                onChange={e => setContactDetails(prev => ({...prev, emails: [e.target.value, prev.emails[1]]}))} 
+                placeholder="Email ID 1" 
+                type="email" 
+              />
+               <Input 
+                value={contactDetails.emails[1]} 
+                onChange={e => setContactDetails(prev => ({...prev, emails: [prev.emails[0], e.target.value]}))}
+                placeholder="Email ID 2" 
+                type="email" 
+              />
             </div>
           </div>
 
@@ -71,7 +92,11 @@ export default function ContactUsPage() {
                 <span>Business Address</span>
             </Label>
             <div className="pl-7">
-                <Textarea value={address} onChange={e => setAddress(e.target.value)} placeholder="Enter your full business address" />
+                <Textarea 
+                    value={contactDetails.address} 
+                    onChange={e => setContactDetails(prev => ({...prev, address: e.target.value}))}
+                    placeholder="Enter your full business address" 
+                />
             </div>
           </div>
           

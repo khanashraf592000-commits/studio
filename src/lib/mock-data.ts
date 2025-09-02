@@ -1,4 +1,4 @@
-import type { Customer, Product, Staff } from './types';
+import type { Customer, Product, Staff, ContactDetails } from './types';
 
 export const mockCustomers: Customer[] = [
   { id: '1', name: 'Aarav Sharma', email: 'aarav.sharma@example.com', phone: '9876543210', address: '123, Silk Board, Bangalore', status: 'active', pin: '123456' },
@@ -123,3 +123,9 @@ export const mockStaff: Staff[] = [
         photoUrl: 'https://picsum.photos/102',
     }
 ];
+
+export const mockContactDetails: ContactDetails = {
+    phones: ['9876543210', '8765432109', ''],
+    emails: ['contact@kingtraders.com', 'support@kingtraders.com'],
+    address: '123, Commerce House, Textile Market, Surat, Gujarat - 395002',
+};

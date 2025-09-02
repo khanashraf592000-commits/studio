@@ -33,3 +33,9 @@ export type Staff = {
     address: string;
     photoUrl: string;
 }
+
+export type ContactDetails = {
+    phones: string[];
+    emails: string[];
+    address: string;
+}

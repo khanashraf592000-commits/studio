@@ -5,6 +5,7 @@ import {
   LogOut,
   Palette,
   User,
+  Phone,
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -42,6 +43,12 @@ export default function DashboardLayout({
           >
             Profile
           </Link>
+          <Link
+            href="/dashboard/contact"
+            className="text-muted-foreground transition-colors hover:text-foreground"
+          >
+            Contact Us
+          </Link>
         </nav>
         <div className="flex w-full items-center gap-4 md:ml-auto md:gap-2 lg:gap-4">
           <div className="md:hidden">
@@ -69,6 +76,7 @@ export default function DashboardLayout({
               <DropdownMenuLabel>My Account</DropdownMenuLabel>
               <DropdownMenuSeparator />
               <DropdownMenuItem asChild><Link href="/dashboard/profile">Profile</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link href="/dashboard/contact">Contact Us</Link></DropdownMenuItem>
               <DropdownMenuSeparator />
                <DropdownMenuItem asChild><Link href="/">Logout</Link></DropdownMenuItem>
             </DropdownMenuContent>
