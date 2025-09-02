@@ -11,15 +11,18 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
-import { KeyRound, Upload } from 'lucide-react';
+import { KeyRound, Upload, Building } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
+import { Logo } from '@/components/logo';
 
 export default function SettingsPage() {
     const { toast } = useToast();
     const [adminImage, setAdminImage] = useState('https://picsum.photos/100');
+    const [logoFile, setLogoFile] = useState<File | null>(null);
+    const [logoPreview, setLogoPreview] = useState<string | null>(null);
 
     const handleReset = (pinType: string) => {
         toast({
@@ -35,8 +38,23 @@ export default function SettingsPage() {
             description: 'Your personal details have been saved.',
         })
     }
+    
+    const handleBrandUpdate = () => {
+        if (!logoFile) {
+            toast({
+                title: 'No Logo Selected',
+                description: 'Please choose a logo file to upload.',
+                variant: 'destructive',
+            })
+            return;
+        }
+        toast({
+            title: 'Brand Settings Updated',
+            description: 'Your new logo has been saved.',
+        })
+    }
 
-    const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const handleAdminImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         if (e.target.files && e.target.files[0]) {
             const file = e.target.files[0];
             setAdminImage(URL.createObjectURL(file));
@@ -44,6 +62,14 @@ export default function SettingsPage() {
                 title: 'Image Selected',
                 description: 'Click "Save Profile" to apply the changes.',
             });
+        }
+    };
+    
+    const handleLogoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        if (e.target.files && e.target.files[0]) {
+            const file = e.target.files[0];
+            setLogoFile(file);
+            setLogoPreview(URL.createObjectURL(file));
         }
     };
 
@@ -74,7 +100,7 @@ export default function SettingsPage() {
                         <Upload className="h-4 w-4" />
                         <span>Change Photo</span>
                     </Label>
-                    <Input id="admin-photo-upload" type="file" className="hidden" accept="image/*" onChange={handleImageChange} />
+                    <Input id="admin-photo-upload" type="file" className="hidden" accept="image/*" onChange={handleAdminImageChange} />
                 </div>
                 <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-2">
@@ -101,6 +127,40 @@ export default function SettingsPage() {
            </div>
            <div className="flex justify-end">
                 <Button onClick={handleProfileUpdate}>Save Profile</Button>
+           </div>
+        </CardContent>
+      </Card>
+       <Card>
+        <CardHeader>
+          <CardTitle>Brand Management</CardTitle>
+          <CardDescription>
+            Manage your business logo.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-8">
+            <div className="flex items-center gap-6">
+                <div className="w-48 flex flex-col items-center gap-4">
+                    <Label>Current Logo</Label>
+                    <div className="p-4 rounded-lg border bg-muted flex items-center justify-center">
+                        {logoPreview ? (
+                            <img src={logoPreview} alt="New Logo Preview" className="max-h-20"/>
+                        ) : (
+                             <Logo className="text-black dark:text-white" />
+                        )}
+                    </div>
+                </div>
+                <div className="flex-1 space-y-2">
+                    <Label htmlFor="logo-upload">Upload New Logo</Label>
+                    <div className="flex items-center gap-2">
+                        <Building className="w-5 h-5 text-muted-foreground" />
+                        <Input id="logo-upload" type="file" accept="image/png, image/jpeg, image/svg+xml" onChange={handleLogoChange} />
+                    </div>
+                    <p className="text-xs text-muted-foreground pl-7">Recommended: SVG file for best quality.</p>
+                </div>
+            </div>
+
+           <div className="flex justify-end">
+                <Button onClick={handleBrandUpdate}>Save Brand Settings</Button>
            </div>
         </CardContent>
       </Card>
