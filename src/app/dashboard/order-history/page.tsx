@@ -75,7 +75,7 @@ export default function OrderHistoryPage() {
                     <div className="flex items-center justify-between w-full pr-4">
                       <div className="font-mono text-sm uppercase">#{order.id}</div>
                       <div className="text-sm text-muted-foreground uppercase">
-                        {new Date(order.orderDate).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}
+                        {new Date(order.invoiceDate).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}
                       </div>
                       <Badge variant={getStatusVariant(order.status)} className="w-28 justify-center uppercase">{order.status}</Badge>
                       <div className="font-bold text-lg">

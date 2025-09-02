@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -53,10 +54,10 @@ export default function AdminPaymentsPage() {
             <TableRow>
               <TableHead className="uppercase">Order ID</TableHead>
               <TableHead className="uppercase">Customer</TableHead>
-              <TableHead className="hidden md:table-cell uppercase">Date</TableHead>
+              <TableHead className="hidden md:table-cell uppercase">Invoice Date</TableHead>
+              <TableHead className="hidden md:table-cell uppercase">Payment Date</TableHead>
               <TableHead className="uppercase">Amount</TableHead>
               <TableHead className="hidden lg:table-cell uppercase">Method</TableHead>
-              <TableHead className="hidden lg:table-cell uppercase">Transaction ID</TableHead>
               <TableHead className="text-right uppercase">Order Status</TableHead>
             </TableRow>
           </TableHeader>
@@ -69,7 +70,10 @@ export default function AdminPaymentsPage() {
                   <div className="text-xs text-muted-foreground uppercase">{order.customer.shopName}</div>
                 </TableCell>
                 <TableCell className="hidden md:table-cell uppercase">
-                  {new Date(order.orderDate).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}
+                  {new Date(order.invoiceDate).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}
+                </TableCell>
+                 <TableCell className="hidden md:table-cell uppercase">
+                  {new Date(order.paymentDate).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}
                 </TableCell>
                 <TableCell className="font-semibold">
                   ₹{order.totalAmount.toLocaleString()}
@@ -79,9 +83,6 @@ export default function AdminPaymentsPage() {
                        {order.paymentMethod === 'UPI' ? <CreditCard className="w-3.5 h-3.5" /> : <Banknote className="w-3.5 h-3.5" />}
                        <span className="uppercase">{order.paymentMethod}</span>
                     </Badge>
-                </TableCell>
-                 <TableCell className="hidden lg:table-cell font-mono text-xs">
-                  {order.paymentDetails}
                 </TableCell>
                 <TableCell className="text-right">
                   <Badge variant={getStatusVariant(order.status)} className="uppercase">

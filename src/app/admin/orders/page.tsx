@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useState } from 'react';
@@ -84,7 +85,7 @@ export default function AdminOrdersPage() {
                      </div>
                   </div>
                   <div className="text-sm text-muted-foreground uppercase">
-                    {new Date(order.orderDate).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}
+                    {new Date(order.invoiceDate).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}
                   </div>
                   <Badge variant={getStatusVariant(order.status)} className="w-28 justify-center uppercase">{order.status}</Badge>
                   <div className="font-bold text-lg">

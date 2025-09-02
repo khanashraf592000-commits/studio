@@ -56,7 +56,8 @@ export type Order = {
     totalAmount: number;
     totalPacks: number;
     totalPieces: number;
-    orderDate: string;
+    invoiceDate: string;
+    paymentDate: string;
     status: 'Pending' | 'Shipped' | 'Delivered' | 'Cancelled';
     paymentMethod: 'UPI' | 'Bank Transfer';
     paymentDetails: string;

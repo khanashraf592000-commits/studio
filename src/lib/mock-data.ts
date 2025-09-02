@@ -1,4 +1,5 @@
 import type { Customer, Product, Staff, ContactDetails, Order } from './types';
+import { addDays, format } from 'date-fns';
 
 export const mockCustomers: Customer[] = [
   { id: '1', name: 'Aarav Sharma', email: 'aarav.sharma@example.com', phone: '9876543210', address: '123, Silk Board, Bangalore', status: 'active', pin: '123456', shopName: 'Sharma Fabrics', shopAddress: '10, Silk Market, Bangalore' },
@@ -149,7 +150,8 @@ export const mockOrders: Order[] = [
         totalAmount: 4097,
         totalPacks: 3,
         totalPieces: 14,
-        orderDate: '2024-07-20',
+        invoiceDate: '2024-07-20',
+        paymentDate: '2024-07-21',
         status: 'Shipped',
         paymentMethod: 'UPI',
         paymentDetails: 'upi-12345678',
@@ -164,7 +166,8 @@ export const mockOrders: Order[] = [
         totalAmount: 17792,
         totalPacks: 8,
         totalPieces: 37,
-        orderDate: '2024-07-19',
+        invoiceDate: '2024-07-19',
+        paymentDate: '2024-07-20',
         status: 'Delivered',
         paymentMethod: 'Bank Transfer',
         paymentDetails: 'bank-98765432',
@@ -174,11 +177,13 @@ export const mockOrders: Order[] = [
 // This is a simple in-memory store. In a real app, this would be a database.
 export const orderStore = {
     orders: mockOrders,
-    addOrder: function(order: Omit<Order, 'id' | 'orderDate' | 'status'>) {
+    addOrder: function(order: Omit<Order, 'id' | 'invoiceDate' | 'paymentDate' | 'status'>) {
+        const today = new Date();
         const newOrder: Order = {
             ...order,
             id: `ORD${(this.orders.length + 1).toString().padStart(3, '0')}`,
-            orderDate: new Date().toISOString().split('T')[0],
+            invoiceDate: format(today, 'yyyy-MM-dd'),
+            paymentDate: format(addDays(today, 1), 'yyyy-MM-dd'), // Assumes payment is next day
             status: 'Pending'
         };
         this.orders.unshift(newOrder);
