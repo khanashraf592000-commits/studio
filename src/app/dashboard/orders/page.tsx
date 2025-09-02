@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -6,14 +7,22 @@ import {
   CardHeader,
   CardTitle,
   CardDescription,
+  CardFooter,
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ShoppingCart } from 'lucide-react';
+import { Input } from '@/components/ui/input';
+import { Separator } from '@/components/ui/separator';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { useCart } from '@/hooks/use-cart';
+import { ShoppingCart, Trash2 } from 'lucide-react';
+import Image from 'next/image';
 import Link from 'next/link';
 
 export default function OrdersPage() {
-  // This will be replaced with actual order data
-  const hasItems = false;
+  const { cart, updateQuantity, removeFromCart } = useCart();
+  const hasItems = cart.length > 0;
+
+  const totalAmount = cart.reduce((acc, item) => acc + item.product.price * item.quantity, 0);
 
   return (
     <div className="container mx-auto py-8">
@@ -35,9 +44,56 @@ export default function OrdersPage() {
         </CardHeader>
         <CardContent>
           {hasItems ? (
-            <div>
-              <p>Order items will be listed here.</p>
-            </div>
+            <Table>
+                <TableHeader>
+                    <TableRow>
+                        <TableHead className="hidden sm:table-cell uppercase">IMAGE</TableHead>
+                        <TableHead className="uppercase">PRODUCT</TableHead>
+                        <TableHead className="text-center uppercase">QUANTITY</TableHead>
+                        <TableHead className="text-right uppercase">PRICE</TableHead>
+                        <TableHead className="text-right uppercase">SUBTOTAL</TableHead>
+                        <TableHead><span className="sr-only">REMOVE</span></TableHead>
+                    </TableRow>
+                </TableHeader>
+                <TableBody>
+                    {cart.map(item => (
+                        <TableRow key={item.product.id}>
+                            <TableCell className="hidden sm:table-cell">
+                                <Image 
+                                    src={item.product.imageUrl} 
+                                    alt={item.product.type} 
+                                    width={64} 
+                                    height={64}
+                                    className="rounded-md object-cover"
+                                    data-ai-hint="fabric clothing"
+                                />
+                            </TableCell>
+                            <TableCell className="font-medium">
+                                <div className="uppercase">{item.product.type}</div>
+                                <div className="text-sm text-muted-foreground uppercase">STYLE: {item.product.styleNumber}</div>
+                            </TableCell>
+                            <TableCell>
+                               <div className="flex items-center justify-center">
+                                 <Input 
+                                    type="number" 
+                                    className="w-20 text-center" 
+                                    value={item.quantity}
+                                    min="1"
+                                    onChange={(e) => updateQuantity(item.product.id, parseInt(e.target.value) || 1)}
+                                />
+                               </div>
+                            </TableCell>
+                            <TableCell className="text-right">₹{item.product.price.toLocaleString()}</TableCell>
+                            <TableCell className="text-right">₹{(item.product.price * item.quantity).toLocaleString()}</TableCell>
+                            <TableCell className="text-right">
+                                <Button variant="ghost" size="icon" onClick={() => removeFromCart(item.product.id)}>
+                                    <Trash2 className="h-4 w-4 text-destructive" />
+                                </Button>
+                            </TableCell>
+                        </TableRow>
+                    ))}
+                </TableBody>
+            </Table>
           ) : (
             <div className="text-center py-16">
                 <ShoppingCart className="mx-auto h-12 w-12 text-muted-foreground" />
@@ -51,6 +107,17 @@ export default function OrdersPage() {
             </div>
           )}
         </CardContent>
+        {hasItems && (
+            <CardFooter className="flex flex-col items-end gap-4 bg-muted/50 p-6">
+                <div className="flex justify-between w-full max-w-sm text-lg font-semibold">
+                    <span className="uppercase">TOTAL:</span>
+                    <span>₹{totalAmount.toLocaleString()}</span>
+                </div>
+                <Separator className="my-2" />
+                <p className="text-xs text-muted-foreground uppercase text-right max-w-sm">SHIPPING & TAXES CALCULATED AT CHECKOUT.</p>
+                <Button size="lg" className="uppercase w-full max-w-sm">PROCEED TO PAYMENT</Button>
+            </CardFooter>
+        )}
       </Card>
     </div>
   );

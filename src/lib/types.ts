@@ -1,3 +1,4 @@
+
 export type Product = {
   id: string;
   styleNumber: string;
@@ -41,4 +42,9 @@ export type ContactDetails = {
     phones: string[];
     emails: string[];
     address: string;
+}
+
+export type CartItem = {
+    product: Product;
+    quantity: number;
 }

@@ -1,3 +1,4 @@
+
 'use client';
 
 import Image from 'next/image';
@@ -12,9 +13,11 @@ import { Label } from '@/components/ui/label';
 import { Plus, Minus, ShoppingCart, Package2 } from 'lucide-react';
 import { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
+import { useCart } from '@/hooks/use-cart';
 
 export default function ProductDetailPage({ params }: { params: { id: string } }) {
   const { toast } = useToast();
+  const { addToCart } = useCart();
   const product = mockProducts.find((p) => p.id === params.id);
   const [quantity, setQuantity] = useState(1);
 
@@ -27,6 +30,7 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
   };
   
   const handleAddToCart = () => {
+    addToCart(product, quantity);
     toast({
         title: "ITEM ADDED TO ORDER",
         description: `${quantity} x ${product.type} (${product.styleNumber}) has been added.`,
@@ -76,7 +80,7 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
 
            <Card className="bg-muted/40">
              <CardHeader>
-                <CardTitle className="uppercase">Add to Order</CardTitle>
+                <CardTitle className="uppercase">ADD TO ORDER</CardTitle>
                 <CardDescription className="uppercase">Specify the quantity you wish to order.</CardDescription>
              </CardHeader>
              <CardContent className="flex flex-col gap-4">
@@ -102,7 +106,7 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
                 </div>
                  <div className="flex items-center justify-center text-sm text-muted-foreground gap-2 p-2 rounded-md bg-background/50">
                     <Package2 className="h-5 w-5 text-primary" />
-                    <span>Total Pieces:</span>
+                    <span>TOTAL PIECES:</span>
                     <span className="font-bold text-foreground">{quantity * product.piecesPerPack}</span>
                 </div>
              </CardContent>
