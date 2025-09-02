@@ -17,6 +17,7 @@ import { CheckCircle, Package, Package2, ShoppingCart } from 'lucide-react';
 import Link from 'next/link';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
+import { mockCustomers, orderStore } from '@/lib/mock-data';
 
 export default function CheckoutPage() {
   const { cart, clearCart } = useCart();
@@ -27,10 +28,21 @@ export default function CheckoutPage() {
   const totalAmount = cart.reduce((acc, item) => acc + item.product.price * item.quantity, 0);
   const totalPacks = cart.reduce((acc, item) => acc + item.quantity, 0);
   const totalPieces = cart.reduce((acc, item) => acc + (item.quantity * item.product.piecesPerPack), 0);
+  
+  // Using the first mock customer for this example
+  const currentCustomer = mockCustomers[0];
 
   const handleConfirmOrder = () => {
     // In a real app, you would process the payment here.
-    // For now, we'll just clear the cart and show a success message.
+    // For now, we'll just add the order to our mock store.
+    orderStore.addOrder({
+        customer: currentCustomer,
+        items: cart,
+        totalAmount,
+        totalPacks,
+        totalPieces,
+    });
+    
     toast({
       title: "ORDER PLACED SUCCESSFULLY",
       description: "Thank you for your purchase! Your order is being processed.",

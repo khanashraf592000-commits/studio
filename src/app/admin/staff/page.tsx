@@ -51,6 +51,7 @@ import { cn } from '@/lib/utils';
 const allPermissions: {id: Permission, label: string}[] = [
     { id: 'dashboard', label: 'Dashboard' },
     { id: 'customers', label: 'Customers' },
+    { id: 'orders', label: 'Orders' },
     { id: 'products', label: 'Products' },
     { id: 'stock', label: 'Stock' },
     { id: 'staff', label: 'Staff' },

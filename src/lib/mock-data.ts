@@ -1,4 +1,4 @@
-import type { Customer, Product, Staff, ContactDetails } from './types';
+import type { Customer, Product, Staff, ContactDetails, Order } from './types';
 
 export const mockCustomers: Customer[] = [
   { id: '1', name: 'Aarav Sharma', email: 'aarav.sharma@example.com', phone: '9876543210', address: '123, Silk Board, Bangalore', status: 'active', pin: '123456', shopName: 'Sharma Fabrics', shopAddress: '10, Silk Market, Bangalore' },
@@ -115,7 +115,7 @@ export const mockStaff: Staff[] = [
         phone: '9988776655',
         pin: '432100',
         role: 'admin',
-        permissions: ['dashboard', 'customers', 'products', 'stock', 'staff', 'contact', 'settings'],
+        permissions: ['dashboard', 'customers', 'products', 'stock', 'staff', 'contact', 'settings', 'orders'],
         address: '12 Admin Avenue, HQ City',
         photoUrl: 'https://picsum.photos/101',
     },
@@ -126,7 +126,7 @@ export const mockStaff: Staff[] = [
         phone: '9887766554',
         pin: '876543',
         role: 'staff',
-        permissions: ['dashboard', 'products', 'stock'],
+        permissions: ['dashboard', 'products', 'stock', 'orders'],
         address: '45 Staff Quarters, Worktown',
         photoUrl: 'https://picsum.photos/102',
     }
@@ -136,4 +136,47 @@ export const mockContactDetails: ContactDetails = {
     phones: ['9876543210', '8765432109', ''],
     emails: ['contact@kingtraders.com', 'support@kingtraders.com'],
     address: '123, Commerce House, Textile Market, Surat, Gujarat - 395002',
+};
+
+export const mockOrders: Order[] = [
+    {
+        id: 'ORD001',
+        customer: mockCustomers[1],
+        items: [
+            { product: mockProducts[0], quantity: 2 },
+            { product: mockProducts[2], quantity: 1 },
+        ],
+        totalAmount: 4097,
+        totalPacks: 3,
+        totalPieces: 14,
+        orderDate: '2024-07-20',
+        status: 'Shipped',
+    },
+    {
+        id: 'ORD002',
+        customer: mockCustomers[3],
+        items: [
+            { product: mockProducts[4], quantity: 5 },
+            { product: mockProducts[6], quantity: 3 },
+        ],
+        totalAmount: 17792,
+        totalPacks: 8,
+        totalPieces: 37,
+        orderDate: '2024-07-19',
+        status: 'Delivered',
+    }
+];
+
+// This is a simple in-memory store. In a real app, this would be a database.
+export const orderStore = {
+    orders: mockOrders,
+    addOrder: function(order: Omit<Order, 'id' | 'orderDate' | 'status'>) {
+        const newOrder: Order = {
+            ...order,
+            id: `ORD${(this.orders.length + 1).toString().padStart(3, '0')}`,
+            orderDate: new Date().toISOString().split('T')[0],
+            status: 'Pending'
+        };
+        this.orders.unshift(newOrder);
+    }
 };

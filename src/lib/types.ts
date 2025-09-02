@@ -24,7 +24,7 @@ export type Customer = {
   shopAddress?: string;
 };
 
-export type Permission = 'dashboard' | 'customers' | 'products' | 'stock' | 'staff' | 'contact' | 'settings';
+export type Permission = 'dashboard' | 'customers' | 'products' | 'stock' | 'staff' | 'contact' | 'settings' | 'orders';
 
 export type Staff = {
     id: string;
@@ -47,4 +47,15 @@ export type ContactDetails = {
 export type CartItem = {
     product: Product;
     quantity: number;
+}
+
+export type Order = {
+    id: string;
+    customer: Customer;
+    items: CartItem[];
+    totalAmount: number;
+    totalPacks: number;
+    totalPieces: number;
+    orderDate: string;
+    status: 'Pending' | 'Shipped' | 'Delivered' | 'Cancelled';
 }
