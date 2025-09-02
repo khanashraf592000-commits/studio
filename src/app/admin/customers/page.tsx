@@ -58,8 +58,8 @@ export default function CustomersPage() {
               <TableHead>Name</TableHead>
               <TableHead className="hidden md:table-cell">Email</TableHead>
               <TableHead>Status</TableHead>
-              <TableHead>PIN</TableHead>
-              <TableHead className="hidden md:table-cell">Phone</TableHead>
+              <TableHead className="hidden lg:table-cell">Shop Name</TableHead>
+              <TableHead className="hidden lg:table-cell">Shop Address</TableHead>
               <TableHead>
                 <span className="sr-only">Actions</span>
               </TableHead>
@@ -77,10 +77,8 @@ export default function CustomersPage() {
                     {customer.status}
                   </Badge>
                 </TableCell>
-                <TableCell>{customer.pin}</TableCell>
-                <TableCell className="hidden md:table-cell">
-                  {customer.phone}
-                </TableCell>
+                <TableCell className="hidden lg:table-cell">{customer.shopName}</TableCell>
+                <TableCell className="hidden lg:table-cell">{customer.shopAddress}</TableCell>
                 <TableCell>
                   <CustomerActions customer={customer} onStatusChange={handleStatusChange} onUpdateCustomer={handleUpdateCustomer} />
                 </TableCell>

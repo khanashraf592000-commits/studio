@@ -21,6 +21,7 @@ import { Input } from '@/components/ui/input';
 import type { Customer } from '@/lib/types';
 import { useState, useEffect } from 'react';
 import { useToast } from '@/hooks/use-toast';
+import { Textarea } from '@/components/ui/textarea';
 
 export function CustomerActions({ customer, onStatusChange, onUpdateCustomer }: { customer: Customer, onStatusChange: (id: string, status: 'active' | 'blocked') => void, onUpdateCustomer: (customer: Customer) => void }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -28,12 +29,18 @@ export function CustomerActions({ customer, onStatusChange, onUpdateCustomer }: 
   const [name, setName] = useState(customer.name);
   const [email, setEmail] = useState(customer.email);
   const [pin, setPin] = useState(customer.pin);
+  const [shopName, setShopName] = useState(customer.shopName);
+  const [shopAddress, setShopAddress] = useState(customer.shopAddress);
+  const [address, setAddress] = useState(customer.address);
 
   useEffect(() => {
     if (isOpen) {
         setName(customer.name);
         setEmail(customer.email);
         setPin(customer.pin);
+        setShopName(customer.shopName);
+        setShopAddress(customer.shopAddress);
+        setAddress(customer.address);
     }
   }, [isOpen, customer]);
 
@@ -53,6 +60,9 @@ export function CustomerActions({ customer, onStatusChange, onUpdateCustomer }: 
         name,
         email,
         pin,
+        shopName,
+        shopAddress,
+        address,
     });
     setIsOpen(false);
   }
@@ -77,28 +87,36 @@ export function CustomerActions({ customer, onStatusChange, onUpdateCustomer }: 
         </DropdownMenuContent>
       </DropdownMenu>
 
-      <DialogContent className="sm:max-w-[425px]">
+      <DialogContent className="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>Edit Customer</DialogTitle>
+          <DialogTitle>Edit Customer: {customer.name}</DialogTitle>
         </DialogHeader>
         <div className="grid gap-4 py-4">
-          <div className="grid grid-cols-4 items-center gap-4">
-            <Label htmlFor="name" className="text-right">
-              Name
-            </Label>
-            <Input id="name" value={name} onChange={(e) => setName(e.target.value)} className="col-span-3" />
-          </div>
-          <div className="grid grid-cols-4 items-center gap-4">
-            <Label htmlFor="email" className="text-right">
-              Email
-            </Label>
-            <Input id="email" value={email} onChange={(e) => setEmail(e.target.value)} className="col-span-3" />
-          </div>
-          <div className="grid grid-cols-4 items-center gap-4">
-            <Label htmlFor="pin" className="text-right">
-              PIN
-            </Label>
-            <Input id="pin" value={pin} onChange={(e) => setPin(e.target.value)} className="col-span-3" type="text" maxLength={6} />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label htmlFor="name">Name</Label>
+              <Input id="name" value={name} onChange={(e) => setName(e.target.value)} />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="email">Email</Label>
+              <Input id="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+            </div>
+             <div className="space-y-2">
+              <Label htmlFor="shop-name">Shop Name</Label>
+              <Input id="shop-name" value={shopName} onChange={(e) => setShopName(e.target.value)} />
+            </div>
+             <div className="space-y-2">
+              <Label htmlFor="pin">PIN</Label>
+              <Input id="pin" value={pin} onChange={(e) => setPin(e.target.value)} type="text" maxLength={6} />
+            </div>
+            <div className="space-y-2 md:col-span-2">
+              <Label htmlFor="address">Personal Address</Label>
+              <Textarea id="address" value={address} onChange={(e) => setAddress(e.target.value)} />
+            </div>
+            <div className="space-y-2 md:col-span-2">
+              <Label htmlFor="shop-address">Shop Address</Label>
+              <Textarea id="shop-address" value={shopAddress} onChange={(e) => setShopAddress(e.target.value)} />
+            </div>
           </div>
         </div>
         <div className="flex justify-end">
